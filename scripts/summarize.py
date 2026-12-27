@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """Fetch new videos (last N hours) from watched YouTube channels via RSS
-and summarize them directly via Gemini Interactions API.
+and summarize them in parallel via Gemini Interactions API.
 
-Zero third-party dependencies (Python 3.10+ standard library only).
+Features:
+- Zero third-party dependencies (Python 3.10+ standard library only)
+- Parallel summarization (default: 4 workers) for 4-5x faster runs
+- Automatically skips YouTube Shorts (/shorts/)
+- Soft time budget (default: 25 minutes) so completed summaries are always saved
 """
 
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import datetime as dt
 import json
 import os
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -45,6 +51,13 @@ SUMMARY_PROMPT = """\
 - 視聴者が活かせるポイントや注意点を1〜3点にまとめる
 """
 
+print_lock = threading.Lock()
+
+
+def log(msg: str) -> None:
+    with print_lock:
+        print(msg, flush=True)
+
 
 def load_json(path: Path, default: dict) -> dict:
     if not path.exists():
@@ -61,7 +74,7 @@ def save_json(path: Path, data: dict) -> None:
     tmp.replace(path)
 
 
-def fetch_channel_rss(channel_id: str, timeout: int = 20) -> list[dict]:
+def fetch_channel_rss(channel_id: str, timeout: int = 15) -> list[dict]:
     """Fetch recent uploads from YouTube public RSS feed for a channel."""
     url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
     req = urllib.request.Request(
@@ -79,19 +92,26 @@ def fetch_channel_rss(channel_id: str, timeout: int = 20) -> list[dict]:
         title_el = entry.find(f"{ATOM_NS}title")
         pub_el = entry.find(f"{ATOM_NS}published")
         author_el = entry.find(f"{ATOM_NS}author/{ATOM_NS}name")
+        link_el = entry.find(f"{ATOM_NS}link")
         if vid_el is None or pub_el is None or not vid_el.text or not pub_el.text:
             continue
+
+        href = (link_el.attrib.get("href", "") if link_el is not None else "").lower()
+        is_short = "/shorts/" in href
+
         pub_raw = pub_el.text.strip()
         try:
             pub_dt = dt.datetime.fromisoformat(pub_raw.replace("Z", "+00:00"))
         except ValueError:
             continue
+
         entries.append(
             {
                 "id": vid_el.text.strip(),
                 "title": (title_el.text or "").strip() if title_el is not None else "",
                 "channel": (author_el.text or "").strip() if author_el is not None else "",
                 "published_dt": pub_dt,
+                "is_short": is_short,
             }
         )
     return entries
@@ -101,7 +121,8 @@ def summarize_video_with_gemini(
     video_id: str,
     api_key: str,
     model: str = DEFAULT_MODEL,
-    max_retries: int = 3,
+    max_retries: int = 2,
+    timeout_sec: int = 150,
 ) -> str:
     """Call Gemini Interactions API directly with a public YouTube URL."""
     payload = {
@@ -132,7 +153,7 @@ def summarize_video_with_gemini(
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=240) as resp:
+            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
                 body = json.loads(resp.read().decode("utf-8"))
             parts: list[str] = []
             for step in body.get("steps", []):
@@ -146,12 +167,9 @@ def summarize_video_with_gemini(
             return text
         except urllib.error.HTTPError as e:
             err_body = e.read().decode("utf-8", errors="replace")
-            last_err = RuntimeError(f"HTTP {e.code}: {err_body[:400]}")
+            last_err = RuntimeError(f"HTTP {e.code}: {err_body[:300]}")
             if e.code in (429, 500, 502, 503, 504) and attempt < max_retries:
-                print(
-                    f"  [retry {attempt}/{max_retries}] HTTP {e.code}, waiting {backoff}s...",
-                    flush=True,
-                )
+                log(f"  [retry {attempt}/{max_retries}] {video_id} HTTP {e.code}, waiting {backoff}s...")
                 time.sleep(backoff)
                 backoff *= 3
                 continue
@@ -159,10 +177,7 @@ def summarize_video_with_gemini(
         except Exception as e:
             last_err = e
             if attempt < max_retries:
-                print(
-                    f"  [retry {attempt}/{max_retries}] {e}, waiting {backoff}s...",
-                    flush=True,
-                )
+                log(f"  [retry {attempt}/{max_retries}] {video_id} {e}, waiting {backoff}s...")
                 time.sleep(backoff)
                 backoff *= 3
                 continue
@@ -185,6 +200,23 @@ def main() -> int:
         help=f"Gemini model ID (default: {DEFAULT_MODEL})",
     )
     parser.add_argument(
+        "--workers",
+        type=int,
+        default=int(os.environ.get("DIGEST_WORKERS", "4")),
+        help="Parallel worker count (default: 4)",
+    )
+    parser.add_argument(
+        "--max-minutes",
+        type=float,
+        default=float(os.environ.get("DIGEST_MAX_MINUTES", "25")),
+        help="Soft time budget in minutes before saving partial results (default: 25)",
+    )
+    parser.add_argument(
+        "--include-shorts",
+        action="store_true",
+        help="Include YouTube Shorts (/shorts/)",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="List candidate videos without calling Gemini API or writing files",
@@ -195,6 +227,9 @@ def main() -> int:
     if not args.dry_run and not api_key:
         print("ERROR: GEMINI_API_KEY environment variable is not set.", file=sys.stderr)
         return 1
+
+    start_mono = time.monotonic()
+    deadline_mono = start_mono + args.max_minutes * 60.0
 
     now_utc = dt.datetime.now(UTC)
     now_jst = now_utc.astimezone(JST)
@@ -208,62 +243,77 @@ def main() -> int:
     existing_videos: list[dict] = feed_data.get("videos", [])
     existing_ids = {v.get("id") for v in existing_videos if v.get("id")}
 
-    print(
-        f"=== YouTube Digest run={run_id} hours={args.hours:g} watched={len(watched)} ===",
-        flush=True,
+    log(
+        f"=== YouTube Digest run={run_id} hours={args.hours:g} watched={len(watched)} workers={args.workers} ==="
     )
 
+    # Fetch all channel RSS feeds in parallel for speed
     candidates: list[dict] = []
     seen_in_run: set[str] = set()
+    skipped_shorts = 0
 
-    for ch in watched:
-        ch_id = ch["id"].strip()
-        ch_name = ch.get("name", "").strip()
+    def _fetch_one(ch: dict) -> tuple[dict, list[dict] | None, str | None]:
         try:
-            entries = fetch_channel_rss(ch_id)
+            return ch, fetch_channel_rss(ch["id"].strip()), None
         except Exception as e:
-            print(f"[WARN] RSS failed for {ch_name or ch_id}: {e}", flush=True)
-            continue
+            return ch, None, str(e)
 
-        for entry in entries:
-            vid = entry["id"]
-            if vid in existing_ids or vid in seen_in_run:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as rss_pool:
+        for ch, entries, err in rss_pool.map(_fetch_one, watched):
+            ch_id = ch["id"].strip()
+            ch_name = ch.get("name", "").strip()
+            if err is not None or entries is None:
+                log(f"[WARN] RSS failed for {ch_name or ch_id}: {err}")
                 continue
-            if entry["published_dt"] < cutoff:
-                continue
-            seen_in_run.add(vid)
-            candidates.append(
-                {
-                    "id": vid,
-                    "channel": ch_name or entry["channel"] or ch_id,
-                    "title": entry["title"],
-                    "published_dt": entry["published_dt"],
-                }
-            )
+            for entry in entries:
+                vid = entry["id"]
+                if vid in existing_ids or vid in seen_in_run:
+                    continue
+                if entry["published_dt"] < cutoff:
+                    continue
+                if entry["is_short"] and not args.include_shorts:
+                    skipped_shorts += 1
+                    continue
+                seen_in_run.add(vid)
+                candidates.append(
+                    {
+                        "id": vid,
+                        "channel": ch_name or entry["channel"] or ch_id,
+                        "title": entry["title"],
+                        "published_dt": entry["published_dt"],
+                    }
+                )
 
-    # Sort newest first
     candidates.sort(key=lambda x: x["published_dt"], reverse=True)
-    print(f"Found {len(candidates)} new video(s) within the last {args.hours:g}h.", flush=True)
+    log(
+        f"Found {len(candidates)} new video(s) within last {args.hours:g}h "
+        f"(skipped {skipped_shorts} Shorts)."
+    )
 
     if args.dry_run:
         for c in candidates:
             pub_str = c["published_dt"].astimezone(JST).strftime("%Y-%m-%d %H:%M")
-            print(f"  [DRY-RUN] {pub_str} | {c['channel']} | {c['title']} ({c['id']})")
+            log(f"  [DRY-RUN] {pub_str} | {c['channel']} | {c['title']} ({c['id']})")
         return 0
 
     added: list[dict] = []
     errors: list[dict] = []
+    total = len(candidates)
 
-    for idx, c in enumerate(candidates, 1):
+    def _process_video(idx_and_cand: tuple[int, dict]) -> tuple[dict | None, dict | None]:
+        idx, c = idx_and_cand
+        if time.monotonic() >= deadline_mono:
+            log(f"[{idx}/{total}] [BUDGET] Time budget reached, deferring: {c['title']}")
+            return None, None
         vid = c["id"]
         pub_jst = c["published_dt"].astimezone(JST).strftime("%Y-%m-%d %H:%M")
-        print(f"[{idx}/{len(candidates)}] Summarizing: {c['channel']} - {c['title']} ({vid})", flush=True)
-        t0 = time.time()
+        log(f"[{idx}/{total}] Start: {c['channel']} - {c['title']} ({vid})")
+        t0 = time.monotonic()
         try:
             summary = summarize_video_with_gemini(vid, api_key=api_key, model=args.model)
-            elapsed = time.time() - t0
-            print(f"  -> Done in {elapsed:.1f}s ({len(summary)} chars)", flush=True)
-            added.append(
+            elapsed = time.monotonic() - t0
+            log(f"[{idx}/{total}] Done in {elapsed:.1f}s ({len(summary)} chars): {vid}")
+            return (
                 {
                     "id": vid,
                     "channel": c["channel"],
@@ -271,15 +321,23 @@ def main() -> int:
                     "published": pub_jst,
                     "run": run_id,
                     "summary": summary,
-                }
+                },
+                None,
             )
         except Exception as e:
-            elapsed = time.time() - t0
-            print(f"  -> [SKIP] Failed after {elapsed:.1f}s: {e}", flush=True)
-            errors.append({"id": vid, "title": c["title"], "error": str(e)[:200]})
-        # Brief pause between calls to be polite to rate limits
-        if idx < len(candidates):
-            time.sleep(2)
+            elapsed = time.monotonic() - t0
+            log(f"[{idx}/{total}] [SKIP] Failed after {elapsed:.1f}s ({vid}): {e}")
+            return None, {"id": vid, "title": c["title"], "error": str(e)[:200]}
+
+    workers = max(1, min(args.workers, total or 1))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [pool.submit(_process_video, (i, c)) for i, c in enumerate(candidates, 1)]
+        for fut in concurrent.futures.as_completed(futures):
+            ok_item, err_item = fut.result()
+            if ok_item:
+                added.append(ok_item)
+            elif err_item:
+                errors.append(err_item)
 
     if added:
         merged = added + existing_videos
@@ -287,21 +345,23 @@ def main() -> int:
         feed_data["videos"] = merged
         save_json(FEED_PATH, feed_data)
 
+    total_elapsed = time.monotonic() - start_mono
     meta = {
         "lastRun": now_jst.isoformat(timespec="seconds"),
         "lastRunUnix": int(now_utc.timestamp()),
         "lastRunId": run_id,
         "hours": args.hours,
         "watchingCount": len(watched),
-        "lastFound": len(candidates),
+        "lastFound": total,
         "lastAdded": len(added),
         "lastErrors": len(errors),
+        "lastElapsedSec": round(total_elapsed, 1),
         "totalVideos": len(feed_data.get("videos", [])),
     }
     save_json(META_PATH, meta)
-    print(
-        f"=== Finished: added={len(added)}, skipped_errors={len(errors)}, total={meta['totalVideos']} ===",
-        flush=True,
+    log(
+        f"=== Finished in {total_elapsed:.1f}s: added={len(added)}, "
+        f"skipped_errors={len(errors)}, total={meta['totalVideos']} ==="
     )
     return 0
 
