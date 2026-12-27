@@ -1,11 +1,12 @@
 {
-  "lastRun": "2026-12-22T07:07:00+09:00",
-  "lastRunUnix": 1797890820,
-  "lastRunId": "20261222-0707",
-  "hours": 24,
-  "watchingCount": 0,
-  "lastFound": 0,
-  "lastAdded": 0,
-  "lastErrors": 0,
-  "totalVideos": 19
+  "lastRun": "2026-12-28T07:49:14+09:00",
+  "lastRunUnix": 1798411754,
+  "lastRunId": "20261228-0749",
+  "hours": 24.0,
+  "watchingCount": 29,
+  "lastFound": 19,
+  "lastAdded": 17,
+  "lastErrors": 2,
+  "lastElapsedSec": 246.4,
+  "totalVideos": 36
 }
