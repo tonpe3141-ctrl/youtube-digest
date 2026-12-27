@@ -1,0 +1,61 @@
+name: Daily YouTube Digest
+
+on:
+  schedule:
+    # 毎日 07:00 JST (22:00 UTC)
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: '対象期間（時間）'
+        required: false
+        default: '24'
+        type: choice
+        options:
+          - '24'
+          - '48'
+          - '72'
+          - '168'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-digest-run
+  cancel-in-progress: false
+
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run YouTube summarizer
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DIGEST_HOURS: ${{ inputs.hours || '24' }}
+        run: python3 scripts/summarize.py
+
+      - name: Commit and push updated feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed.json meta.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          ADDED=$(python3 -c 'import json; print(json.load(open("meta.json")).get("lastAdded", 0))')
+          TOTAL=$(python3 -c 'import json; print(json.load(open("meta.json")).get("totalVideos", 0))')
+          git commit -m "要約更新 (+${ADDED}本 / 計${TOTAL}本)"
+          git pull --rebase origin main
+          git push origin main

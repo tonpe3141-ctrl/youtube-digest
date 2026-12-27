@@ -2,24 +2,28 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="digest-mode" content="public">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YouTube ダイジェスト</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c0392b'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='white'/%3E%3C/svg%3E">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
   :root { --bg:#f6f6f4; --card:#fff; --ink:#1d1d1b; --sub:#6b6b66; --line:#e3e3de; --on:#c0392b; --chip:#efefea; --ok:#2e7d4f; --warn:#a8641a; }
   @media (prefers-color-scheme: dark) {
     :root { --bg:#161615; --card:#21211f; --ink:#ececea; --sub:#9a9a94; --line:#33332f; --on:#e2675a; --chip:#2c2c29; --ok:#6cc08b; --warn:#e0a25a; }
   }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.65 -apple-system, "Hiragino Sans", sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.65 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif; }
   a { color:inherit; }
   button { font:inherit; font-size:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px; padding:6px 12px; cursor:pointer; }
-  button.primary { background:var(--on); border-color:var(--on); color:#fff; }
+  button:hover:not(:disabled) { filter:brightness(0.97); }
+  button.primary { background:var(--on); border-color:var(--on); color:#fff; font-weight:600; }
   button.link { border:0; background:none; padding:0; color:var(--sub); font-size:13px; text-decoration:underline; }
   button:disabled { opacity:.45; cursor:default; }
-  select, input[type=time], input[type=search] { font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }
+  select, input[type=search], input[type=text], input[type=password] {
+    font:inherit; font-size:14px; padding:6px 10px; border:1px solid var(--line);
+    border-radius:8px; background:var(--card); color:var(--ink);
+  }
 
   /* 上の帯（タブ） */
   header.top { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); }
@@ -34,21 +38,24 @@
   .view.cur { display:block; }
   .muted { color:var(--sub); font-size:13px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  .ok { color:var(--ok); }
+  .ng { color:var(--warn); }
+  code { font:12.5px ui-monospace, Menlo, monospace; background:var(--chip); padding:2px 6px; border-radius:4px; word-break:break-all; }
 
-  /* 巡回の状態 */
+  /* 巡回バー */
   .runbar { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:12px 14px; margin:12px 0; }
   .runbar .info { margin-right:auto; font-size:13px; color:var(--sub); }
   .runbar .info b { color:var(--ink); font-weight:600; }
-  .progress { margin:-4px 0 12px; padding:10px 14px; }
-  .progress .now { font-size:14px; }
-  .progress .now::before { content:''; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--on); margin-right:8px; animation:blink 1.2s infinite; vertical-align:middle; }
+  .notice { padding:10px 14px; margin:12px 0; font-size:13.5px; border-left:4px solid var(--warn); }
+  .notice.okbox { border-left-color:var(--ok); }
+  .progress { margin:-4px 0 12px; padding:10px 14px; font-size:13.5px; display:flex; align-items:center; gap:8px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--on); animation:blink 1.2s infinite; flex:none; }
   @keyframes blink { 50% { opacity:.25; } }
-  .progress pre { margin:8px 0 0; max-height:9em; overflow:auto; font:12px/1.5 ui-monospace, Menlo, monospace; color:var(--sub); white-space:pre-wrap; }
-  .notice { padding:10px 14px; margin:12px 0; font-size:14px; border-left:4px solid var(--warn); }
 
-  /* 要約 */
+  /* 要約フィード */
   .filters { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:4px 0 8px; }
-  .filters select { max-width:100%; }
+  .filters select { max-width:260px; }
+  .filters input[type=search] { flex:1 1 180px; }
   h2.day { font-size:14px; color:var(--sub); margin:22px 2px 8px; font-weight:600; }
   article { padding:14px 16px 12px; margin:0 0 10px; }
   article .meta { font-size:12px; color:var(--sub); display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
@@ -58,22 +65,21 @@
   article h3 a:hover { text-decoration:underline; }
   .md p { margin:6px 0; }
   .md ul, .md ol { margin:4px 0 6px; padding-left:1.4em; }
-  .md li { margin:2px 0; }
+  .md li { margin:3px 0; }
   .md strong { font-weight:600; }
-  .state { font-size:13px; padding:6px 10px; border-radius:8px; background:var(--chip); color:var(--sub); }
-  .state.err { color:var(--warn); }
+  .md a.ts { display:inline-block; font:12px ui-monospace, Menlo, monospace; padding:0 5px; border-radius:4px; background:var(--chip); color:var(--on); text-decoration:none; margin-right:3px; }
+  .md a.ts:hover { text-decoration:underline; }
   article .foot { display:flex; gap:14px; margin-top:8px; }
-  article pre.tx { white-space:pre-wrap; font:13px/1.7 -apple-system, "Hiragino Sans", sans-serif; background:var(--chip); padding:10px 12px; border-radius:8px; max-height:24em; overflow:auto; margin:8px 0 0; }
-  article.collapsed .md { max-height:7.5em; overflow:hidden; -webkit-mask-image:linear-gradient(#000 60%, transparent); mask-image:linear-gradient(#000 60%, transparent); }
+  article.collapsed .md { max-height:8em; overflow:hidden; -webkit-mask-image:linear-gradient(#000 60%, transparent); mask-image:linear-gradient(#000 60%, transparent); }
   .empty { color:var(--sub); padding:36px 16px; text-align:center; }
   .more { display:block; margin:16px auto; }
-  /* 公開用（GitHub Pages。読むだけ） */
-  body.public nav, body.public .runbar, body.public #loginBanner, body.public #progress { display:none !important; }
 
-  /* チャンネル */
-  .chbar { position:sticky; top:49px; z-index:4; background:var(--bg); padding:10px 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; border-bottom:1px solid var(--line); }
-  .chbar input[type=search] { flex:1 1 220px; }
-  .chbar label { font-size:13px; color:var(--sub); display:flex; gap:4px; align-items:center; }
+  /* チャンネル管理 */
+  .sync-bar { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:12px 14px; margin:12px 0 8px; }
+  .sync-bar .desc { margin-right:auto; font-size:13px; color:var(--sub); }
+  .chbar { position:sticky; top:47px; z-index:4; background:var(--bg); padding:10px 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; border-bottom:1px solid var(--line); }
+  .chbar input[type=search] { flex:1 1 200px; }
+  .chbar label { font-size:13px; color:var(--sub); display:flex; gap:4px; align-items:center; cursor:pointer; }
   #chStatus { font-size:13px; color:var(--sub); }
   #chCount { font-size:13px; color:var(--sub); margin:10px 2px 0; }
   section.cat { margin:12px 0; overflow:hidden; }
@@ -83,36 +89,40 @@
   .sec-head .caret { color:var(--sub); width:1em; }
   .sec-head button { font-size:12px; padding:3px 8px; }
   section.cat ul { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
-  section.cat li { display:flex; align-items:center; gap:10px; padding:7px 14px; border-top:1px solid var(--line); }
+  section.cat li { display:flex; align-items:center; gap:10px; padding:8px 14px; border-top:1px solid var(--line); }
   section.cat li:first-child { border-top:0; }
   section.cat li.on .name { font-weight:600; }
-  section.cat li input[type=checkbox] { width:18px; height:18px; accent-color:var(--on); flex:none; }
+  section.cat li input[type=checkbox] { width:18px; height:18px; accent-color:var(--on); flex:none; cursor:pointer; }
+  .avatar { width:26px; height:26px; border-radius:50%; object-fit:cover; background:var(--chip); flex:none; }
   .name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .name a { text-decoration:none; }
   .name a:hover { text-decoration:underline; }
-  .tag { font-size:11px; color:var(--sub); border:1px solid var(--line); border-radius:4px; padding:0 4px; margin-left:6px; }
-  .freq { color:var(--sub); font-size:12px; flex:none; width:6.5em; text-align:right; font-variant-numeric:tabular-nums; }
-  .freq.hot { color:var(--on); }
-  section.cat select { font-size:12px; padding:2px 4px; border-radius:6px; background:var(--chip); color:var(--sub); max-width:9.5em; }
+  section.cat select { font-size:12px; padding:2px 6px; border-radius:6px; background:var(--chip); color:var(--sub); max-width:9.5em; }
   .collapsed-cat ul { display:none; }
+  .manual-add { padding:12px 14px; margin:12px 0; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .manual-add input { flex:1 1 180px; }
 
-  /* 自動巡回 */
+  /* 設定・連携 */
   .panel { padding:16px; margin:12px 0; }
   .panel h3 { font-size:15px; margin:0 0 10px; }
-  .row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:8px 0; }
-  .switch { display:flex; align-items:center; gap:8px; font-size:15px; }
-  .switch input { width:20px; height:20px; accent-color:var(--on); }
-  dl.kv { display:grid; grid-template-columns:9.5em 1fr; gap:4px 12px; margin:0; font-size:14px; }
+  .field { margin:10px 0; }
+  .field label { display:block; font-size:13px; color:var(--sub); margin-bottom:4px; font-weight:600; }
+  .field input { width:100%; }
+  .row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:10px 0 0; }
+  dl.kv { display:grid; grid-template-columns:10em 1fr; gap:6px 12px; margin:0; font-size:14px; }
   dl.kv dt { color:var(--sub); }
   dl.kv dd { margin:0; }
-  .ok { color:var(--ok); }
-  .ng { color:var(--warn); }
-  code { font:13px ui-monospace, Menlo, monospace; background:var(--chip); padding:1px 5px; border-radius:4px; }
+  ul.runs { list-style:none; margin:8px 0 0; padding:0; font-size:13.5px; }
+  ul.runs li { padding:6px 0; border-top:1px solid var(--line); display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  ul.runs li:first-child { border-top:0; }
+
   @media (max-width: 560px) {
     .top .in { flex-wrap:wrap; gap:0; }
     nav { width:100%; }
     nav a { margin:0 16px 0 0; }
-    .chbar { top:85px; }
+    .chbar { top:83px; }
+    dl.kv { grid-template-columns:1fr; gap:2px; }
+    dl.kv dt { margin-top:6px; font-size:12px; }
   }
 </style>
 </head>
@@ -123,7 +133,7 @@
     <nav>
       <a href="#/" data-view="digest">要約</a>
       <a href="#/channels" data-view="channels">チャンネル</a>
-      <a href="#/auto" data-view="auto">自動巡回</a>
+      <a href="#/settings" data-view="settings">設定・連携</a>
     </nav>
   </div>
 </header>
@@ -134,20 +144,22 @@
     <div class="card runbar">
       <div class="info" id="runInfo">読み込み中…</div>
       <select id="runHours" title="集める期間">
-        <option value="">前回の巡回から</option>
         <option value="24">直近24時間</option>
+        <option value="48">直近48時間</option>
         <option value="72">直近3日</option>
         <option value="168">直近7日</option>
       </select>
       <button class="primary" id="runBtn">今すぐ巡回</button>
     </div>
-    <div class="card notice" id="loginBanner" hidden></div>
-    <div class="card progress" id="progress" hidden>
-      <div class="now" id="progNow"></div>
-      <pre id="progLog"></pre>
+    <div class="card progress" id="runProgress" hidden>
+      <span class="dot"></span>
+      <span id="runProgressText">GitHub Actions で要約を実行中…</span>
     </div>
+    <div class="card notice" id="digestNotice" hidden></div>
+
     <div class="filters">
       <select id="fChannel"><option value="">すべてのチャンネル</option></select>
+      <input type="search" id="fQuery" placeholder="タイトル・要約を検索">
       <span class="muted" id="feedCount"></span>
     </div>
     <div id="feed"><p class="empty">読み込み中…</p></div>
@@ -155,39 +167,66 @@
 
   <!-- チャンネル -->
   <div class="view" id="v-channels">
+    <div class="card sync-bar">
+      <div class="desc">
+        YouTube の登録チャンネルを自動で読み込み、要約対象を ON / OFF で選べます。
+      </div>
+      <button class="primary" id="syncYtBtn">YouTube 登録チャンネルを自動同期</button>
+    </div>
+    <div class="card notice" id="chNotice" hidden></div>
+
     <div class="chbar">
       <input type="search" id="q" placeholder="チャンネル名で絞り込む">
       <label><input type="checkbox" id="onlyOn">選んだものだけ</label>
       <span id="chStatus"></span>
-      <button class="primary" id="save" disabled>保存</button>
+      <button class="primary" id="save" disabled>GitHub に保存</button>
     </div>
     <div id="chCount"></div>
     <div id="list"><p class="empty">読み込み中…</p></div>
+
+    <details class="card" style="margin-top:16px; padding:10px 14px;">
+      <summary class="muted" style="cursor:pointer;">チャンネル ID を手動で追加する</summary>
+      <div class="manual-add" style="padding:10px 0 2px; margin:0;">
+        <input type="text" id="addChId" placeholder="チャンネルID（例: UC...）">
+        <input type="text" id="addChName" placeholder="チャンネル名">
+        <button id="addChBtn">追加</button>
+      </div>
+    </details>
   </div>
 
-  <!-- 自動巡回 -->
-  <div class="view" id="v-auto">
+  <!-- 設定・連携 -->
+  <div class="view" id="v-settings">
     <div class="card panel">
-      <h3>毎日の自動巡回</h3>
-      <div class="row">
-        <label class="switch"><input type="checkbox" id="autoOn">毎日、決まった時刻に巡回して要約する</label>
+      <h3>アプリ連携設定（このブラウザ内にのみ保存）</h3>
+      <p class="muted" style="margin:0 0 12px;">
+        設定値はお使いのブラウザ（localStorage）にのみ保存され、リポジトリには公開されません。
+      </p>
+      <div class="field">
+        <label for="cfgGoogleClientId">Google OAuth クライアント ID（YouTube 登録チャンネル自動取得用）</label>
+        <input type="text" id="cfgGoogleClientId" placeholder="1234567890-xxxx.apps.googleusercontent.com">
+      </div>
+      <div class="field">
+        <label for="cfgGhToken">GitHub Personal Access Token（チャンネル選択の保存・今すぐ巡回用）</label>
+        <input type="password" id="cfgGhToken" placeholder="github_pat_...">
+      </div>
+      <div class="field">
+        <label for="cfgRepo">対象 GitHub リポジトリ（owner/repo）</label>
+        <input type="text" id="cfgRepo" placeholder="tonpe3141-ctrl/youtube-digest">
       </div>
       <div class="row">
-        <span>時刻</span><input type="time" id="autoTime" value="07:00" step="60">
-        <span class="muted" id="autoSaved"></span>
+        <button class="primary" id="cfgSaveBtn">設定を保存</button>
+        <button id="cfgTestBtn">GitHub 接続テスト</button>
+        <span class="muted" id="cfgMsg"></span>
       </div>
-      <p class="muted" style="margin:10px 0 0">前回の巡回のあとに出た動画を集め、文字起こしして要約します。
-        その時刻に Mac が眠っていたときは、起きたあとに行います。</p>
     </div>
 
     <div class="card panel">
-      <h3>状態</h3>
+      <h3>定期実行の状態（GitHub Actions）</h3>
       <dl class="kv" id="stateList"></dl>
-    </div>
-
-    <div class="card panel" id="residentPanel">
-      <h3>この画面をいつでも開けるようにする</h3>
-      <div id="residentBody"></div>
+      <div style="margin-top:14px;">
+        <div class="muted" style="font-weight:600;">最近の実行履歴</div>
+        <ul class="runs" id="runsList"><li class="muted">読み込み中…</li></ul>
+      </div>
     </div>
   </div>
 </main>
@@ -195,62 +234,113 @@
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
-// GitHub Pages に置いた公開用のページ（publish.py が印を付ける）。読むだけで、巡回・チャンネル・自動巡回は Mac の画面で
-const PUBLIC = !!document.querySelector('meta[name="digest-mode"][content="public"]');
-if (PUBLIC) document.body.classList.add('public');
+
 function h(tag, props, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) {
     if (v == null || v === false) continue;
     if (k === 'text') el.textContent = v;
     else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
-    else if (k === 'checked' || k === 'value' || k === 'hidden') el[k] = v;
+    else if (k === 'checked' || k === 'value' || k === 'hidden' || k === 'disabled') el[k] = v;
     else el.setAttribute(k, v);
   }
   for (const c of kids) if (c != null && c !== false) el.append(c);
   return el;
 }
-async function api(path, body) {
-  const res = await fetch(path, body === undefined ? {} : {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  const j = await res.json().catch(() => ({}));
-  if (!res.ok && res.status !== 409) throw new Error(j.error || res.status);
-  return j;
+
+// ---------------- 設定（localStorage） ----------------
+function detectDefaultRepo() {
+  const host = location.hostname;
+  if (host.endsWith('.github.io')) {
+    const owner = host.slice(0, -'.github.io'.length);
+    const repo = location.pathname.split('/').filter(Boolean)[0] || 'youtube-digest';
+    return `${owner}/${repo}`;
+  }
+  return 'tonpe3141-ctrl/youtube-digest';
 }
+
+const CFG_KEY = 'ytDigest.config.v1';
+function loadConfig() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
+    return {
+      googleClientId: saved.googleClientId || '',
+      ghToken: saved.ghToken || '',
+      repo: saved.repo || detectDefaultRepo(),
+    };
+  } catch {
+    return { googleClientId: '', ghToken: '', repo: detectDefaultRepo() };
+  }
+}
+function saveConfig(cfg) {
+  localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+}
+
+function toBase64Utf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+
+// ---------------- 日付フォーマット ----------------
 const WD = '日月火水木金土';
-function dayLabel(d) {   // '2026-12-20' → 今日 / 昨日 / 12月18日（金）
+function dayLabel(d) {
+  if (!d || d.length < 10) return '日付不明';
   const [y, m, dd] = d.split('-').map(Number);
   const t = new Date(y, m - 1, dd), today = new Date(); today.setHours(0, 0, 0, 0);
   const diff = Math.round((today - t) / 864e5);
   const base = `${m}月${dd}日（${WD[t.getDay()]}）`;
   return diff === 0 ? '今日 ' + base : diff === 1 ? '昨日 ' + base : base;
 }
-function when(ts) {      // UNIX 秒 → 12/20 18:48
-  if (!ts) return '—';
-  const d = new Date(ts * 1000);
+function formatIsoJst(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return iso;
   return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
-function relDay(ts) {
-  const d = new Date(ts * 1000), today = new Date(); today.setHours(0, 0, 0, 0);
-  const diff = Math.round((new Date(d).setHours(0, 0, 0, 0) - today) / 864e5);
-  const hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-  return (diff === 0 ? '今日 ' : diff === 1 ? '明日 ' : `${d.getMonth() + 1}/${d.getDate()} `) + hm;
+
+// ---------------- Markdown 描画（タイムスタンプ自動リンク付き） ----------------
+function tsToSeconds(ts) {
+  const parts = ts.split(':').map(Number);
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return 0;
 }
 
-// 要約の Markdown（太字・箇条書き・番号付き・段落だけ）を HTML に。文字はすべて textContent で入れる
-function md(text) {
+function md(text, videoId) {
   const root = h('div', { class: 'md' });
   const inline = s => {
-    const span = document.createDocumentFragment();
-    s.split(/(\*\*[^*]+\*\*)/).forEach(part => {
-      if (/^\*\*[^*]+\*\*$/.test(part)) span.append(h('strong', { text: part.slice(2, -2) }));
-      else if (part) span.append(part);
-    });
-    return span;
+    const frag = document.createDocumentFragment();
+    const tokenRe = /(\*\*[^*]+\*\*|\[?\b\d{1,2}:\d{2}(?::\d{2})?\b\]?)/g;
+    let last = 0, m;
+    while ((m = tokenRe.exec(s)) !== null) {
+      if (m.index > last) frag.append(s.slice(last, m.index));
+      const tok = m[0];
+      if (tok.startsWith('**') && tok.endsWith('**')) {
+        frag.append(h('strong', { text: tok.slice(2, -2) }));
+      } else if (videoId) {
+        const clean = tok.replace(/^\[|\]$/g, '');
+        const sec = tsToSeconds(clean);
+        frag.append(h('a', {
+          class: 'ts',
+          href: `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&t=${sec}s`,
+          target: '_blank',
+          rel: 'noopener',
+          text: clean,
+        }));
+      } else {
+        frag.append(tok);
+      }
+      last = tokenRe.lastIndex;
+    }
+    if (last < s.length) frag.append(s.slice(last));
+    return frag;
   };
+
   const stack = [{ indent: -1, el: root }];
   let para = null;
-  for (const raw of text.split('\n')) {
+  for (const raw of (text || '').split('\n')) {
     const m = raw.match(/^(\s*)([-*]|\d+[.)])\s+(.*)$/);
     if (m) {
       para = null;
@@ -260,7 +350,9 @@ function md(text) {
       if (top.indent !== indent || top.tag !== tag) {
         if (top.indent === indent) stack.pop();
         const parent = stack[stack.length - 1];
-        const host = parent.el.tagName === 'UL' || parent.el.tagName === 'OL' ? parent.el.lastElementChild || parent.el : parent.el;
+        const host = (parent.el.tagName === 'UL' || parent.el.tagName === 'OL')
+          ? (parent.el.lastElementChild || parent.el)
+          : parent.el;
         const list = h(tag);
         host.append(list);
         stack.push(top = { indent, tag, el: list });
@@ -268,9 +360,9 @@ function md(text) {
       top.el.append(h('li', {}, inline(m[3])));
     } else if (!raw.trim()) {
       para = null;
-    } else if (/^\s+\S/.test(raw) && stack.length > 1) {          // 箇条書きの続きの行
+    } else if (/^\s+\S/.test(raw) && stack.length > 1) {
       const li = stack[stack.length - 1].el.lastElementChild;
-      li.append(' ', inline(raw.trim()));
+      if (li) li.append(' ', inline(raw.trim()));
     } else {
       stack.length = 1;
       if (!para) { para = h('p'); root.append(para); } else para.append(h('br'));
@@ -280,123 +372,172 @@ function md(text) {
   return root;
 }
 
-// ---------------- タブ ----------------
-const views = { '#/': 'digest', '': 'digest', '#/channels': 'channels', '#/auto': 'auto' };
+// ---------------- GitHub API ヘルパー ----------------
+async function ghApi(path, opts = {}) {
+  const cfg = loadConfig();
+  const headers = { Accept: 'application/vnd.github+json', ...(opts.headers || {}) };
+  if (cfg.ghToken) headers.Authorization = `Bearer ${cfg.ghToken}`;
+  const res = await fetch(`https://api.github.com${path}`, { ...opts, headers });
+  if (res.status === 204) return null;
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || `GitHub API HTTP ${res.status}`);
+  return data;
+}
+
+// ---------------- タブ管理 ----------------
+const views = { '#/': 'digest', '': 'digest', '#/channels': 'channels', '#/settings': 'settings' };
 function route() {
-  const v = PUBLIC ? 'digest' : views[location.hash] || 'digest';
+  const v = views[location.hash] || 'digest';
   document.querySelectorAll('.view').forEach(e => e.classList.toggle('cur', e.id === 'v-' + v));
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('cur', a.dataset.view === v));
-  if (v === 'channels' && !chans.length) loadChannels();
-  if (v === 'digest') { loadFeed(); }
-  if (!PUBLIC) refreshStatus();
+  if (v === 'digest') { loadMeta(); loadFeed(); }
+  if (v === 'channels' && !chansLoaded) loadChannels();
+  if (v === 'settings') renderSettings();
 }
 window.addEventListener('hashchange', route);
 
-// ---------------- 巡回の状態（全タブ共通） ----------------
-let st = null, polling = null, wasRunning = false;
-const KIND = { manual: '巡回', auto: '自動巡回', resummarize: '要約のやり直し' };
-async function refreshStatus() {
-  try { st = await api('/api/status'); } catch (e) { $('runInfo').textContent = '状態を読めませんでした: ' + e.message; return; }
-  const j = st.job;
-  const info = [];
-  info.push(h('span', {}, '前回の巡回 ', h('b', { text: st.lastRun ? when(st.lastRun) : 'まだ' })));
-  info.push('　');
-  info.push(st.nextAuto ? h('span', {}, '次の自動巡回 ', h('b', { text: relDay(st.nextAuto) }))
-                        : h('span', {}, '自動巡回 ', h('a', { href: '#/auto', text: 'オフ' })));
-  if (!st.watching) info.push('　', h('a', { href: '#/channels', text: '巡回するチャンネルを選んでください' }));
-  $('runInfo').replaceChildren(...info);
-  $('runBtn').disabled = j.running || !st.watching;
-  $('progress').hidden = !j.running && !(j.finished && j.code !== 0 && Date.now() / 1000 - j.finished < 600);
-  if (j.running) {
-    const last = [...j.log].reverse().find(l => /^\s*(文字起こし|要約|取れなかった|YouTube に止められた|\d+ チャンネル)/.test(l)) || '始めています…';
-    $('progNow').textContent = `${KIND[j.kind] || '巡回'}中 — ${last.trim()}`;
-  } else if (j.code !== 0 && j.finished) {
-    $('progNow').textContent = `${KIND[j.kind] || '巡回'}が途中で止まりました（${when(j.finished)}）`;
-  }
-  $('progLog').textContent = j.log.slice(-12).join('\n');
-  if (j.running && !polling) polling = setInterval(refreshStatus, 2500);
-  if (!j.running && polling) { clearInterval(polling); polling = null; }
-  if (wasRunning && !j.running) loadFeed();          // 終わったら一覧を読み直す
-  else if (j.running && Date.now() - lastFeed > 15000) loadFeed();   // 途中経過も時々
-  wasRunning = j.running;
-  renderLogin();
-  renderAuto();
-  if (st.claude.login === 'running' && !polling) polling = setInterval(refreshStatus, 2500);
+// ---------------- メタ・今すぐ巡回 ----------------
+let meta = null, pollTimer = null;
+async function loadMeta() {
+  try {
+    const res = await fetch('meta.json?t=' + Date.now());
+    if (res.ok) meta = await res.json();
+  } catch {}
+  renderRunBar();
 }
 
-// 要約に使う Claude のログイン。切れていたら帯を出し、ワンクリックで入り直す
-function loginBox(compact) {
-  const c = st.claude;
-  if (c.login === 'running') return [h('span', { text: 'ブラウザで Claude にログインしてください。済むと自動でここに戻ります…' })];
-  if (c.login === 'done' && c.ok) return [h('span', { class: 'ok', text: '✓ ログインできました。止まっていた要約をやり直しています。' })];
-  const btn = h('button', { class: 'primary', text: 'ログインし直す', onclick: async () => {
-    btn.disabled = true;
-    try { st = await api('/api/claude/login', {}); } catch (e) { alert(e.message); }
-    refreshStatus();
-  } });
-  return [h('span', { text: (c.login === 'failed' ? 'ログインできませんでした。もう一度お試しください。' : 'Claude のログインが切れていて、要約が作れません。')
-                     + (compact ? '' : ' ボタンを押すとブラウザが開くので、いつもの Claude のアカウントでログインしてください。') }), ' ', btn];
+function renderRunBar() {
+  const info = [];
+  info.push(h('span', {}, '前回の巡回 ', h('b', { text: meta && meta.lastRun ? formatIsoJst(meta.lastRun) : '—' })));
+  info.push('　');
+  info.push(h('span', {}, '自動実行 ', h('b', { text: '毎日 07:00（直近24時間）' })));
+  if (meta && typeof meta.watchingCount === 'number') {
+    info.push('　', h('a', { href: '#/channels', text: `対象 ${meta.watchingCount} チャンネル` }));
+  }
+  $('runInfo').replaceChildren(...info);
 }
-function renderLogin() {
-  const c = st.claude;
-  const show = c.ok === false || c.login === 'running' || c.login === 'failed' || (c.login === 'done' && j_recent(c));
-  $('loginBanner').hidden = !show;
-  if (show) $('loginBanner').replaceChildren(...loginBox(false));
+
+function showDigestNotice(msg, isOk = false) {
+  const box = $('digestNotice');
+  if (!msg) { box.hidden = true; return; }
+  box.hidden = false;
+  box.className = 'card notice' + (isOk ? ' okbox' : '');
+  box.textContent = msg;
 }
-function j_recent(c) { return c.checked && Date.now() / 1000 - c.checked < 120; }
+
 $('runBtn').addEventListener('click', async () => {
-  const hours = Number($('runHours').value) || undefined;
+  const cfg = loadConfig();
+  if (!cfg.ghToken) {
+    showDigestNotice('「今すぐ巡回」を使うには、先に「設定・連携」タブで GitHub トークンを設定してください。');
+    return;
+  }
+  const hours = $('runHours').value || '24';
   $('runBtn').disabled = true;
-  try { await api('/api/run', hours ? { hours } : {}); } catch (e) { alert('始められませんでした: ' + e.message); }
-  refreshStatus();
+  showDigestNotice('');
+  try {
+    await ghApi(`/repos/${cfg.repo}/actions/workflows/daily-digest.yml/dispatches`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: 'main', inputs: { hours } }),
+    });
+    $('runProgress').hidden = false;
+    $('runProgressText').textContent = `GitHub Actions を起動しました（直近${hours}時間）。完了までそのままお待ちください…`;
+    startPollingWorkflow();
+  } catch (e) {
+    $('runBtn').disabled = false;
+    showDigestNotice('巡回を開始できませんでした: ' + e.message);
+  }
 });
 
-// ---------------- 要約 ----------------
-let videos = [], lastFeed = 0;
+function startPollingWorkflow() {
+  if (pollTimer) clearInterval(pollTimer);
+  let ticks = 0;
+  pollTimer = setInterval(async () => {
+    ticks++;
+    try {
+      const cfg = loadConfig();
+      const data = await ghApi(`/repos/${cfg.repo}/actions/workflows/daily-digest.yml/runs?per_page=1`);
+      const run = (data.workflow_runs || [])[0];
+      if (!run) return;
+      if (run.status === 'completed') {
+        clearInterval(pollTimer);
+        pollTimer = null;
+        $('runBtn').disabled = false;
+        $('runProgress').hidden = true;
+        if (run.conclusion === 'success') {
+          showDigestNotice('✓ 巡回が完了しました！GitHub Pages の反映に数十秒かかる場合があります。', true);
+          setTimeout(() => { loadMeta(); loadFeed(); }, 4000);
+        } else {
+          showDigestNotice(`巡回が終了しました（結果: ${run.conclusion}）。設定タブからログを確認できます。`);
+        }
+      } else {
+        $('runProgressText').textContent = `GitHub Actions 実行中（状態: ${run.status}）…`;
+      }
+    } catch {}
+    if (ticks > 90) {
+      clearInterval(pollTimer);
+      pollTimer = null;
+      $('runBtn').disabled = false;
+    }
+  }, 5000);
+}
+
+// ---------------- 要約フィード ----------------
+let videos = [];
 const SEEN_KEY = 'digest.seenRuns';
 const seenRuns = new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'));
-let firstVisit = !localStorage.getItem(SEEN_KEY);
-const openTx = new Set(), expanded = new Set();
+const firstVisit = !localStorage.getItem(SEEN_KEY);
+const expanded = new Set();
+let shownDays = 30;
 
 async function loadFeed() {
-  lastFeed = Date.now();
-  try { const d = await api(PUBLIC ? 'feed.json?t=' + Date.now() : '/api/feed'); videos = d.videos; feedDays = d.days; }
-  catch (e) { $('feed').replaceChildren(h('p', { class: 'empty', text: '読み込めませんでした: ' + e.message })); return; }
-  const chs = [...new Set(videos.map(v => v.channel))].sort((a, b) => a.localeCompare(b, 'ja'));
+  try {
+    const res = await fetch('feed.json?t=' + Date.now());
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const d = await res.json();
+    videos = d.videos || [];
+  } catch (e) {
+    $('feed').replaceChildren(h('p', { class: 'empty', text: '読み込めませんでした: ' + e.message }));
+    return;
+  }
+  const chs = [...new Set(videos.map(v => v.channel).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ja'));
   const cur = $('fChannel').value;
-  $('fChannel').replaceChildren(h('option', { value: '', text: 'すべてのチャンネル' }), ...chs.map(c => h('option', { value: c, text: c })));
+  $('fChannel').replaceChildren(
+    h('option', { value: '', text: 'すべてのチャンネル' }),
+    ...chs.map(c => h('option', { value: c, text: c }))
+  );
   $('fChannel').value = chs.includes(cur) ? cur : '';
   renderFeed();
-  // 一度表示した巡回は「新着」を外す（次に開いたとき）
-  const runs = videos.filter(v => v.summary).map(v => v.run);
+
+  const runs = videos.filter(v => v.summary && v.run).map(v => v.run);
   if (firstVisit) runs.forEach(r => seenRuns.add(r));
-  setTimeout(() => { runs.forEach(r => seenRuns.add(r)); localStorage.setItem(SEEN_KEY, JSON.stringify([...seenRuns].slice(-200))); }, 3000);
+  setTimeout(() => {
+    runs.forEach(r => seenRuns.add(r));
+    localStorage.setItem(SEEN_KEY, JSON.stringify([...seenRuns].slice(-200)));
+  }, 3000);
 }
-let feedDays = 30;
+
 $('fChannel').addEventListener('change', renderFeed);
+$('fQuery').addEventListener('input', renderFeed);
 
-function stateOf(v) {
-  if (v.summary) return null;
-  if (v.status === 'ok' && v.summary_error) return ['err', '要約できませんでした: ' + v.summary_error];
-  if (v.status === 'ok') return ['', '要約を待っています'];
-  if (v.status === 'pending' || !v.status) return ['', '文字起こしを待っています'];
-  if (v.status === 'not_yet') return ['', 'ライブ中・配信予定のため、次の巡回で取ります'];
-  if (v.status === 'not_tried') return ['', '時間切れのため、次の巡回で取ります'];
-  return ['err', '文字起こしできませんでした（' + (v.error || v.status) + '）'];
-}
-
-let shownDays = 30;   // 公開用は過去の分も全部あるので、公開日の30日分ずつ出す
 function renderFeed() {
   const ch = $('fChannel').value;
-  const all = videos.filter(v => !ch || v.channel === ch);
-  let list = all, rest = 0;
-  if (PUBLIC) {
-    const days = [...new Set(all.map(v => (v.published || '').slice(0, 10)))];
-    const cut = days[shownDays - 1] || '';
-    list = all.filter(v => (v.published || '').slice(0, 10) >= cut);
-    rest = all.length - list.length;
-  }
-  $('feedCount').textContent = !videos.length ? '' : PUBLIC ? `${all.length} 本` : `直近${feedDays}日の ${list.length} 本`;
+  const q = $('fQuery').value.trim().toLowerCase();
+  const all = videos.filter(v => {
+    if (ch && v.channel !== ch) return false;
+    if (q) {
+      const hay = `${v.title || ''} ${v.channel || ''} ${v.summary || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const days = [...new Set(all.map(v => (v.published || '').slice(0, 10)))];
+  const cut = days[shownDays - 1] || '';
+  const list = cut ? all.filter(v => (v.published || '').slice(0, 10) >= cut) : all;
+  const rest = all.length - list.length;
+
+  $('feedCount').textContent = !videos.length ? '' : `${all.length} 本`;
   const out = [];
   let day = '';
   for (const v of list) {
@@ -406,77 +547,95 @@ function renderFeed() {
   }
   if (!out.length) {
     out.push(h('div', { class: 'empty' },
-      videos.length ? 'このチャンネルの動画はありません' :
-      PUBLIC ? 'まだ要約がありません' :
-      st && !st.watching ? h('span', {}, 'まず ', h('a', { href: '#/channels', text: 'チャンネル' }), ' で巡回するチャンネルを選んでください') :
-      'まだ要約がありません。「今すぐ巡回」で集めます'));
+      videos.length
+        ? '条件に一致する動画はありません'
+        : h('span', {}, 'まだ要約がありません。', h('a', { href: '#/channels', text: 'チャンネル' }), ' タブから対象を選んでください。')));
   }
-  if (rest) out.push(h('button', { class: 'more', text: `さらに前を読む（あと ${rest} 本）`, onclick: () => { shownDays += 30; renderFeed(); } }));
+  if (rest > 0) {
+    out.push(h('button', { class: 'more', text: `さらに前を読む（あと ${rest} 本）`, onclick: () => { shownDays += 30; renderFeed(); } }));
+  }
   $('feed').replaceChildren(...out);
 }
 
 function card(v) {
-  const s = stateOf(v);
-  const isNew = v.summary && !seenRuns.has(v.run);
+  const isNew = v.summary && v.run && !seenRuns.has(v.run);
   const long = v.summary && v.summary.length > 700;
   const art = h('article', { class: 'card' + (long && !expanded.has(v.id) ? ' collapsed' : '') },
     h('div', { class: 'meta' },
       isNew ? h('span', { class: 'new', text: '新着' }) : null,
-      h('span', { text: v.channel }),
-      h('span', { text: '公開 ' + (v.published || '').slice(11) }),
+      h('span', { text: v.channel || '' }),
+      v.published ? h('span', { text: '公開 ' + v.published.slice(11) }) : null,
       v.minutes ? h('span', { text: v.minutes + '分' }) : null),
-    h('h3', {}, h('a', { href: 'https://www.youtube.com/watch?v=' + v.id, target: '_blank', rel: 'noopener', text: v.title })),
-    v.summary ? md(v.summary) : h('div', { class: 'state' + (s[0] ? ' ' + s[0] : ''), text: s[1] }));
-  const foot = h('div', { class: 'foot' });
-  if (long) foot.append(h('button', { class: 'link', text: expanded.has(v.id) ? 'たたむ' : '続きを読む', onclick: () => {
-    expanded.has(v.id) ? expanded.delete(v.id) : expanded.add(v.id); renderFeed(); } }));
-  if (v.hasText) foot.append(h('button', { class: 'link', text: openTx.has(v.id) ? '文字起こしを閉じる' : '文字起こしを読む', onclick: () => {
-    openTx.has(v.id) ? openTx.delete(v.id) : openTx.add(v.id); renderFeed(); } }));
-  if (v.hasText) foot.append(h('button', { class: 'link', text: v.summary ? '要約し直す' : '要約する', onclick: async () => {
-    try { await api('/api/resummarize', { run: v.run, id: v.id }); refreshStatus(); } catch (e) { alert(e.message); } } }));
-  if (foot.childNodes.length) art.append(foot);
-  if (openTx.has(v.id)) {
-    const pre = h('pre', { class: 'tx', text: '読み込み中…' });
-    art.append(pre);
-    api(`/api/transcript?run=${encodeURIComponent(v.run)}&id=${encodeURIComponent(v.id)}`)
-      .then(d => { pre.textContent = d.text; }).catch(e => { pre.textContent = '読めませんでした: ' + e.message; });
+    h('h3', {}, h('a', { href: 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id), target: '_blank', rel: 'noopener', text: v.title })),
+    v.summary ? md(v.summary, v.id) : h('p', { class: 'muted', text: '要約データなし' }));
+  if (long) {
+    art.append(h('div', { class: 'foot' },
+      h('button', { class: 'link', text: expanded.has(v.id) ? 'たたむ' : '続きを読む', onclick: () => {
+        expanded.has(v.id) ? expanded.delete(v.id) : expanded.add(v.id);
+        renderFeed();
+      } })));
   }
   return art;
 }
 
-// ---------------- チャンネル ----------------
-const CATS = ['日本株・相場','米国株・資産運用','ニュース・経済・政治','ビジネス・仕事','AI・IT','ランニング・運動','教養・学び','旅・グルメ','車・乗り物','英語','住まい・不動産','エンタメ・その他'];
-let chans = [], measuring = false, dirty = false;
-const collapsed = new Set(CATS);
+// ---------------- チャンネル管理（YouTube 自動同期 & GitHub 保存） ----------------
+const CATS = ['未分類', '日本株・相場', '米国株・資産運用', 'ニュース・経済・政治', 'ビジネス・仕事', 'AI・IT', 'ランニング・運動', '教養・学び', '旅・グルメ', '車・乗り物', '英語', '住まい・不動産', 'エンタメ・その他'];
+let chans = [], chansLoaded = false, dirty = false;
+const collapsed = new Set();
 
-function freqText(d) {
-  if (d == null) return measuring ? '測定中…' : '不明';
-  if (d >= 1) return `1日 ${d >= 10 ? Math.round(d) : d.toFixed(1)}本`;
-  if (d * 7 >= 1) return `週 ${Math.round(d * 7)}本`;
-  if (d * 30 >= 0.5) return `月 ${Math.round(d * 30)}本`;
-  return 'ほぼ休止';
+function showChNotice(msg, isOk = false) {
+  const box = $('chNotice');
+  if (!msg) { box.hidden = true; return; }
+  box.hidden = false;
+  box.className = 'card notice' + (isOk ? ' okbox' : '');
+  box.textContent = msg;
 }
-function byFreq(a, b) {
-  const x = a.perDay == null ? -1 : a.perDay, y = b.perDay == null ? -1 : b.perDay;
-  return y - x || a.name.localeCompare(b.name, 'ja');
-}
+
 function setDirty(v) {
   dirty = v;
   $('save').disabled = !v;
   $('chStatus').textContent = v ? '未保存の変更あり' : '';
 }
+
+async function loadChannels() {
+  try {
+    const res = await fetch('channels.json?t=' + Date.now());
+    if (res.ok) {
+      const d = await res.json();
+      chans = (d.channels || []).map(c => ({
+        id: c.id,
+        name: c.name || c.id,
+        thumbnail: c.thumbnail || '',
+        watch: !!c.watch,
+        category: c.category || '未分類',
+      }));
+    } else {
+      chans = [];
+    }
+    chansLoaded = true;
+    renderChannels();
+  } catch (e) {
+    $('list').replaceChildren(h('p', { class: 'empty', text: '読み込めませんでした: ' + e.message }));
+  }
+}
+
 function renderChannels() {
   const q = $('q').value.trim().toLowerCase();
   const onlyOn = $('onlyOn').checked;
   const picked = chans.filter(c => c.watch);
-  const perDay = picked.reduce((s, c) => s + (c.perDay || 0), 0);
-  $('chCount').textContent = `${chans.length} 件のうち ${picked.length} 件を巡回`
-    + (picked.length ? `（新着 1日 約${perDay >= 10 ? Math.round(perDay) : perDay.toFixed(1)}本・文字起こしは1本あたり動画の約4分の1の時間）` : '')
-    + (measuring ? '・更新頻度を測定中…' : '');
-  const cats = [...CATS, ...new Set(chans.map(c => c.category).filter(c => !CATS.includes(c)))];
+  $('chCount').textContent = chans.length
+    ? `全 ${chans.length} チャンネルのうち ${picked.length} 件を要約対象に選択中（毎日朝7時に直近24時間以内の新着動画を要約）`
+    : 'まだチャンネルが登録されていません。上の「YouTube 登録チャンネルを自動同期」ボタンを押して取り込んでください。';
+
+  if (!chans.length) {
+    $('list').replaceChildren(h('p', { class: 'empty', text: '「YouTube 登録チャンネルを自動同期」から全お気に入りチャンネルを取得できます。' }));
+    return;
+  }
+
+  const cats = [...new Set([...CATS, ...chans.map(c => c.category || '未分類')])];
   const out = [];
   for (const cat of cats) {
-    const all = chans.filter(c => c.category === cat).sort(byFreq);
+    const all = chans.filter(c => (c.category || '未分類') === cat).sort((a, b) => a.name.localeCompare(b.name, 'ja'));
     const items = all.filter(c => (!q || c.name.toLowerCase().includes(q)) && (!onlyOn || c.watch));
     if (!items.length) continue;
     const on = all.filter(c => c.watch).length;
@@ -485,104 +644,263 @@ function renderChannels() {
     out.push(h('section', { class: 'card cat' + (isCol ? ' collapsed-cat' : '') },
       h('div', { class: 'sec-head', onclick: e => {
           if (e.target.tagName === 'BUTTON') return;
-          collapsed.has(cat) ? collapsed.delete(cat) : collapsed.add(cat); renderChannels();
+          collapsed.has(cat) ? collapsed.delete(cat) : collapsed.add(cat);
+          renderChannels();
         } },
         h('span', { class: 'caret', text: isCol ? '▸' : '▾' }),
         h('h4', { text: cat }),
         h('span', { class: 'n', text: `${on} / ${all.length}` }),
         h('button', { text: allOn ? 'すべて外す' : 'すべて選ぶ', onclick: () => {
-          items.forEach(c => c.watch = !allOn); setDirty(true); renderChannels();
+          items.forEach(c => c.watch = !allOn);
+          setDirty(true);
+          renderChannels();
         } })),
       h('ul', {}, ...items.map(chRow))));
   }
   $('list').replaceChildren(...(out.length ? out : [h('p', { class: 'empty', text: '該当するチャンネルがありません' })]));
 }
+
 function chRow(c) {
-  const sel = h('select', { title: '分類を直す', onchange: e => { c.category = e.target.value; setDirty(true); renderChannels(); } },
-    ...[...new Set([...CATS, c.category])].map(cat => h('option', { value: cat, text: cat })));
-  sel.value = c.category;
+  const sel = h('select', { title: '分類', onchange: e => { c.category = e.target.value; setDirty(true); renderChannels(); } },
+    ...[...new Set([...CATS, c.category || '未分類'])].map(cat => h('option', { value: cat, text: cat })));
+  sel.value = c.category || '未分類';
   return h('li', { class: c.watch ? 'on' : '' },
     h('input', { type: 'checkbox', checked: c.watch, 'aria-label': c.name, onchange: e => {
-      c.watch = e.target.checked; setDirty(true); renderChannels();
+      c.watch = e.target.checked;
+      setDirty(true);
+      renderChannels();
     } }),
-    h('span', { class: 'name' }, h('a', { href: 'https://www.youtube.com/channel/' + c.id, target: '_blank', rel: 'noopener', text: c.name }),
-      c.extra ? h('span', { class: 'tag', title: 'channels.tsv に手で足したチャンネル（登録チャンネルの一覧に無い）', text: '手で追加' }) : null),
-    h('span', { class: 'freq' + (c.perDay >= 1 ? ' hot' : ''), title: '直近の投稿から出した1日あたりの本数（ショートを除く）', text: freqText(c.perDay) }),
+    c.thumbnail ? h('img', { class: 'avatar', src: c.thumbnail, alt: '', loading: 'lazy' }) : null,
+    h('span', { class: 'name' }, h('a', { href: 'https://www.youtube.com/channel/' + encodeURIComponent(c.id), target: '_blank', rel: 'noopener', text: c.name })),
     sel);
 }
-async function loadChannels() {
-  try {
-    const d = await api('/api/channels');
-    if (!chans.length) chans = d.channels;
-    else { const pd = Object.fromEntries(d.channels.map(c => [c.id, c.perDay])); chans.forEach(c => { c.perDay = pd[c.id]; }); }
-    measuring = d.measuring;
-    renderChannels();
-    if (measuring) setTimeout(loadChannels, 3000);
-  } catch (e) { $('list').replaceChildren(h('p', { class: 'empty', text: '読み込めませんでした: ' + e.message })); }
+
+// YouTube Data API v3 で全登録チャンネルを自動取得
+$('syncYtBtn').addEventListener('click', () => {
+  const cfg = loadConfig();
+  if (!cfg.googleClientId) {
+    showChNotice('先に「設定・連携」タブで Google OAuth クライアント ID を設定してください。');
+    return;
+  }
+  if (!window.google || !google.accounts || !google.accounts.oauth2) {
+    showChNotice('Google ログインライブラリの読み込み中です。数秒待ってからもう一度お試しください。');
+    return;
+  }
+  showChNotice('');
+  $('syncYtBtn').disabled = true;
+  $('syncYtBtn').textContent = 'Google 認証中…';
+
+  const tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: cfg.googleClientId.trim(),
+    scope: 'https://www.googleapis.com/auth/youtube.readonly',
+    callback: async resp => {
+      if (resp.error) {
+        $('syncYtBtn').disabled = false;
+        $('syncYtBtn').textContent = 'YouTube 登録チャンネルを自動同期';
+        showChNotice('Google 認証がキャンセルされたかエラーになりました: ' + resp.error);
+        return;
+      }
+      try {
+        await fetchAllSubscriptions(resp.access_token);
+      } catch (e) {
+        showChNotice('登録チャンネルの取得に失敗しました: ' + e.message);
+      } finally {
+        $('syncYtBtn').disabled = false;
+        $('syncYtBtn').textContent = 'YouTube 登録チャンネルを自動同期';
+      }
+    },
+  });
+  tokenClient.requestAccessToken({ prompt: '' });
+});
+
+async function fetchAllSubscriptions(accessToken) {
+  const fetched = [];
+  let pageToken = '';
+  let page = 0;
+  do {
+    page++;
+    $('syncYtBtn').textContent = `取得中… (${fetched.length}件)`;
+    const url = new URL('https://www.googleapis.com/youtube/v3/subscriptions');
+    url.searchParams.set('part', 'snippet');
+    url.searchParams.set('mine', 'true');
+    url.searchParams.set('maxResults', '50');
+    url.searchParams.set('order', 'alphabetical');
+    if (pageToken) url.searchParams.set('pageToken', pageToken);
+
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${accessToken}` } });
+    const data = await res.json();
+    if (!res.ok) throw new Error((data.error && data.error.message) || `HTTP ${res.status}`);
+
+    for (const item of data.items || []) {
+      const sn = item.snippet || {};
+      const chId = sn.resourceId && sn.resourceId.channelId;
+      if (!chId) continue;
+      const thumb = (sn.thumbnails && (sn.thumbnails.default || sn.thumbnails.medium)) || {};
+      fetched.push({
+        id: chId,
+        name: sn.title || chId,
+        thumbnail: thumb.url || '',
+      });
+    }
+    pageToken = data.nextPageToken || '';
+  } while (pageToken && page < 50);
+
+  // 既存の選択状態・カテゴリを保持しつつマージ
+  const prevMap = new Map(chans.map(c => [c.id, c]));
+  let addedCount = 0;
+  const merged = fetched.map(f => {
+    const old = prevMap.get(f.id);
+    if (!old) addedCount++;
+    return {
+      id: f.id,
+      name: f.name,
+      thumbnail: f.thumbnail || (old ? old.thumbnail : ''),
+      watch: old ? !!old.watch : false,
+      category: old ? (old.category || '未分類') : '未分類',
+    };
+  });
+  // 手動追加などで YouTube 登録一覧にない既存 ON チャンネルも残す
+  const fetchedIds = new Set(fetched.map(f => f.id));
+  for (const old of chans) {
+    if (!fetchedIds.has(old.id) && old.watch) merged.push(old);
+  }
+
+  chans = merged;
+  setDirty(true);
+  renderChannels();
+  showChNotice(`✓ YouTube から ${fetched.length} 件の登録チャンネルを取得しました（新規 ${addedCount} 件）。要約したいチャンネルにチェックを入れて「GitHub に保存」を押してください。`, true);
 }
+
+// GitHub Contents API で channels.json を保存
 async function saveChannels() {
+  const cfg = loadConfig();
+  if (!cfg.ghToken) {
+    showChNotice('保存するには、先に「設定・連携」タブで GitHub トークンを設定してください。');
+    return;
+  }
   $('save').disabled = true;
-  $('chStatus').textContent = '保存中…';
+  $('chStatus').textContent = 'GitHub に保存中…';
+  showChNotice('');
   try {
-    const j = await api('/api/save', { watch: chans.filter(c => c.watch).map(c => c.id),
-                                       categories: Object.fromEntries(chans.map(c => [c.id, c.category])) });
+    let sha = undefined;
+    try {
+      const cur = await ghApi(`/repos/${cfg.repo}/contents/channels.json`);
+      sha = cur && cur.sha;
+    } catch {}
+
+    const payload = {
+      updatedAt: new Date().toISOString(),
+      channels: chans.map(c => ({
+        id: c.id,
+        name: c.name,
+        thumbnail: c.thumbnail || '',
+        watch: !!c.watch,
+        category: c.category || '未分類',
+      })),
+    };
+    const watchCount = payload.channels.filter(c => c.watch).length;
+    await ghApi(`/repos/${cfg.repo}/contents/channels.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: `チャンネル設定を更新（対象 ${watchCount} / 全 ${payload.channels.length} 件）`,
+        content: toBase64Utf8(JSON.stringify(payload, null, 2) + '\n'),
+        ...(sha ? { sha } : {}),
+      }),
+    });
     setDirty(false);
-    $('chStatus').textContent = `保存しました（${j.saved} 件）`;
-    refreshStatus();
+    $('chStatus').textContent = `保存しました（対象 ${watchCount} 件）`;
+    showChNotice(`✓ GitHub の channels.json を更新しました（要約対象: ${watchCount} 件）。毎朝 7:00 の自動巡回および「今すぐ巡回」に反映されます。`, true);
   } catch (e) {
     $('save').disabled = false;
-    $('chStatus').textContent = '保存できませんでした: ' + e.message;
+    $('chStatus').textContent = '保存失敗';
+    showChNotice('GitHub への保存に失敗しました: ' + e.message);
   }
 }
+
+$('addChBtn').addEventListener('click', () => {
+  const id = $('addChId').value.trim();
+  const name = $('addChName').value.trim() || id;
+  if (!id) return;
+  if (chans.some(c => c.id === id)) {
+    showChNotice('そのチャンネル ID はすでに一覧にあります。');
+    return;
+  }
+  chans.unshift({ id, name, thumbnail: '', watch: true, category: '未分類' });
+  $('addChId').value = '';
+  $('addChName').value = '';
+  setDirty(true);
+  renderChannels();
+});
+
 $('q').addEventListener('input', renderChannels);
 $('onlyOn').addEventListener('change', renderChannels);
 $('save').addEventListener('click', saveChannels);
 window.addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
 
-// ---------------- 自動巡回 ----------------
-function renderAuto() {
-  if (!st) return;
-  if (document.activeElement !== $('autoTime')) $('autoTime').value = st.settings.time;
-  $('autoOn').checked = st.settings.auto;
-  $('autoTime').disabled = !st.settings.auto;
-  const t = st.tools;
-  const tool = (ok, label) => h('span', { class: ok ? 'ok' : 'ng', text: (ok ? '✓ ' : '✗ ') + label });
+// ---------------- 設定・連携タブ ----------------
+async function renderSettings() {
+  const cfg = loadConfig();
+  $('cfgGoogleClientId').value = cfg.googleClientId;
+  $('cfgGhToken').value = cfg.ghToken;
+  $('cfgRepo').value = cfg.repo;
+
   $('stateList').replaceChildren(
-    h('dt', { text: '次の自動巡回' }), h('dd', { text: st.nextAuto ? relDay(st.nextAuto) : 'オフ' }),
-    h('dt', { text: '前回の巡回' }), h('dd', { text: st.lastRun ? when(st.lastRun) : 'まだ' }),
-    h('dt', { text: '巡回するチャンネル' }), h('dd', {}, `${st.watching} 件 `, h('a', { href: '#/channels', text: '選ぶ' })),
-    h('dt', { text: '使う道具' }), h('dd', {}, tool(t['yt-dlp'], 'yt-dlp'), '　', tool(t.deno, 'Deno'), '　', tool(t.claude, 'claude（要約）')),
-    h('dt', { text: 'Claude のログイン' }), h('dd', {}, ...claudeState()));
-  const body = $('residentBody');
-  if (st.resident) {
-    body.replaceChildren(h('p', { class: 'ok', style: 'margin:0', text: '✓ Mac にログインすると、この画面が自動で立ち上がります。' }),
-      h('p', { class: 'muted', text: 'ブラウザで http://localhost:8765 をブックマークしておけば、いつでも要約を読めます。' }));
-  } else {
-    body.replaceChildren(
-      h('p', { class: 'ng', style: 'margin:0 0 6px', text: st.installed ? '登録はありますが、今はターミナルから手で立ち上げた画面です。'
-                                                                : '今はターミナルから手で立ち上げています。ターミナルを閉じるとこの画面も自動巡回も止まります。' }),
-      h('p', { style: 'margin:0 0 6px', text: 'Mac にログインしたら自動で立ち上がるようにするには、ターミナルで次を一度だけ実行します。' }),
-      h('p', {}, h('code', { text: 'cd ~/Projects/youtube-digest && .venv/bin/python app.py install' })),
-      h('p', { class: 'muted', text: 'そのあと http://localhost:8765 をブックマークしておけば、いつでも開けます。やめるときは app.py uninstall。' }));
+    h('dt', { text: 'スケジュール' }), h('dd', { text: '毎日 07:00（日本時間）' }),
+    h('dt', { text: '対象動画' }), h('dd', { text: '要約対象チャンネルの直近24時間以内の新着動画' }),
+    h('dt', { text: '要約エンジン' }), h('dd', { text: 'Gemini API（gemini-helium）' }),
+    h('dt', { text: 'リポジトリ' }), h('dd', {}, h('a', { href: `https://github.com/${cfg.repo}`, target: '_blank', rel: 'noopener', text: cfg.repo })),
+    h('dt', { text: 'Google 連携' }), h('dd', { class: cfg.googleClientId ? 'ok' : 'ng', text: cfg.googleClientId ? '✓ クライアント ID 設定済み' : '未設定' }),
+    h('dt', { text: 'GitHub 連携' }), h('dd', { class: cfg.ghToken ? 'ok' : 'ng', text: cfg.ghToken ? '✓ トークン設定済み' : '未設定' }),
+  );
+
+  try {
+    const data = await ghApi(`/repos/${cfg.repo}/actions/workflows/daily-digest.yml/runs?per_page=5`);
+    const runs = data.workflow_runs || [];
+    if (!runs.length) {
+      $('runsList').replaceChildren(h('li', { class: 'muted', text: 'まだ実行履歴がありません。' }));
+    } else {
+      $('runsList').replaceChildren(...runs.map(r =>
+        h('li', {},
+          h('span', { class: r.conclusion === 'success' ? 'ok' : r.status !== 'completed' ? '' : 'ng',
+            text: r.status !== 'completed' ? `● ${r.status}` : (r.conclusion === 'success' ? '✓ 成功' : `✗ ${r.conclusion}`) }),
+          h('span', { text: formatIsoJst(r.created_at) }),
+          h('span', { class: 'muted', text: r.event }),
+          h('a', { href: r.html_url, target: '_blank', rel: 'noopener', text: 'ログを見る' }))));
+    }
+  } catch (e) {
+    $('runsList').replaceChildren(h('li', { class: 'muted', text: '履歴を取得できませんでした: ' + e.message }));
   }
 }
-function claudeState() {
-  const c = st.claude;
-  if (c.login === 'running' || c.ok === false || c.login === 'failed') return loginBox(true);
-  const check = h('button', { class: 'link', text: '確かめる', onclick: async () => {
-    check.disabled = true; check.textContent = '確かめています…';
-    await api('/api/claude/check', {}); setTimeout(refreshStatus, 8000);
-  } });
-  if (c.ok) return [h('span', { class: 'ok', text: '✓ 使えます' }), h('span', { class: 'muted', text: `（${when(c.checked)} に確認）　` }), check];
-  return [h('span', { class: 'muted', text: c.checked ? '確かめられませんでした: ' + c.error + '　' : 'まだ確かめていません　' }), check];
-}
-async function saveAuto(body) {
-  $('autoSaved').textContent = '保存中…';
-  try { st = await api('/api/settings', body); $('autoSaved').textContent = '保存しました'; renderAuto(); refreshStatus(); }
-  catch (e) { $('autoSaved').textContent = '保存できませんでした: ' + e.message; }
-}
-$('autoOn').addEventListener('change', e => saveAuto({ auto: e.target.checked, time: $('autoTime').value }));
-$('autoTime').addEventListener('change', e => saveAuto({ time: e.target.value }));
+
+$('cfgSaveBtn').addEventListener('click', () => {
+  saveConfig({
+    googleClientId: $('cfgGoogleClientId').value.trim(),
+    ghToken: $('cfgGhToken').value.trim(),
+    repo: $('cfgRepo').value.trim() || detectDefaultRepo(),
+  });
+  $('cfgMsg').textContent = '✓ 保存しました';
+  renderSettings();
+});
+
+$('cfgTestBtn').addEventListener('click', async () => {
+  const cfg = {
+    googleClientId: $('cfgGoogleClientId').value.trim(),
+    ghToken: $('cfgGhToken').value.trim(),
+    repo: $('cfgRepo').value.trim() || detectDefaultRepo(),
+  };
+  saveConfig(cfg);
+  $('cfgMsg').textContent = '確認中…';
+  try {
+    const r = await ghApi(`/repos/${cfg.repo}`);
+    const canPush = r.permissions && r.permissions.push;
+    $('cfgMsg').textContent = canPush
+      ? `✓ ${r.full_name} への書き込み権限を確認しました！`
+      : `⚠ ${r.full_name} は読めますが、書き込み権限（Contents: Read and write）がありません`;
+  } catch (e) {
+    $('cfgMsg').textContent = '✗ 接続エラー: ' + e.message;
+  }
+});
 
 route();
 </script>
