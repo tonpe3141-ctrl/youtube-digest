@@ -37,6 +37,7 @@ YT_NS = "{http://www.youtube.com/xml/schemas/2015}"
 
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1/interactions"
 DEFAULT_MODEL = "gemini-helium"
+FALLBACK_MODELS = ["gemini-helium", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 
 SUMMARY_PROMPT = """\
 このYouTube動画の内容を日本語でわかりやすく要約してください。
@@ -52,6 +53,8 @@ SUMMARY_PROMPT = """\
 """
 
 print_lock = threading.Lock()
+exhausted_models: set[str] = set()
+exhausted_lock = threading.Lock()
 
 
 def log(msg: str) -> None:
@@ -124,66 +127,83 @@ def summarize_video_with_gemini(
     max_retries: int = 2,
     timeout_sec: int = 150,
 ) -> str:
-    """Call Gemini Interactions API directly with a public YouTube URL."""
-    payload = {
-        "model": model,
-        "input": [
-            {
-                "type": "video",
-                "uri": f"https://www.youtube.com/watch?v={video_id}",
-            },
-            {
-                "type": "text",
-                "text": SUMMARY_PROMPT,
-            },
-        ],
-    }
-    data = json.dumps(payload).encode("utf-8")
-
-    backoff = 5
+    """Call Gemini Interactions API directly with a public YouTube URL.
+    Automatically falls back to secondary models when a model hits daily 429 quota.
+    """
+    model_chain = [model] + [m for m in FALLBACK_MODELS if m != model]
     last_err: Exception | None = None
-    for attempt in range(1, max_retries + 1):
-        req = urllib.request.Request(
-            GEMINI_ENDPOINT,
-            data=data,
-            headers={
-                "Content-Type": "application/json",
-                "x-goog-api-key": api_key,
-            },
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
-            parts: list[str] = []
-            for step in body.get("steps", []):
-                if step.get("type") == "model_output":
-                    for item in step.get("content", []):
-                        if item.get("type") == "text" and item.get("text"):
-                            parts.append(item["text"])
-            text = "\n".join(parts).strip()
-            if not text:
-                raise RuntimeError(f"Empty summary returned (status={body.get('status')})")
-            return text
-        except urllib.error.HTTPError as e:
-            err_body = e.read().decode("utf-8", errors="replace")
-            last_err = RuntimeError(f"HTTP {e.code}: {err_body[:300]}")
-            if e.code in (429, 500, 502, 503, 504) and attempt < max_retries:
-                log(f"  [retry {attempt}/{max_retries}] {video_id} HTTP {e.code}, waiting {backoff}s...")
-                time.sleep(backoff)
-                backoff *= 3
-                continue
-            raise last_err
-        except Exception as e:
-            last_err = e
-            if attempt < max_retries:
-                log(f"  [retry {attempt}/{max_retries}] {video_id} {e}, waiting {backoff}s...")
-                time.sleep(backoff)
-                backoff *= 3
-                continue
-            raise
 
-    raise last_err or RuntimeError("Unknown Gemini API failure")
+    for current_model in model_chain:
+        with exhausted_lock:
+            if current_model in exhausted_models:
+                continue
+
+        payload = {
+            "model": current_model,
+            "input": [
+                {
+                    "type": "video",
+                    "uri": f"https://www.youtube.com/watch?v={video_id}",
+                },
+                {
+                    "type": "text",
+                    "text": SUMMARY_PROMPT,
+                },
+            ],
+        }
+        data = json.dumps(payload).encode("utf-8")
+
+        backoff = 5
+        for attempt in range(1, max_retries + 1):
+            req = urllib.request.Request(
+                GEMINI_ENDPOINT,
+                data=data,
+                headers={
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": api_key,
+                },
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                parts: list[str] = []
+                for step in body.get("steps", []):
+                    if step.get("type") == "model_output":
+                        for item in step.get("content", []):
+                            if item.get("type") == "text" and item.get("text"):
+                                parts.append(item["text"])
+                text = "\n".join(parts).strip()
+                if not text:
+                    raise RuntimeError(f"Empty summary returned (status={body.get('status')})")
+                return text
+            except urllib.error.HTTPError as e:
+                err_body = e.read().decode("utf-8", errors="replace")
+                last_err = RuntimeError(f"HTTP {e.code} ({current_model}): {err_body[:300]}")
+                # If daily quota exceeded, mark this model exhausted and try next fallback model immediately
+                if e.code == 429 and ("per day" in err_body.lower() or "free tier" in err_body.lower()):
+                    with exhausted_lock:
+                        exhausted_models.add(current_model)
+                    log(f"  [fallback] {current_model} hit daily limit -> switching model...")
+                    break
+                if e.code in (429, 500, 502, 503, 504) and attempt < max_retries:
+                    log(f"  [retry {attempt}/{max_retries}] {video_id} ({current_model}) HTTP {e.code}, waiting {backoff}s...")
+                    time.sleep(backoff)
+                    backoff *= 3
+                    continue
+                if e.code == 429:
+                    break
+                raise last_err
+            except Exception as e:
+                last_err = e
+                if attempt < max_retries:
+                    log(f"  [retry {attempt}/{max_retries}] {video_id} ({current_model}) {e}, waiting {backoff}s...")
+                    time.sleep(backoff)
+                    backoff *= 3
+                    continue
+                raise
+
+    raise last_err or RuntimeError("All Gemini models failed or exhausted daily quota")
 
 
 def main() -> int:
