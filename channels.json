@@ -1,4 +1,2574 @@
 {
-  "updatedAt": "",
-  "channels": []
+  "updatedAt": "2026-12-27T22:12:55.065Z",
+  "channels": [
+    {
+      "id": "UCy_ybB4lQ3HwwYfTkvRNJLg",
+      "name": "1UP投資部屋",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_m0UPy3Ee_PyX4vM7M44H95T0llswcIP2olAoVKkbTcEw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "日本株・相場"
+    },
+    {
+      "id": "UCD8nhqcmbECojMcN9G5hlhQ",
+      "name": "1分で分かる日本の歴史",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lOihDz1Y-75ezcyfUGYqH05Xpid-g514ggPhnO5OlKdQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCZRu1Rl4wac6Wr4PkbzclaA",
+      "name": "2chお金スレ",
+      "thumbnail": "https://yt3.ggpht.com/PhLH-vQmyILtdsbHQ0rayyOC1oMHzGI0cBeYUf6mPTx9DZQeGXhu2b_01-s5E4V-EY2tn7k8=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCB1dgsqLiEp57oDAyNV_vww",
+      "name": "ABEMA Prime #アベプラ【公式】",
+      "thumbnail": "https://yt3.ggpht.com/acOK5CXcobi6sLHo_bvMvDvdgI0wWxYbLWzpXXQHe2thRNQ87aTAAe-4U_DcdJtVpe5QiaXJQQE=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "ニュース・経済・政治"
+    },
+    {
+      "id": "UCk5a240pQsTVT9CWPnTyIJw",
+      "name": "ABEMAニュース【公式】",
+      "thumbnail": "https://yt3.ggpht.com/4BXNoPDbAHfqEH-KNYC71Rt9VIamw1U5QOEGRIom1Kkh931yLsQYJ_rD2Wy0VDqZ2XClU1LfU_Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCui15pJvYCUIbbUCGodOwYw",
+      "name": "AIMITSU / あいみつ",
+      "thumbnail": "https://yt3.ggpht.com/kP36Yl6O5XCNzydL5Bs7ni8t4dikpNIxGXAxQBTQGkDGTZ9kX890Ao9HLIUvmKATT8H3vFH4=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCJRUWZsQXvLlBOUeZdtIcYQ",
+      "name": "AIキャンプ / 中村俊也",
+      "thumbnail": "https://yt3.ggpht.com/4cEqbTa8_buTzASPlKnSCowqBJX9dkkbATA33iWbbys8znV5olBKMVfLtf6nksxgjB2Nz-MS=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCAmdG83hIqRQfwLaNQS7H2w",
+      "name": "AIワークフロー解説のトモ",
+      "thumbnail": "https://yt3.ggpht.com/MCOheTJ77nTtoGdMXMR1S9kLbcQjWzIgR2LNNPLjjR_6tx12aVXMyrPBZ1NJnfCVOHOdapC2Drw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCcXtyjK8wagT5LWS5bBgPPQ",
+      "name": "amity_sensei",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kfK-UeVin-Oq4XaM-VkKxsBMeGcYRGavwJpn9obIcR8UM=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCY4gDM9wcE0FggEsZZWBf6Q",
+      "name": "BAKI TV",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lpJyo-0fwNwSS1MscNDMKnrSH3Oc8LmoFH7IOZwgFLqA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCcrpFRRYkH185Xb8D-JQT7Q",
+      "name": "Bappa Shota",
+      "thumbnail": "https://yt3.ggpht.com/1sJp6vsiAIyvm4n1w4sK6ZILM3iD1gstDJN1bsGEZRPHGtjmzzcAJqDZ3vIpQC1D6bAehTGPSQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCIjeslou8QKTRCWnTX1228Q",
+      "name": "Bobby Maihama",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_m8TbuvgNS2DWt9acljJ8B98lAiZQM2MWx9c0M9eQqFvA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC75KuCecKVZt7Wzu9yAU99A",
+      "name": "BUCKET LIST〜死ぬまでにしたいこと〜",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lAiwJg05ADAE5CP6FDu5K6YU5xms_wNHHddjaBfSAoVOY=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCHa7PRKgRz6s_gJb8Xad6eA",
+      "name": "Cardboard World",
+      "thumbnail": "https://yt3.ggpht.com/9gmB8wk6uKelAGd2qKXSyLR0CNkNJkCaUve7fe-1LgZDBNJVY0jRHxo1JmrZQkiOH00JfL6l=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCFzoVMKtzzzWs8P4x0fEv7g",
+      "name": "DEF VIDEO",
+      "thumbnail": "https://yt3.ggpht.com/hzT8fCudmmPj1MaLUWdGWrPu79HOuARRshFsQBbu1cduaKhrbS9bG_ttzVyJ6TmvWUNCZiOh=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCgwv23FVv3lqh567yagXfNg",
+      "name": "DisneyMusicVEVO",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lvNHhhb5UzdKLCer4xytxAB8bki4wJ5Kxr7oRanaGZsbU=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCacmUS5IWcTzpI3b4ZkkSgw",
+      "name": "E-CarLife with 五味やすたか",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nYAgKN8UlDzGD3kAyoJFhArDC2Za-4mO6dupw-FTnCy7Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCqnx3kAyGtC8KT2Fqiii1Xw",
+      "name": "FALcone-ゲーム庫-",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lSBO24jqAVKYC_7zSC6n6b1_zNVxbC__MK37BvQeg8aQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC1YCT9S8BFkXMYfOn6x0sgg",
+      "name": "FXメガバンク – 今日から使えるトレード講座",
+      "thumbnail": "https://yt3.ggpht.com/fH-Y5BjSo5DLsXrTto3j2RaXqQsv7vyanLc0UMZ0uYvgdtfhtyw8b3bZ0DHc7d8zeiMxRzXq=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCBPJWA4QQM47ZuIVSC8pMVw",
+      "name": "Genki Nishida / FIRE LIFE in Thailand",
+      "thumbnail": "https://yt3.ggpht.com/4Oq_w5wthI4jXxfhDDGu38qYUfBPBmxCrIyDfsE_EJu-cQdE9-V9Kn8qxEKnffR2MrqDMgRj=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC-db7Tl3VZJIlICjaoV69iA",
+      "name": "GOOD CARLIFE Channel /ゼミッタ",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nXFr_hVJmgtXTZD1hFXfobJuV4HhfOgMwkicYR28u9vO4=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCFDL0NuxUBAvvu1PnIwW2ww",
+      "name": "Goose house",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mq37pv-y1QgfSwXkX2HrhDpW5_hS3jpT_H4SE7QizhO_o=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCGi4uXEpEDbCZSsI_eF0RCA",
+      "name": "HIROCODE.",
+      "thumbnail": "https://yt3.ggpht.com/w06eEKO-USrXXsaw14RWnam-JI0wlD4yHXRrxsaYY3f19tXVM9gDxHaBqZ0kRXbR23P0AZp_9g=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCIZpr82F0NgtLyve9LJT83w",
+      "name": "IRTV for YouTube",
+      "thumbnail": "https://yt3.ggpht.com/m3Z-Xqu-yek83AEZNVRPcsaKrwoKjpZU8a8t6eAoG06lebnhYgVALfipldaPiWLfvrJk3IFPIjY=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCWy9rVQuqWaJD_1eBTqMK_w",
+      "name": "Japanese stock analysis by Invester Rerations manager",
+      "thumbnail": "https://yt3.ggpht.com/51mkDQ6MBL7l39mx1J0HZorVgRyqiMKM9UiVOQdO_se_detzC6HdIZGyBbPpcFzjK5ha6Wx7vAU=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCyReeCXV_H5dDbgrFhbu1Cg",
+      "name": "Semi-retired life log in Japan",
+      "thumbnail": "https://yt3.ggpht.com/M98AmPYf8pMuzoQFRym0JSQyhRbA5LgXmeLH5tqg_zxLocCH7vBHVB5U_6t0ypqCfw_9qWnkzQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCcKhxPncuXRB8w6l0Ccv7Lg",
+      "name": "Kamitake Channel",
+      "thumbnail": "https://yt3.ggpht.com/g0LQ2bXoNmmPX2qXvuGO5oO-0WQRcAaGPZ7V-n2Uh6q0-BLb-WXLGYcU0Tg87ZIvQkUr1KdEww=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCfapRkagDtoQEkGeyD3uERQ",
+      "name": "KEITO【AI&WEB ch】",
+      "thumbnail": "https://yt3.ggpht.com/0otq8FF5MacAFNvzxkhmtabKycGn8sMstU61byLLVRNmHygpVEqTPyBnQi6dZdhd33asub53=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCoGemLGsywLvQuokujzlZEQ",
+      "name": "KMBアウトドア。",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nH5xlvT71XJYs2dq4FEUHQFFfUu_vsxyJ40NZXnv9O9Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCkSr_yFB3Oc4cYSBoydXJNg",
+      "name": "kurakama's Japan travel & gourmet",
+      "thumbnail": "https://yt3.ggpht.com/VkJJ3MnN_VP7uMcsnwquHYq8rxtncTolJmaYWGSMGeAoWZwrs6PAMb_43Y5orXj-KO5yBUh90Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCQU_9WCmWtH9mAI4HcyOeXw",
+      "name": "Leo Tohyama",
+      "thumbnail": "https://yt3.ggpht.com/LSt-AImG9Xa5Pl7RK8lzLIPDyTfO61b0IWD1xgIrf852Y8o523RPLhBER5T4qGSlwN0YE8Z-yw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCtLo4nwb3ObCDZ4m8b8u7fA",
+      "name": "LOVECARS!TV!",
+      "thumbnail": "https://yt3.ggpht.com/-j3rZnGaBq0YkqVcDGLsPMg0lU9MMoUHYWhDxq5bunvNCDVMcvmk59awlp2yp7289JIPat48=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCMk3dR0S-qgjFsiaB0B03VA",
+      "name": "MABP Maverick",
+      "thumbnail": "https://yt3.ggpht.com/5jjpHjbyVzy7wlvG2ghar8_fgf6_oqNqc_N9IDQy63PidYrfQJktV2Cgm98c6IX7zH995FZ0=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCRzaLTMGrECyGkjjuT9OFwQ",
+      "name": "Maibaru Travel",
+      "thumbnail": "https://yt3.ggpht.com/8YQY1Zghx1_cAF7pV4YgnReJ206FCTA8FMfQSrN7tmmjLz-jAETjT8TQZReuXcLAfvY30Tb0Ig=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCDhvj3uSBpz25_NX0oSg64g",
+      "name": "MARCHINGTOKYO",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mdWRQxAiPeDGD9PQENzOAgFTu6f8iopKH3Eh9KU0c=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UChxtIA33ty53Hh4MmkXNASg",
+      "name": "mikimiki web スクール",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mulmsFv37idQvPzuFc8yZcRJ0m3FleHxi_vUIFQuNoXpQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UChD63R31attT5w8WOZeuXyg",
+      "name": "NI-WORK",
+      "thumbnail": "https://yt3.ggpht.com/H2N-CmxcH8T0-fQIzcV4GNTYxbx5TiVcScamcu8MhmSNMDf935df-ys6NSaiAv1Hto7T045hNw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCaD-0G5ElWKkHZZBIe4JH6w",
+      "name": "NIKKEI マネーのまなび",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lWkt8AtKEEfj3w1GJm-H5QGXGMZEHh9aN70KLcWG86Og=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCkH3CcMfqww9RsZvPRPkAJA",
+      "name": "Nintendo 公式チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kWAjWA0CQHgV5tRo-8aZ-Uk8OI22tGLRFaFvulL5QiPik=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCoshEroE4CjwqZh-e686DBQ",
+      "name": "No Groove No Move",
+      "thumbnail": "https://yt3.ggpht.com/AiLIYn58H_V5cEp-d5fCyRsaIlRWlsnUAa5qJLGB17MUXIprt6dRIvL0ZIhgMsCfrIfmsSx0hQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCOX7X_ddhi1oXurSbJsk45Q",
+      "name": "NOBU塾 〜BLACK  BOX〜",
+      "thumbnail": "https://yt3.ggpht.com/VrC_2GBg_m2p1OebC-q2vMG9GgVrJKsvf1VQPi6nr7GrNJUj8GZz3TAIWPg-Bwhcn2eiMj73lw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC54sClWiSScAfSfts9Cmk0Q",
+      "name": "Microsoft Excel Tutorial",
+      "thumbnail": "https://yt3.ggpht.com/NU3N_PpeHZePeYq6zLiV9R5VGzHVtcJheJNKqRqqcixVEteEhdW55O270f6p4Ol9jj8BB9TyYw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCbtU9uJi2Nr1M-fMafm2LZQ",
+      "name": "osada【abroad Vlog】",
+      "thumbnail": "https://yt3.ggpht.com/bmwNEFUUWv1HJKhybKYDBAZtteLsFKyy6DUfg4DJnuU21KaTRFrHQgW3f9sB7f1BN2LmkcMp=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCZZor-8vAs36TUcfdhim2Aw",
+      "name": "PAN米国株【NASDAQ100企業で20年、日米2拠点】",
+      "thumbnail": "https://yt3.ggpht.com/q6mp8rcRnBQCNAzmOIJNfemEcOkGxRUCeZ2TFS6fsFEeqZyYs7wxs5WlaLs0OWESRKSjRGBtmg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "米国株・資産運用"
+    },
+    {
+      "id": "UC8yHePe_RgUBE-waRWy6olw",
+      "name": "PIVOT 公式チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/Lm58Y_ADA-v5yYc90tyme_bG2Blb3ZPZrULSVWITIA6yVBvjX8WNm_YOSYaf-zvKNyJ3fqaguH8=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "ニュース・経済・政治"
+    },
+    {
+      "id": "UCb9iWTA-E94gXx6VfHry8Aw",
+      "name": "PLAYERS Official",
+      "thumbnail": "https://yt3.ggpht.com/DQF9WOOeKRgCZCnsXHzYC-wolf8txMHFdSw3hhjugBkg6S4LtyIxYGqKYAPhU9NDO9xIq2Lo1k8=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCem4eaCUWu-Wzp8ZuLQeFwg",
+      "name": "POCKET WIZ",
+      "thumbnail": "https://yt3.ggpht.com/KoofKIKMMzIDgBwyb8T_4isa5Ep3pi2U-dfkfpFhkS0a11V6BK0nYeMe7_8xHkIUrEuzr2ERiQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCk57CNPiYHAK9XdMc1fq7uQ",
+      "name": "PRESIDENT On Demand学び放題",
+      "thumbnail": "https://yt3.ggpht.com/Tguxjf4y1nHq6Yd5-qZlAU03ONdTqIAN6kofpssjrOMgiWl8E9hK1x9o1S0CVdgYCQwFinZ_cqQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCfFLh_1XTWlK9oHJWPleP9Q",
+      "name": "propro株式運用部",
+      "thumbnail": "https://yt3.ggpht.com/HnbA5OYyEowmauydm6XWnRYoMGQbj4UoFnuASmg_qETMe5vYqIyGJnUctaDKufYQyfS05ZsC4Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCX8CT30K6YoB8ANlWYsDESQ",
+      "name": "QQEnglish【公式】",
+      "thumbnail": "https://yt3.ggpht.com/c2nVmjzNB3xokL6xMRcFoGRrS0flWnYRCZ-z_W2Vi65o6XvgdArShi4pLY6_qDReoqgG2ypYMw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC283U3dPUk0RD-etygZJ11g",
+      "name": "RadiOyazi",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_l0a25-Jf17Gtx3PSpCBm2Qgn63EYQSQ01fCTyP3dr8iw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCFbUzdwR6xgnaCZBUTmyoEQ",
+      "name": "RED Chair",
+      "thumbnail": "https://yt3.ggpht.com/D9trTMVYVLQqBwzl-Ucnyuyjl4pFkd9gffFFv71MUBEfxF_BDE6vDfMUsU4ejotJBdMlBhn5=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCG_oqDSlIYEspNpd2H4zWhw",
+      "name": "ReHacQ−リハック−【公式】",
+      "thumbnail": "https://yt3.ggpht.com/QUGSypHhG9pJENGYJEL0yhqQWQaM7WuqSXxUVcMjwkuMRVq0hFLdlOLnNv60f-7RYvWWqsb9=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "ニュース・経済・政治"
+    },
+    {
+      "id": "UCtoF5V1HscNaPCb8i_VLM4Q",
+      "name": "Runtrip Channel",
+      "thumbnail": "https://yt3.ggpht.com/GSqZcilZ1joUargU9n_z5FxeGGDd0Lkuf4bofbCMJveZUu9P3E0tyHw8SwSej17EdgHtC3wQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "ランニング・運動"
+    },
+    {
+      "id": "UCoKRTudLOqjgdIFpCZIkW4w",
+      "name": "Rupa sensei",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nXPlolNpVbG-rJhZBluJDFgnj-ZTtruh1vtLQaoi9ciVY=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCboaqA4fwGpljEKeUjO1iVQ",
+      "name": "SHIFT AI ニュース",
+      "thumbnail": "https://yt3.ggpht.com/a3Rob6NUcGnyb0LyZF7c7p62dw1jMo2usvMOOt-GxTmk4BTp_bJRtKeWRRry2P2UqNz3Y6JREA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCOMXa6Up-Xyc4L9dd-sUElQ",
+      "name": "SPIRITS RUN",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nC9C2lACP3vSkdZ-YT0M42t-sT9NLUaQY1_A969rqxmQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCi-RCwp9qxeB7NBggALVAyw",
+      "name": "SteP Tube",
+      "thumbnail": "https://yt3.ggpht.com/4ZOhZah4LRRh2SbeC_Rgzjgjx8wIr3eTpF_CScH7JaAtJ3R5tza6qFEdNZYzlYW_aO7SDua0=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCeCmAYh1ylwIsgGrmqaklzg",
+      "name": "TBS CROSS DIG with Bloomberg",
+      "thumbnail": "https://yt3.ggpht.com/_hSlcOOtoRYLGf4S_JKQDt5QGevxbQkIjBmYXHhzboGTkw_Sx6Z5l1V_IXk0V5TrunltAn47=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC9KPuuwSyeNvVo26tf4mqPw",
+      "name": "test",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lDLrnbDils3e_PAEGM1_ThyLADZ-JUbOCW1Fwd191LHkhxU1u6kXIMAA-tYd7SYfJFyw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCa0wj8QaLu_0-e-s23dmlpw",
+      "name": "The Gavel 【投資総合スクール】",
+      "thumbnail": "https://yt3.ggpht.com/qsOoUsAdBQoQUSnb2v9FLqJ6Hj2arE5fF1BSIrz1ah9Drna4Yt3QbzhGHKXkYz7euQpK6rrB=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCrd0NQ_WdJFzb6-hGkyGtVg",
+      "name": "This is 英会話",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_laj930IaG7JCSh18TH3suT0HI_thVbVkrynb2_yDS1N-Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCDvZpvrjCMfNDMasZEmkFuQ",
+      "name": "TOLAND VLOG",
+      "thumbnail": "https://yt3.ggpht.com/s--uMgnBV2e0oil6gVobAns539vDVOWLbpKLQL3yr6GVKny_DJEH1xj3rn_n8Dwsk8C9QqXt5g=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC6YD-hqIJ1UIOcVyQ07HGAw",
+      "name": "TOMIKKU NET",
+      "thumbnail": "https://yt3.ggpht.com/zP8qkJJMCyS2DfQZf5oFybTrxe-Lgi79CMgZ3Y3PK5dZKtIsNcsVbV2diMKuUwjd-QSek5tsPw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCZcs1uE4fCIW-TKpz_b369A",
+      "name": "尾藤朋美 Tomomi Bitoh",
+      "thumbnail": "https://yt3.ggpht.com/uFK8MAgpDYWkgMA1hYIim0XPB00O2EfEFIRwsyF-bhvP44DNN104OUr5llhrBY6t7VpTUWYkPA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCE76DwRLDd0a81qEprE1ERA",
+      "name": "Trade Labo【高配当・増配株チャンネル】",
+      "thumbnail": "https://yt3.ggpht.com/HGVZJHbfz9UwizCgD5WpBJCKm2rXRBK3LGe3cRJb1FF7TPxlhJ2bz-QzxMW5qrb_JQuWpMuBSw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCkXDybF0l2XpeBZlNJjFTvw",
+      "name": "UpdataTV by WingArc1st",
+      "thumbnail": "https://yt3.ggpht.com/-fIVVM7EYhP9WKoFZQ9LNxzfb6rAGFh5assThnVRvirYeo4Bwwj7DM4R25cjAs6Oc1j7H3LD=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCssz-ymQD2AnnN_wyxX6LeQ",
+      "name": "xyz",
+      "thumbnail": "https://yt3.ggpht.com/w-pkWN-N7YHxr8Y7EstMKI4j2Rq5KF--QgsbD-p3vowYF4tzfjPjW2h6TodNxmqVU8aPuwWe1g=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCDMKk3oodt-LBkO-xcdsT3g",
+      "name": "YKKゆかこ(クルーズみっけ)",
+      "thumbnail": "https://yt3.ggpht.com/LQ0PnCzyZe-G2EwyQbBDLRiAoeYGeaoExQOjkleNLXMjR0e5MWE4omTrbeSajVt6VfxGbWlz=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCO3gOWCjoz9aeXdSUt6Fhmw",
+      "name": "Yusaku Maezawa【MZ】",
+      "thumbnail": "https://yt3.ggpht.com/PPSYWkTop7UhWUD8T3IdocoWfBfiRUTjgs5NnnnHShYQnMIv3BSXerkTp8hX7jeLnABhBWpT=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCix5u_j2mOZS9x_EPbKau4g",
+      "name": "ZAKI",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lb-UxMWsDHZIa8QhZGIadFw6inn5BjmrigLbxfFmKFaGk=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCgwbUfRPiOIif9Rj1wKIN-g",
+      "name": "『新時代の経営者』 山下誠司",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_k8WGB6z9f0wI4ikCE7V0GO2HD3PbC43t4uMJQMMhQ7Vg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCCIPlDofGZVef3HArQBRrEw",
+      "name": "【さき】のAIでええやん。",
+      "thumbnail": "https://yt3.ggpht.com/iEEWtaKYF_YU0b76nm7wgNfzvaMQW8kSPT3QvcKfpp9WKC4WFC_r8vZPK-CMo_q2ilK6kUDq=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCssJwngfgk2WiOmFBIq1DDg",
+      "name": "【ほぼ日】日本株速報ちゃんねる",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_m0AFnroVTNCpKiJsr9zkCOtKyx5zvzx8eWKuZCUCmCFg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCF0NJenyMuocFn7AhCH6jIg",
+      "name": "【まるお製作所】ランニングクラブ",
+      "thumbnail": "https://yt3.ggpht.com/Og5UyRgcwVUjRbvCIIfQHJdG7LcPY4FEROymTJp6Y2UtYfXUvaVD7BDtLndOPw9SkjyEqeOj2w=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "ランニング・運動"
+    },
+    {
+      "id": "UCgLbewDA8yoyTOYmWVI9fuQ",
+      "name": "【セレブライフ】ニューヨークの女",
+      "thumbnail": "https://yt3.ggpht.com/oKWJ_8SJR_UmCtInAlXi6G4iWW3fe4UTcsBDa37-YQa_Jfv9pmOKw9CK2DJzZhqHfRfDjqgekg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UClxUy4H_wT9h60a8fDRsokg",
+      "name": "【タカヤマラソン】チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mnz-CSYj_Ze9Fl9AVVoE9VDn6WW8YEuo8m1X77dH7EUg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "ランニング・運動"
+    },
+    {
+      "id": "UCS6av42OzHxIAC4J73IYwMA",
+      "name": "【ランニング塾】塾長 新田颯",
+      "thumbnail": "https://yt3.ggpht.com/FhhgoigLoyZLzyuHaBX2__A0TGKE-O414RzNpdp7qqGJygYHa2a0nNoDuRLmule0Ivkrrf75lVo=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "ランニング・運動"
+    },
+    {
+      "id": "UCXgUYX3TKhLDLDKDz_aLdhw",
+      "name": "【ワヤな会社の人々】 ”無理ゲー”を乗り越える日常。",
+      "thumbnail": "https://yt3.ggpht.com/QOFf6GeFCGj3PgKxpgNWiHncCRtwayPTKT08O7ObWqkI9FuI78cRa5NJLCB8Rkzp-BDWkfpa=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCFkVVgEo5E2Gk79Ah8uM7kw",
+      "name": "【休止】Zeppy投資ちゃんねる",
+      "thumbnail": "https://yt3.ggpht.com/sAeviHo5CJyYTFHXuqzJjjnlvp9Cwenr3bH5u58e79KYm3YI1oU07H4PRETwm67WmA4W90FzCJ0=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCTxDz8sXbnpYAfulQMRFNEQ",
+      "name": "【公式】竹田恒泰チャンネル 2",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nzC4ORXGDWrkcSdqbh9zNUwh1RROdYigoaB2XDRlZHgsE=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCw_yNmKaCVPtBEq_IGbFP-A",
+      "name": "【大澤】この街が好きだ〜東京の不動産屋〜",
+      "thumbnail": "https://yt3.ggpht.com/rAhyfB8qHD2Y7U2irZhw1_BwUyIvYK7tSpNmFMWI7zhre6Oz337CIH0p9jBy_4nEGACn4ck2=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UChU4moT-yZa2SNHpSbYciFw",
+      "name": "【投資塾】知らないより知っていた方が役立つ話",
+      "thumbnail": "https://yt3.ggpht.com/KZcUsfc2epKYnxcZfBYzWLcHnNHytmoV8iU-BXwWXshtFELbSXnLh7ZZf0Ch5fooUctRhzot=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCgE9lrN1n1dVKoFKSlgortg",
+      "name": "【投資家】ぽんちよ",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lmW_Pb1507F1bc-16KH_f0mVzAUfULrGyVLu875wtlfbE=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC46s7CEDGi1qL4pY-xAGlLw",
+      "name": "【投資家バク】高配当・増配株で目指せFIRE",
+      "thumbnail": "https://yt3.ggpht.com/ky3tgWdqaewMu3DOd1isonBQaamEXEB-2Llwc7sA0N6FY3X7PuKeQ7WLlgaI2B2FRxr_HimczRM=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCDRSboYVIe3iKrA6ypV92yQ",
+      "name": "【歴史入門】戦国雑記帳",
+      "thumbnail": "https://yt3.ggpht.com/2VC1PpKChWcYHxHgZ69RwPcrAiDrLR4c_Ei3p-EefwfgX4lTbWb_o5ZxApxY5R8Y8Z2YZ0Cd49Y=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCs4JETeUDLunGHzGU0mB1Vg",
+      "name": "あなたのAI顧問【黒山結音のAI駆動経営チャンネル】",
+      "thumbnail": "https://yt3.ggpht.com/HiPnTws76VQn1W8m7_tWw9EUkTE1h3BZxSWh0jDzY8Eg4g3o9XunyClIS2HhxmB-FdzN05OCDA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCwTk9STAIznJprH-jrzcqgw",
+      "name": "あなたの理想不動産",
+      "thumbnail": "https://yt3.ggpht.com/AfDQ6gZTJoiCsPIyrVYq-9iBSvmp-zAN6CteymlJgNk-flhhAMZFnPwppT9uscFdC8PY7iSc_Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC4nPvEed6-yII4LNxml8r_w",
+      "name": "あやや の ITスキルアップ塾",
+      "thumbnail": "https://yt3.ggpht.com/vnThONWxH7PNYE7n6k9HRzh8jSFleYeBrG4AIL9kkYY894SKCpyTLxy-N55YBTM2NWipNJC32Dk=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCSdDQqs0QSXT5kGzrUW9Iug",
+      "name": "いつか役に立つ教養【歴史・教養解説】",
+      "thumbnail": "https://yt3.ggpht.com/CPVpw-jdZWXvwntH7QPVHgeY7Er4syrlpJo9bVTeuXXy99jmNjWftmZ6FbgeYRnsHBE-WZ0-=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC0xRMqPOyRNPTaL6BxhbCnQ",
+      "name": "いまにゅのAIプログラミング塾",
+      "thumbnail": "https://yt3.ggpht.com/BbQS04fVhf0b6P4go-uFMkRfvGN5ZvdqT9psaMCvNuNFR06xgrb8FEisULFzCcvLuwdl_-XlJk8=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCRK7qaLk8IRZSi8Su4EGZWg",
+      "name": "うたのママパパ",
+      "thumbnail": "https://yt3.ggpht.com/74SU6Y4EH8T6HFlCHFVuCHlncRE-tkRMCkrNhvjpudBn74GyEXi996YSD0-VmTjqvNC6JabTmQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCVub5Vfg2VHUTj1FyeQy6sg",
+      "name": "うたのママパパのおうち",
+      "thumbnail": "https://yt3.ggpht.com/e3QYHd5jVZuMdfD2PtR97yiffW1Plg0KsF3LYN-Z98b3NFLNLBZ8M4odS5C_zDyJ_8FwoDZL_Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCgv5lYDF4HSmegY09vyCSCA",
+      "name": "UtaRun SUI",
+      "thumbnail": "https://yt3.ggpht.com/lrFfUGR-R8Gw6SVjDTPei-IBngbwW2dwM4rqVw1JZFJxJVSRto6Z6UrxhgvXKTCO_gydDpEKdQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCy2N-3fqs6lnwlwc2kR0iEg",
+      "name": "Umi to Fune Japanese sailer　うみと船",
+      "thumbnail": "https://yt3.ggpht.com/MYqJGVRjDG905cSnAjdzUeM_V7Wfdh8nht18oeOp4PDhwXOLch8G887DOckgkHDaPKtW5xN_Pg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCiWmm0t3SXQuvw2TEu7tM3g",
+      "name": "うゆちゃんねる",
+      "thumbnail": "https://yt3.ggpht.com/Ec3rX44MTvh5DDdrQtUGyP66AHVuRMlScnLLh7vFYKrUpavwYqEiaza52TIf_OIpNVUIaJul=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCI5qMix97T3tVZfxmHObDjA",
+      "name": "おやすみ",
+      "thumbnail": "https://yt3.ggpht.com/P5YUEgrc3LTXHF88TBuHTeCCvrjUyGcl9cZrrPdnW1K1s-Wuw5Jl86MEtSLYXYTqbSajQxcM=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC4Ub-Y_yj43aouqFbA7PwhQ",
+      "name": "おーちゃん【元外銀マン】",
+      "thumbnail": "https://yt3.ggpht.com/ziHovL4wDoeOE5UngeKp8mGJUpc4M50wFVcb1mjxyMkanUSnRUZm8bnExOINUmCEbtHVOGOQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "日本株・相場"
+    },
+    {
+      "id": "UCdqhB4vff9cWacQTRmOFbKg",
+      "name": "お祈り株投資家フラム",
+      "thumbnail": "https://yt3.ggpht.com/a9uyVbaA2llD7rhvSzrB3WMaStks6qAkQM0geldy6rqFZRcqK8U0BDemoJNMiWY9MrCpG6ETyg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCVx4SuP1joFQXoqK5JFUmsg",
+      "name": "お金のまなびば!",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nEBJWodr4HPkYVvOgYC-Hz67cmUqG3gJ9CAsCG4MRq3w=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCEyubXCmziCCb5CBGBpZHuw",
+      "name": "お金の学校 -Imagawa Money School-",
+      "thumbnail": "https://yt3.ggpht.com/b9n8FGdNt9KUnIbqLf08WZLaS4-l4i6QS-_hol-K6B7mAS2iJ4RROEacCvlMB1J3vGUKQPVH6w=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCWMrA-2fEycFnOwqzzdwWuQ",
+      "name": "かいちのAI大学 / Saix(サイクス)",
+      "thumbnail": "https://yt3.ggpht.com/jH-nOGtPoZ8UNL3o3IViGHZp6A17JIg578alY6MtKeVl113pucFg1AgBBp1oRB2fz6V6M1Ju=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCgotzaspVNEnLDoir5CZXPw",
+      "name": "かずま#ゼロから英語",
+      "thumbnail": "https://yt3.ggpht.com/gGqewo_EY141emIjZxQVyVKx9xx1XnVxgbRRROXhEzbKVF8SsK-miMcxlVBJvUineBesJedsBA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCEAWJVIGNqYlMgGOd0Tb73w",
+      "name": "かっつべ【KatTube】",
+      "thumbnail": "https://yt3.ggpht.com/R_PNmvca6nzL_dpOMG0OYx_UVTPFUParpC6VPADthoHpEgpcxV5kA6-lZDmhj1MT2oqoj4WZNg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCJg80GhmXKOkJdkoX6R2P-w",
+      "name": "くぼたび | 年300日くらい旅する夫婦",
+      "thumbnail": "https://yt3.ggpht.com/RVb6Rj_j5ZDJKxycbtl45UAnLteTriu9uFgqs89NbQ9G0iAD9vKnlhU_wApbBDEj1sKYhmMicQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCBTbx2zE1KJt8QDDUWcYipg",
+      "name": "けーくんのマラソンチャンネル",
+      "thumbnail": "https://yt3.ggpht.com/eV7sEEVivNnTPT6ZCkD9gid9T448AIHKKe7vk-_x4Pe4v6uxxDHMth9S_zXI-U3KoCi9sSm-oA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCkMe2cb8H0telQGmksiJ3fg",
+      "name": "げんたろうの投資ch【元機関投資家】",
+      "thumbnail": "https://yt3.ggpht.com/DJ-7Q4o9hgn5vV29x_ZyhHHmneCAFqVGlEqgkMl2P4qzLut8gm6xImtdz4OipRt62ii4THvBqA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCppjHa3U0tTB_0nRME0qHnA",
+      "name": "げーむよかでしょう",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lic9OtzK97r1COaeoIus6aXiBLmsFXHZ5IHt88ksMSqg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCX23v0voDwuLdlF7kNbfZFA",
+      "name": "KOTSUBU CHANNEL",
+      "thumbnail": "https://yt3.ggpht.com/CP2XvZ2keBjX4B3a3HHC_ijRz2El5NOOEGLZQhcPqMBZWK-moOnW-gxjtPl0bDt0EoB-hkTI-kc=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCy3DKudtSmhDvTJSTIeQuaA",
+      "name": "Koya Travel / Japan",
+      "thumbnail": "https://yt3.ggpht.com/U-xe2tsKG3MaR3acxUiltGNnWsaUx7XwSUDuC2uAxJNyYnp7fGBUYbzGuzraecCHV294Bx67-vw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCve7H6bxFOZcb6NIo5xPtpA",
+      "name": "こわだ君(マラソンYouTuber？)",
+      "thumbnail": "https://yt3.ggpht.com/lbJJTDA789iFFhymtCC8TbDx1SLag_lvvGlOnXIZKW7F2OSkj9GyOwPtbFSgNEtI6f3Rcis5WA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "ランニング・運動"
+    },
+    {
+      "id": "UC2Xn_1DDZJaaEtpPwh-qJtw",
+      "name": "さよなら婚活チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_km5p4U9WUBjrq2Bxvy7Ak4u-j4Vmj_urSlA63xKPTnWAE=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCc5n1PHNAS6c2a9M-VL3MWA",
+      "name": "しくじり都市 / たわらもとチャンネル",
+      "thumbnail": "https://yt3.ggpht.com/TQ5nlhrrQkea-GweThObB2hpCwqtaOl2mX0dR5kbTo-U4v4ZSwDpQTIsl0ByPyLTqLosfwRs=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCOGRMsx2g1_FqdXvFRwiB8g",
+      "name": "Japanese Traveler SHIGE",
+      "thumbnail": "https://yt3.ggpht.com/fPh3KQRrcFaMjNKorU43DgEQklzgnd0il5vFLw-0l3EBD-WW6P_ah5HBQBBz0E0Ad7OckdJDJg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCxv2fXOn1pl1X173WkSb1Mw",
+      "name": "しごおもTV  by うねり",
+      "thumbnail": "https://yt3.ggpht.com/VqVU_9YnW0aSFGBARJ8nOgt3fgrvjBy_UyAiATH1lBTg0vxQrEth-c2vciO1t_xQY97gasI=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCMO-4w50diaUC9G2FlKSOBA",
+      "name": "しごとリーチ!",
+      "thumbnail": "https://yt3.ggpht.com/q1B7g1YxyQu7ckd6zld9D0qkXjWX2UN7EUQ_3fdpTj09-R0aH7Lxy6PQrmsa9pVomaNy6hN3=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCVRnss0Ud4UsHoWMgfBuF3A",
+      "name": "しをたん",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lOw9jC0MrNaCD-y90c5j0i1Q2uvD1O2AtpYT5Fatw5BA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCljYHFazflmGaDr5Lo90KmA",
+      "name": "SUSHI RAMEN【Riku】",
+      "thumbnail": "https://yt3.ggpht.com/7ANrgmZXMd2xLOSGeCDQSalV_FILkamCQcsAHVp6c_oxYtxiEssRHGdY83csCc6sUhF9_fwXTQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC18A5-KezRSqS9mV4TX4OlQ",
+      "name": "すずゆうチャンネル",
+      "thumbnail": "https://yt3.ggpht.com/rMt3Dk8gcMHi0cFGja1B5MmVa0b_Dt4gFcf5qfzvHZLVdH0TdOpIaGiZjHWhsVgeQmsDmhhxvw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCnDImEyaEDnANjlW-f-8HIQ",
+      "name": "すんでチャンネル",
+      "thumbnail": "https://yt3.ggpht.com/0WMNZT4hmQUEUkoCiiF6DsPTalMnhP0wF4xjrg4k0hnidCox4X8uc2GAyfgcwLRZ35Dr1l8RIA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCe6tWL2GoemBsKFLyn5ZpgA",
+      "name": "せやろがいおじさんチャンネル",
+      "thumbnail": "https://yt3.ggpht.com/H-JGWQmRwhXRVShpJkFdVtQsSzjXUGRUYl7mCdpQISRlzH3_OR87ZPI5KxycLd2KmFb40FZ9hw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC9Ae8fKkQle8lkbcX_F3Z4Q",
+      "name": "Sosuke Travel Japan",
+      "thumbnail": "https://yt3.ggpht.com/W4ohXnA8-SjDTKKTyb-9gPyOf-WVoYyyv0wwzPl41LEnaM4AzO7Za_TDi2yUdDe4vKZBYAT8DoE=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCdGiL3bVReD2x9kVm2ANGrA",
+      "name": "たいそん投資-日本株ファンダ分析",
+      "thumbnail": "https://yt3.ggpht.com/Y-Lef71oC13zTenppNTwgVCmQId415eD-l8omUH8GaFdCSeOJSqrvk4qwzvaPbSVPV8Ty0DhLQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCJnO9cOnL_ACAn6tk17tmYg",
+      "name": "たかみーチャンネル",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mlVVqRdgudnbO1jLpSUm7EZYoO7z1dDYq8q46EPuX7lQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC21f1t3X_sYMD28XclLNpUw",
+      "name": "たくみっく",
+      "thumbnail": "https://yt3.ggpht.com/ExrUsEAfqibh0-5E_rTDA42HPJvPQ0lXaSqGX_wZdsjWwlP7peR41K9aopIlODOlXeUKtgJz_w=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCj2lqgZpXoWiTahb4hJdvnw",
+      "name": "たつや先生 インカム投資アカデミー",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_n0lm-Vv1TKFuL3HIgSnI3_pEHynAsazAl42peTeHdI2A=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC6uU6smfaEvk_vyVjxIOVuQ",
+      "name": "たぱぞう投資大学",
+      "thumbnail": "https://yt3.ggpht.com/3i8Sh2Jt2IGZmU_hhr0EAyYOWbZxyyEGUm_1F9ptPPhIdimjFIT4kS1x-aB_hNGxF5rWzcV_Xw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCLJNZ7osIjNix4bbkM-rj5w",
+      "name": "たまきチャンネル",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kr93FFu4-ce0qpOL_Jhe8jtfOafflNqpb3CBducD3MYw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC4Myy9m7nBkjg-ZdtEylBFg",
+      "name": "たむじょー Tamujo",
+      "thumbnail": "https://yt3.ggpht.com/s6mB5Yp-xUwE1dTvZk9NF-sZKEs7B2cZOMtcdvsmREncw_mLhgskt4Xh9qOogmjhYLqhPtGkow=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCcSFOAifd87FmsSVYwgnbAQ",
+      "name": "だいまつのどこでも探検隊",
+      "thumbnail": "https://yt3.ggpht.com/RNUuWkP4mLch6DzDdk8_V8jGydHHGITF4cZHu9dmM8gTJDHF6opKRczsHxEXlqvAG7wQelIa=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCVWwxCSms3O8bryzbxWcaIQ",
+      "name": "てつお / ゲーム考察&ストーリー解説",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_klb9R1NJGnl9dn5Ii7BHYpjCnrpTDTEc6cUub_9E_cIbo=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCkNSAQZvGzoPHN2UHE9BWcw",
+      "name": "とったび",
+      "thumbnail": "https://yt3.ggpht.com/CE9_EbuD09gk1_FU8dMYFexZNLNCOtdSj0-l0tVZ9H3pl6p2VyWYD9ut5kLwEp_K-AWRt07bzQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCqCdTmTQEMoMsmNcKTFTTWQ",
+      "name": "とっぴーの株チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/VVzbZaHezIHuYd9VHwb_8C9XyIMyoG1NffuyfeU5gz7FSsDdfOSBdf-yk8z1XkLZPKcyaTOI=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCLd_KPUX_yai_rXMaC90mrA",
+      "name": "とも米国株投資チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/FfR5C4nrsIEHlYJrVg9hwKX_CcuhIPRUKBweKQDDFZ1MaLD_0g8YKuZN-ni2cgTeTqCgtkqRqq0=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "米国株・資産運用"
+    },
+    {
+      "id": "UC5CgFyoiVioRGPpKFqKXlUQ",
+      "name": "なぎまる",
+      "thumbnail": "https://yt3.ggpht.com/LGmMKXguaBdxH2_imMF2hLeggmv8uUMLjmLj8IQZ0lr7GfPQ6Qn2cZpp36tDiKvxbZrOU4TjJA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCs70PG6yC_gaFaymNDlovPA",
+      "name": "なるほど!投資ゼミナール",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nWQftwf5LiqrpJgFHVGYmKKsUlDcp2hj_e0A8ShCH43Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC3091FX7WWqBHgnJDrXZXfQ",
+      "name": "ぬーさまLIFE!!ch",
+      "thumbnail": "https://yt3.ggpht.com/eBUz7I2sjTAiXQudaytKD_jmuhOkwQjxt5xseFXz1KgoR5jLyXpEezn3_CuGt8jpm0ppmyjWGA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC-km1012mEUQQLGxggmrazw",
+      "name": "Haiji's Japanese food collection",
+      "thumbnail": "https://yt3.ggpht.com/sWm6Qol7uvMMPwclw4NMYYVPFNgzmvir6DvaHdWVKIbMmtywN03oDVQnlGeqZ9izurjiOCp7=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCzZSnddt3xTL0V-ELJaMUFw",
+      "name": "ばっちゃまの米国株",
+      "thumbnail": "https://yt3.ggpht.com/eyFwN9balSsQd2CBMfH1G4wMw4-o8kj8JKzLuHvitQOGtZcPh7jrQGDLLBdbSj4aajF4Hz1x=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCfx9nY1DIwd3p0zbtdG4FOQ",
+      "name": "ひげづら株ちゃんねる",
+      "thumbnail": "https://yt3.ggpht.com/-2CkEd4cXVdLMQsQ_WmzYyb3tYUMPeKbHXrS1p9uCGq0OiWqWn42nRHaLuCpTTMwTPWHPe58BQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCg4HES65j_MN2TVeovGF64A",
+      "name": "ひねくれリッター",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mPHdiSsKMWxElyVZJVLajyvs41g4rZLc4Okj1MqSP1jx0=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCaY2APM_iqQ9_kjaCRE7CiA",
+      "name": "ひろき / 世界旅行",
+      "thumbnail": "https://yt3.ggpht.com/lkdSqRnQYnkBVYsUi43MQH1ZPb7wCaA2uz6dtlr4xTm0WEY0touQYhUQ4ipFO9t81zIncU1v8w=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC0yQ2h4gQXmVUFWZSqlMVOA",
+      "name": "ひろゆき, hiroyuki",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nAYF6EhbM9NhM8QAOBkg6jDQ2Q566nJ-7ANYWIK5aJEhI=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC059SA_tX-AptG0JdMgDG3g",
+      "name": "ひろゆきの部屋【ひろゆき, hiroyuki】切り抜き",
+      "thumbnail": "https://yt3.ggpht.com/Z-1MgDLRRY4VFhxBSZxWaDKTrU5SpE2zD0XgIKw47BfZdN0McTMhHZJkA1wBqvC-WiaY3m8Hm8A=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCqO3c4rN70PR0yHWLDCNUXQ",
+      "name": "ぴよぴーよ速報",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mvJ0orHAYmx1vpt2jODlLwdkBTb355_nwTYfdyuIY8z3o=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCsgN3218tzCF7mPoxtQXBKg",
+      "name": "ふじわらの見た世界",
+      "thumbnail": "https://yt3.ggpht.com/qr9GkkDx3y--qdFmteRJFReCn4PWRzMkIxclekdewjP6aUBtpGfARPO0AW0aqrYPJqL-Oq27=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC8pMBOI9vXf6fIM670vdIPw",
+      "name": "ほんだのばいく",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mJTFKw7nssTyDXLfoTEgRULdJm5kdPyUcWZoSKaDWmi6k=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCuBIk33nFbY-0xeUvqSAWUA",
+      "name": "ほんね銀行  地下第一支店",
+      "thumbnail": "https://yt3.ggpht.com/Nt_VEs1dvfkVDlWk-RDMtJw-VcuiQ9OQpkZMmg2_RAlqhw4kE58EtWOuCk2Hh3EK2Ezg7KbC5A=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC_aBYQ3phPsrkSXkpnZeDZw",
+      "name": "ぼくひぐま。〜おとなの学びや〜",
+      "thumbnail": "https://yt3.ggpht.com/P_EF0PdrRnKY19alDzBg6koRZ9TpVyoR7Zvjq4qYDTi6Rn1_wjsgRqnLqr6jjHWCuSBxPqEdkw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCsPhaELkjcHcocQtl_MBy1Q",
+      "name": "ぼんちゅーぶ",
+      "thumbnail": "https://yt3.ggpht.com/TjkeiDSEUN1Kq5-akr8XleLWOzePZ_E4XtyLo3RHouET5VZW0TxelBkfM-xv0D8TxhX8PH9h_vo=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC_sKhnN7XQZPdh1EpFVvmSQ",
+      "name": "まみ",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_m6NqscU-9D3X76pSedi1JwgdyRQgchZgnoS9QtdkzKWg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCSIxpfhIsbb5t7AKN-CNRVg",
+      "name": "みずほ証券 公式",
+      "thumbnail": "https://yt3.ggpht.com/LJ92hzDs_xvLflW8yg6UQaZnKJOr0klmGylQG46S64b8KRZzlzXyk58dVBPCnmKniXhVJ5ur=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCQ_lCJ3n_MhBhykmf4lWDVA",
+      "name": "みやけん / Miyaken",
+      "thumbnail": "https://yt3.ggpht.com/zE_RW8S-vDThYV01ipRmb77oRj1dVy40VC_cuQ29Osi_V-aRKP6J5yYxyS__eDPef442aXr8mA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCSmpdDE7EAsCwe1PLQeOsNA",
+      "name": "むにぐるめ【唯一無二の絶品グルメ】",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kvWjZsD-Cv0Oi5yQ46sG6hmkOntPFy_dH2eJcLs3ubXw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCfNVLQ0xYJyjHVEdlOyuHcQ",
+      "name": "もーりーチャンネル【大人の穴場旅行】Morry Travel",
+      "thumbnail": "https://yt3.ggpht.com/xFlrNvMWvPDpahx6_2_bONUC0awtxjtlg0gZtifEMxTiFIYh-gr33NPqiEr44PgOBWfRHlCqBw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCzvnZnPqtgP4TYFK5XzTLhw",
+      "name": "やたてつの秘密基地【鉄道･道路･交通系チャンネル】 Yata-Tetsu's Man Cave",
+      "thumbnail": "https://yt3.ggpht.com/L5IsvQLYn8reFE9anTnJS3wWLqoNQfSUwRs-zodKd00eeNgnWARySuW7zYSRUVwYmyqdI0CaAw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC6sB7UeNIGy53sCfrVTEmqQ",
+      "name": "ゆうさんトレーダーズ株式投資部",
+      "thumbnail": "https://yt3.ggpht.com/1A0Ge9_BeRygloJNE_hozlF4MgJqjX1mXcJSmac3GbvpFaS7QWotLHHOtd2u3wnye8L5oZy2Mg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCrjLP0IHD136hUECbP91RlA",
+      "name": "ゆっくり土建図鑑",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lPC72kli922X6X8g2hFGxsSnqYMQGjR07lTVov53oM_pk=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCpLu0KjNy616-E95gPx7LZg",
+      "name": "ゆるコンピュータ科学ラジオ",
+      "thumbnail": "https://yt3.ggpht.com/G3IDzlrrXdE5jF1VHZgkQzGuufbIngp7O572AuzdZE8ePnaSvTOyF2S7-yMA6T6W7BMWN5DZmg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "教養・学び"
+    },
+    {
+      "id": "UCTlKWBfsrHX8CXQfZb8VvAQ",
+      "name": "ゆる天文学ラジオ",
+      "thumbnail": "https://yt3.ggpht.com/QbIVoeGOlEXzfHVV8GOQdcLur81fl57G4ZUhDSeZV46OsWqmQi3iypPOA4udZs71OW9esFsjfw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "教養・学び"
+    },
+    {
+      "id": "UCayn-KD-Qjwa8ppQJ50bEAw",
+      "name": "ゆる学徒カフェ",
+      "thumbnail": "https://yt3.ggpht.com/TXx_szHa8uXISaCfL4dzjsMafI2FKQAyErKDnHIBQgwsqEHv0WzWPixP104f1SOwcNdIdvTD=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "教養・学び"
+    },
+    {
+      "id": "UCmpkIzF3xFzhPez7gXOyhVg",
+      "name": "ゆる言語学ラジオ",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_na3cTkSA0sWhtO4SUp7lKdTc2LRjJ6ivp-UVHb3dzqqfU=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "教養・学び"
+    },
+    {
+      "id": "UCKI3RWC3oSJM9RbdMny6xjg",
+      "name": "らんラボ!",
+      "thumbnail": "https://yt3.ggpht.com/CQaUrRmXyex22W0zIS59h2PXqWdn-f5-X9p5rXLRwYS6Vq7AH-pOXdyc7bMMC-aWIsg6rCtJxQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "ランニング・運動"
+    },
+    {
+      "id": "UCd0eIs96oHh8O1oUowNrgtw",
+      "name": "わいわい調査部",
+      "thumbnail": "https://yt3.ggpht.com/McLG4jbo7u5fZOMSf7RK2Atz1fzU0mPx85szNdmxwvQMN3SCYudPEvidMCC8qtOk1fhhB-FWaQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCbIC3BDRk_vOjURQquYnclw",
+      "name": "わたなべ夫婦",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lbqJNlLUIZFpbd4raGLd5BSc1HfjCLPeHJSsDhvkGy1uw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCaLPXMxtXyBvjKqMPz1ewrQ",
+      "name": "わた旅",
+      "thumbnail": "https://yt3.ggpht.com/GYXZcnFheKVLIKeiSJoo1RmxBFXrIeX14MQz1jDL1D5RzGau_7Zuv0vf6oSUPyAXd4xWnOtPJGI=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCduDJ6s3mMchYMy2HvqalxQ",
+      "name": "アバタロー",
+      "thumbnail": "https://yt3.ggpht.com/jEmiKAyLUwSZg0z3350e6afOFOMAqF_-XIdUVF2m2OryeU2jsJDHI0k7AdSWRcJ4wHljcvpy=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC5dz5HTMO-tU_5amQkL37ew",
+      "name": "アラサー夫婦の沖縄移住セミリタイア計画",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kpLfS3812S9I8hSO1Y3tny8-aOOOfDy_RH90SH2sOeFIo=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCfXyGLyu4DGQQinYVL6bk2Q",
+      "name": "イケポン",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_l9kvjejEZ1gUM3U73vXSMad5JncNXltG54VUDiSWa3UU0=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCxcgtAiWkiSm9BW_u_5OhQA",
+      "name": "イズミダイズム",
+      "thumbnail": "https://yt3.ggpht.com/Gf2CxQYiTqRT3pqJOkjAxAw-Um0H7YjQSn5fyrB4JJr5c5hAY82VMIqSlI3o74_4Bs2CGgeJzQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCgMLAT1cUvrQjyRrHFZvIlg",
+      "name": "インベスターZ【公式】お金の偏差値を上げる",
+      "thumbnail": "https://yt3.ggpht.com/yvUz-Uyti7fxq5BMNDTNZQa3ZwYpAtRWa9GHPu_eZQb5t9vWRSoeUhU2-l13QbJcXUk47dqF=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UClNZUVnSFRKKUfJYarEUqdA",
+      "name": "ウェブ職TV@AIセキュリティ専門",
+      "thumbnail": "https://yt3.ggpht.com/w9ENAQx0KS1bNQwvpB0qXr4ZTpMhQqezJ8uGahA-WK0QiCxJc7AoSqSFC1ShDDoDryZds6l1ng=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCfe8_5qCM2n2uoB3Nsz_IFQ",
+      "name": "ウナ丼_STRUT_エンスーCARガイド",
+      "thumbnail": "https://yt3.ggpht.com/nfAoVD3jaJ7f9Supv2Xyc9UlwGhB1CCaJiK3JGlbRp3KE1MpsoUh4_JVyYKN19ffiuO-rRSJ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCH9TTQGQ-fpZnntZaL6tKRA",
+      "name": "OKAZY jp",
+      "thumbnail": "https://yt3.ggpht.com/h3etFdnIdbtByI0oFbOtVTe17xrfxgzV0VaUAe4t9ebwQh_cZeSavdSAAZe-5dI0ooV4THz5jw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCKZ_irJxKarEy5vpGjiYSdA",
+      "name": "カオストレイン",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_n7JNCgGhNWo7_B0sEiGbmWEop_neTD3W_aqgITPP4CxA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCw9q2REt9c6cPYJTKD_jiAQ",
+      "name": "カナミのゆっくり鬼滅の刃",
+      "thumbnail": "https://yt3.ggpht.com/zRalNH_hzZzD3c0FsTpLCX0tQyJ5qDY-xoodiWQt0PnhvrFuMcJdKayFLEKRzOwmNGlONnfv=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCIZ6mGSCshb0YYSZALcTp2w",
+      "name": "カブ主優待ライダー",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kVC_oWU3i3YD3LtRRclzCsrJOoZQghFEr8ivOgi_Xk7w=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UChxw1SMIEYyi9xDKVQqtX6A",
+      "name": "KamuraFufu VanCamp",
+      "thumbnail": "https://yt3.ggpht.com/qv4VrR-p2qGio7HWHNVHQsh92qRxHPrtTLNoW3Cztc7mKRSwxXEMA-72dVBkpHs_bbEAB05dtg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCosy7jwSdXUbLbJBYgyRcnw",
+      "name": "Charisma Brothers",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nP1RO5Wp9ibpNkMplG9Vk4fiG1fNuyEuNNmBDbzmc7y4w=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCiSGhuac5gXf3Sqd5dSguhw",
+      "name": "ガクの本棚",
+      "thumbnail": "https://yt3.ggpht.com/29gOp_3pOWejWlai0UrYOUliroAspAMMQNVDU9Vm_RUi4RItt9iFsDrU6bxsGcbg2RTKv8ZY4Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCzB5c118HSSYh3dFtWJSmuA",
+      "name": "ガスケチャンネル",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_n9EMbDOm06HQozMZ797lgXr8EIBiPnPMLbKhak97qWlw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCGlgXjYVoHLD86TQQ799WIw",
+      "name": "キノコード / AI・プログラミング学習チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/8wTITanxgYTxj_3kHg0Yokk4ctdcj1C-9Ksl-KYXX4dJkUHZZQJZIoowI1T4cl7a0o9mvkpD_Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCyTAiJtrpEw9NVMIODkC9jA",
+      "name": "クニカブ",
+      "thumbnail": "https://yt3.ggpht.com/65LDrr7vjpTIwucz6VWNOmzNhUnftje082Fygr0NbLVzEbqAXvIz1YWoR88l0380IqzwlxsPBQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCCzCpzlgqAwKc_AFGsnAwog",
+      "name": "ケンブリッジ・テクノロジー・パートナーズ",
+      "thumbnail": "https://yt3.ggpht.com/nk1oWGudnRZTuoKevNBo9CA8ip6ecao6I4k-vmI66ka8nuY3OQKMQg1OQT8FYvbTF-LdPmX_Vg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCHFHbnObUly48I9cM66xVSw",
+      "name": "ゴリコロ株式投資チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/St-w9fqdMYYyBB6CihmXFlXE9sqvYaCGpwd-qDlyJphig0Ws_93IkPsSGfDhBXrU8YIRUfwXCZA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCVkVl4K1SbgS6nzuB6uT85A",
+      "name": "サイコパスおじさん【岡田斗司夫 切り抜き】",
+      "thumbnail": "https://yt3.ggpht.com/p16xHQf29eUPUi1ufJbRAw6pBNN245-NTe2hBPuR6_Yhh_bF9Q70aEFLuQ4RJSB8aH8dhMn-=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCcdd3kS52T9Zyo-SWfj86bA",
+      "name": "サムの本解説ch",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lDXw514EcF45RaHhBXRotZPwWCOORbACahjxUuFOIKm8M=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCaG7jufgiw4p5mphPPVbqhw",
+      "name": "サラタメさん",
+      "thumbnail": "https://yt3.ggpht.com/Yto5sMuzydUUTU0KcbkB_dU_F9XtGp0uaHG5jD2zrpEtAQrPc8xQVzv-efkANPN2jbSt47nxXA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "ビジネス・仕事"
+    },
+    {
+      "id": "UCL4pNY8SkSg2evyZQHLjWwg",
+      "name": "ザ・プレゼン大学",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kHwhWZk0XOAK-FjDs_HROwcetotTnXaXQTrmjSYugfgH4=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCyll0WJ9rNw6bJaGrG8xMDQ",
+      "name": "シューズアドバイザー藤原 / シューズ選びのコンサル",
+      "thumbnail": "https://yt3.ggpht.com/3NuaYudqUD3sorxequlkePbQMX19zWCw1lEGy5mTcdhEc5ts3O0Jq-iOYLPm_AsotGBfgje4HA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCFso7FM7bmlv5bkVQ3ovvLw",
+      "name": "シンプリィライフ",
+      "thumbnail": "https://yt3.ggpht.com/UQ06AzjL3z5nTkarZpEeezvCNYkfiGWzf65dSNr4Df02Oln5P-jTdrJewjKsFGiBxFbUMLJjkHI=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCYsLDIlQeS4NpEbKjyzTGhg",
+      "name": "シンヤ / shinya",
+      "thumbnail": "https://yt3.ggpht.com/RP0ppV7ew2r7VQHd-VRzO8xe7YcgxNhfrwSUH3N0KHCyeqWh2J0OY4oGTfwNZuGrWKaVCIkxJw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC1zsShDyJp8AafQu9BPo1PQ",
+      "name": "JOE VLOG 【CRAZY CHALLENGER】",
+      "thumbnail": "https://yt3.ggpht.com/mIAxm74yt0IrSneQO0fONry0zSGvWHXJMt26ptlgEyVjuW5hg2QwpNqXSpeiEnRb_3sC9u6IKQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCH9i--1vKBFg5MgLmAk0zjg",
+      "name": "ストレッチ整体師とも先生",
+      "thumbnail": "https://yt3.ggpht.com/4jldpT7IKVIA1dl7dpstInpgSD0BLfvj6ITtw4fNOOiNBHdBaCwgGynTY71b-mixxar9Ozcysw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCuDdJRJ6qR-wGILbpq-FXCw",
+      "name": "Suit Travel",
+      "thumbnail": "https://yt3.ggpht.com/rnLhKvqQUfAnFQmUc1pdcRqu6qT3a0WiCmwROD768iuHQ2GvpyRFcvLdMO5rjD2A9PVq6D-g9Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCDK9DzirEVqgMkVoPyQ8edw",
+      "name": "セピアのゼロから歴史塾",
+      "thumbnail": "https://yt3.ggpht.com/DxuHp5bZWek-WUbVTGdQG44ToSedmyU1fOcyr_RbyGo4xoZNdS9YH5er-pWFzYVlWQB086mHubs=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC5laBQe3nqbrAnwNTabchhQ",
+      "name": "セミリタイア目指す夫婦 もりげ",
+      "thumbnail": "https://yt3.ggpht.com/DiyOyfHKD5ZRHb1VjRp4fULSsDQo5mvMHJZsTaNl8K7Ut08gFoU6lLsYzlmE12SYf2td5pf8zg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCsSVOnuH739ibN24Lma-12Q",
+      "name": "タイムマシーン3号Official YouTube Channel",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lcJWQftG6hZOQyR35vw4VsHXaDEENqNAXoSV3jAad8Mcg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCN8IoQLjmcoPzY_kLg7cg7g",
+      "name": "タロサックの海外生活ダイアリーTAROSAC",
+      "thumbnail": "https://yt3.ggpht.com/FxYrokmuIpm6GO-grP8azmIZi_fxbUe3MR2cVurckqvXHH8Wk3u7h9vlmGRRm2vNPg6vjbpxMA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCUlYZ-BHmpoYRupzWUebUCA",
+      "name": "タンクトップ登山家 穂高　tank top mountaineer",
+      "thumbnail": "https://yt3.ggpht.com/Xyx9b9DtcYgE-5_6nKeW6-NRXJg5UQRRqtpPGu-f24Wo1a1rZY8Ab7sv2jMdjan-XU-b7rkTxVM=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC7J7894vBpQsTQTt-NlBhoA",
+      "name": "チキューギ.",
+      "thumbnail": "https://yt3.ggpht.com/xWMLOFPa8fJs3VNJCMG8p6EoEZjpEqHsO-QYxo_06Rd3lzXN0hqMTsU9DlyFAWWcaNmJ04oY14k=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC9buL3Iph_f7AZxdzmiBL8Q",
+      "name": "チャエン【AI研究所】〜仕事で使える最新のAI情報を発信〜 Byデジライズ",
+      "thumbnail": "https://yt3.ggpht.com/NiYxyuowJnec95BpDLtApvS295FCV5X1VfQumu88VC02bKfphWvrrSyS2z7ndVg3QOBIQlO49g=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCf7kkRzEBg0rBE0p2NBhiSA",
+      "name": "テスタの株式投資塾【切り抜き】",
+      "thumbnail": "https://yt3.ggpht.com/4Xl73inYeBF9f4O1ARnQ5gJI7L7ntLcoUBooNdcx1MW_o2JrJo7Ztvl1YHVjCv4bfN3c2Zi3=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCSyJun_VTW5iArnfGBXg0DQ",
+      "name": "テスタの部屋【切り抜き】",
+      "thumbnail": "https://yt3.ggpht.com/CoadCoCIF4DJ9B6q5X1Gk76D8pYmlUz6nqvDj7xUXTve8rNIARvVjtu2OlFVUzWQi1BPJAnFjw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCaXvf3nm0Th672r5gUcTomA",
+      "name": "テルさんTV Terusan TV",
+      "thumbnail": "https://yt3.ggpht.com/ytXMGHs52xYobhxOGqtFa09OGusPSZjhaazblX5m9f6u3jJZSxK3bb_YT_6JwooxKdSk1TLO=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCtadcNeydAUCkcUF5t5YNtw",
+      "name": "テレ東AIアカデミー【公式】",
+      "thumbnail": "https://yt3.ggpht.com/psMY-rW2DdoFjX8O_LJCFMtFQQBOfPhWOe7IMaSBk5l-Gp7Cxuf9D_hJc2b2QNteCccmqwgaTXk=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCM6SJb18voXy12YI0WWvcWQ",
+      "name": "Tobalog_tokyo | トバログ",
+      "thumbnail": "https://yt3.ggpht.com/laRJF5dbp-A5d6oulUC8G4nHOaDiwTfsDyGPrWjJvHz2neCBbzxZy3gK5UMAfL4I1ioOl_Y0ALo=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCdQdRRLoajrt-5TEaAxslxA",
+      "name": "トレーダーTOMO",
+      "thumbnail": "https://yt3.ggpht.com/eiQyrPMyoEcag43CSuT_ilDNScX1BItLLwlLv9L5Mje4UvQmgJmeVxQQIjIv_UsyK_OicxGUPQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCzmxo1Zj4KkM32FlObFWdeA",
+      "name": "Thomas Gadget",
+      "thumbnail": "https://yt3.ggpht.com/FU5ZuTdi0H1M9lEqYsaRUmKpoXiOIymGEREoxhxTmuEhpjheo2v_afEz5Tls9qfg2tOsMHmB=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCs69biUryoaLlwNhX03ipLw",
+      "name": "ドローン探検CHANNEL",
+      "thumbnail": "https://yt3.ggpht.com/AmV2RD7KtV5-7iRLTtwgwwAXSykW5igtTQLA04-pGmTdRD56tTssM9Q9gEdh-STD4Gzc6qNLgA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCASJIBV9UDa_FDiSddoEonQ",
+      "name": "ナスビのマネー講座",
+      "thumbnail": "https://yt3.ggpht.com/xdFMWsaPBXGjf_Om6uxqW5F_7JLPdmaKM4H_a0BgjuwTZ1XhoTPbhB563GT_i6q_ofOhd22Vpg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCU0JjQr0I0DIRwV8joRIIBA",
+      "name": "ハック大学",
+      "thumbnail": "https://yt3.ggpht.com/YGkbNocRYR_dgzqQ_qghqrblSRa3IvFoMvU34c0AuwdnA0CMkkmnGdR-5Gln-SPMcNVzwZlgtxA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UChcn5tnl9nop-uM_B40_pqQ",
+      "name": "ハンターチャンネル / Hunter channel",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mO85KTL3bC6MR_tiifESEyTsodkgNyq_xjPENFeT2NAPc=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCQPPXy9LCznUQHHG_kh6Bpg",
+      "name": "Buffett Taro's investment channel",
+      "thumbnail": "https://yt3.ggpht.com/25aqxmkAOIDYCqY7e3LJ0jRuq_X7wSuoESSgRIASm1wAkmcwoSdGSjWUXFZ1EQjCDkZE8OGw4eY=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCVW0392UU8i453v9n2fbLDw",
+      "name": "パソコンスキルの教科書",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mt5J9EkdRJnYrSUrBmwMdCJh0Vxi0L4W2aPdvkpN5vIQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC_ak3ZurSDtT3Kv1RFdrgiA",
+      "name": "HIROSHI CHANNEL",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kTiZ3fW86kr4KETh9H9S0xtObq8rftyJjyHle1rRFno0s=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCqXtChOSxeP6DVZJROprWBg",
+      "name": "フェルミお金大学",
+      "thumbnail": "https://yt3.ggpht.com/O3UgrkseMqydbw2YU88qrh06dcoZLgafDfnx0k2CVuBmGBGHBgRJvYkDDbXz0XcJY2AKF_Nn4h0=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC9V4eJBNx_hOieGG51NZ6nA",
+      "name": "フェルミ漫画大学",
+      "thumbnail": "https://yt3.ggpht.com/lxvn7LxrX_hTcU6gxHuE4kMSzTDUt8TbCNDWwYtzX7WuN4N_XXWuFySaHvhRKMudpH37d9wUZw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC3-1iYGHfR43q_b974vUNYg",
+      "name": "フェルミ研究所",
+      "thumbnail": "https://yt3.ggpht.com/aDMvrXuFxk5rcP8RZttDFnPSnUVoCeRNj52vhiJZZHKhmVJKn_DIhaI9f-fakQ6Y1SxlLemAOg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCvF8OEpJPsM-JWhTWzvX3fw",
+      "name": "フジテレビドキュメンタリー",
+      "thumbnail": "https://yt3.ggpht.com/w40Ofk3WXOkSbuUJNtPYJQDtA4zt5UqUmHbYAZVudQ4OUEbIFbBY7n9vT1xHYCN17mSF0Q9du0U=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCXgd6LKq3xMCLGvW_AZhghQ",
+      "name": "フレンズ英会話カフェ",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nToGv_-r54pkabjHEzBTvprxD2Rt4VlxY0IqVGiWx1Pw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCORW3zZTUVdVwlY5Mnk8q9Q",
+      "name": "ブレイクスルー佐々木",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kHwJzNaxKQlLmwUs1VlfYTol17hERo-Hwa0C7LTYZp2Bc=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCNTxclE0N4qsUuirssL_D8w",
+      "name": "Shin Coding Tutorial",
+      "thumbnail": "https://yt3.ggpht.com/l4U5Dtrd1mxLwUE65zIhzvwfY2tuHCDwF1_0iY2YzEg5IbhrLPMkatitFaVmD2pMCgGI1xxpJA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCtB_xW8UP4aODaBevMn5r6A",
+      "name": "ポップラインのランニング魂!!.",
+      "thumbnail": "https://yt3.ggpht.com/yR8fe7l9HpGU7iMISquByK66osUpN6DzcjhcC34ui4iowXLkYx4aagqKLpldxPd_8JPbrdvj=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC7I3QTra4_kC4TSu8f7rHkA",
+      "name": "マコなり社長",
+      "thumbnail": "https://yt3.ggpht.com/RBpY5UuEyzsgUP8honpOxDiDN9bk5-2jzS5SdpUqVTOTQH9Mu_KaYKfajK9VMwEas6OfUAyW=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "ビジネス・仕事"
+    },
+    {
+      "id": "UCB0KBQb7cBdVW0ZUIA0IUjA",
+      "name": "マスク：首都圏 混雑路線駅紹介",
+      "thumbnail": "https://yt3.ggpht.com/kLSeMm1NjBT1t94_clJY3V-id9tsriiQBoaa5kruQXaVA_Ct26RGol_qTiwjWTDlVs6W1xslNw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCzjUChutc4Q1zXtcx2KSwnA",
+      "name": "マラソン大学/ケンケンちゃんねる",
+      "thumbnail": "https://yt3.ggpht.com/3lb89ji_QaxlBgSdlns3NCoWHDjL_-c4430uoIEmPpHzKqmlprbwubvqdSEnNLJNf1XqoQnMXQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC3xN4SRIYBdqJ2VVLEQk9TA",
+      "name": "マラソン理学療法士のギア戦略〜解剖学と運動学で導くサブ3への最適解〜",
+      "thumbnail": "https://yt3.ggpht.com/Sx98qF2mRoc3eKKzjF9BWsGJYWqM53b2zkJpJEYc-GB1pyi2m-ZkPZrzzCHJOLVJVX2a1a5wcQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCdUdtHlqi01V44AEKwXzT_g",
+      "name": "マンションマニアの住まいカウンター",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lyZi5BTKU0M18IXkq08_nO7MdW3LKcYH9TRUs9tiOJmQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCJ1DVBLVpe4FvBZZ94kreaQ",
+      "name": "マーケット マスターズ",
+      "thumbnail": "https://yt3.ggpht.com/Wexoto0-_QZCI4e63jeE_I8tTit2bSbdT1JJCV4fNCpNLxDZVesjlzmR98iU7XDy0uO1cwgsKw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCB1t28a2DuLOjZNR0ThxF6g",
+      "name": "マーシーの株式投資",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_n_6dU_axmr2omB690zI9rdBQ8eKTsXiqnGPyrv6suR7Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCPZXI_bQhZpcUzDxBg_HCJg",
+      "name": "ミナト【 💡有益AI活用ch💡 】",
+      "thumbnail": "https://yt3.ggpht.com/VIhk93BK6P-qgBIEBk6s2n5eHGalstJqwgr8LzTRvWYfpWCSJHXdw2En5ePORg6xYqVEXeqi=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCvieQMTp_X_owhBRItONIDg",
+      "name": "メガスポーツ",
+      "thumbnail": "https://yt3.ggpht.com/tTf88bVSCuWy4w2is0umCPCpv-PsFw9XOIiApvsoVNTjFZrwAtDf5g54RnhgItVvBb1odlDDrA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCnpOia0ncYCeuGysRnu6BJA",
+      "name": "モルモル雑学",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_ng9kFJdpuuav8Wsk9TOl18B70vmwXU_cLR4PevkCF85A=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCRpRQ48LGfMpYojZo7Srabg",
+      "name": "ユースフル / 実務変革のプロ",
+      "thumbnail": "https://yt3.ggpht.com/jZ2O6hVeXMgz7m9S6xMSP4l1PQgBVaWm2H0Nc14pdAuI6sLXTM-HMsVaWWYhUVS0I4E0IVEUMw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCdT0zrTZB7zIKwnuBJ2BGhQ",
+      "name": "LIFEHACK ANIMATION",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kV2y9i5Ss_mMxv2qh1QgrQBPuR3w_A2jxcWeirLHYLRQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCIM5bJ64w6adXsa8MVoVb6Q",
+      "name": "ランコレチャンネル",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lvPk0IZo4B8CafHH1NYcfU61NDd7EN2XjYNhZJ5jfFew=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCb1ZQPiUuNSHJaSqsTTxSdg",
+      "name": "ランニングマニア",
+      "thumbnail": "https://yt3.ggpht.com/tn3ATIRO4i7fZFnBeI3pQTReQ_179i8hbApZ4-ts-qY95TUdVvmuqPVgGtnsSjET7hqePP7C4g=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCz606MwD9Omi1mEVYYvBisA",
+      "name": "ランニング整体師ゆう先生",
+      "thumbnail": "https://yt3.ggpht.com/Kt40yRTqaA1XeFPMZ4ho549Quty7vO7IokoMxlMc6fYDMZBPFlS4X3QLuBl-ya3PkAnC3Aozymk=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCqG9QYYO7tu3kE5CDdXGltA",
+      "name": "ラーメン山岡家",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mhGQvdq9OLXCoH6jexVKEUqSDlDzZcSD7yL0Y6_-Q5PAY=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCViiuqf0n0lYjIYn0WsmFyQ",
+      "name": "ロジャーパパ米国株投資",
+      "thumbnail": "https://yt3.ggpht.com/YgwuKP2JNzjLjTIJHCGzFibs_rpA38g17RvVMJ_6E7J_XBhfzncM3KYEMnKR2c-iGpTe_CiG=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC8UXXTaoP6Xf-zGRLf0R46w",
+      "name": "ワタナベカズマサ",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_llGLxNSlvvRiY377xJL3l74KSYKztqhQsNL0yM9vDzMdsH=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCCVtmC1XwIOREVGQMLG8PfQ",
+      "name": "一番面白い政治解説【無敵おぢさん】",
+      "thumbnail": "https://yt3.ggpht.com/nfMY2dbPtBqu1c0BJk9F6tCBVrYMCwcXWuTaHfgTCKzFsqOH1RJ1s46XXEaTkWamF2H56x2N=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCpzQkQJlfmxR88cj6twvsOA",
+      "name": "万物は数である",
+      "thumbnail": "https://yt3.ggpht.com/FUx40gGdYLuuuU-2gdCg9zcSc4u3zLOYuc9yOhlmr2nP6t1GzzBy33uJRNlgPn9XUGdFNMeXgA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCNsBcgSjpuvMUw7_sEYXl3g",
+      "name": "三好FAの資産運用チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kroVZtUCBP113zkurXDZE-I51l8Y2glCnNZWi84lhwPKQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCza7gpgd6heRb8rH4oEBZfA",
+      "name": "三橋TV",
+      "thumbnail": "https://yt3.ggpht.com/ozmjuLmZB5IOVp4iK8W-5kXQt__g4YgTWvrm77lXU_pIvk_K8dO93QZkLa7qn0QJopeZMTxR=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCQwSBqzlAq-H7GPvv9Hr17A",
+      "name": "三津家貴也",
+      "thumbnail": "https://yt3.ggpht.com/ZxzrVRi0Ork6D-zfKU8SfpHPFpUs7Y27MooxQ1vrxD7gVGYZF01Q3cc9bL9gPCEzlcSEAF37=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "ランニング・運動"
+    },
+    {
+      "id": "UCGIioIDJyQXfQVcrimZSmlw",
+      "name": "三菱UFJ eスマート証券　投資情報専門チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/K1R6kZ0tlGB3HXfykvx2_OdmkUbdkialb3GZBl6kQcwjW6lfgrZeTqOx7EiA-nNN5JPLsyl2=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCJhFv3A2dYQNwUgEAn6WPJw",
+      "name": "世界見聞録",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_l9qWGkkka0FLIEjshz5uE2LRI_Ul3o15LwNXZmunEt3w=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCOg6P-Ne5Hdd5tDtcOHDd-Q",
+      "name": "中川家チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/hNJXu83-khwr7OA9KP-zszof8gJbdV_2EXQ9lk_MT6xMLYaOKqkFG_hdNhUAM-4-OXBl9Ayc=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCFo4kqllbcQ4nV83WCyraiw",
+      "name": "NAKATA UNIVERSITY",
+      "thumbnail": "https://yt3.ggpht.com/1o4KhOJ94ei8FiuPS-DHE9qqgRyx1pnydnG46vI4W8IOwQP7EV5aVWiSQfDlKrKKdNFUWAIJHuM=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCzXvkcnU4Pho3k65564Py2Q",
+      "name": "中野優作 / CAR and LIFE.",
+      "thumbnail": "https://yt3.ggpht.com/LxJjDYEGCwjvhfgM5yJC0rJ70APG97kGwESmQW72tDNuavmCxmz7N3EY0C2KYuFEgOmxTJ_p_Ao=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC5p5JMWxGx96lJFBMpPWN9w",
+      "name": "五味やすたか with E-CarLife 2nd",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nYvxx8HXYgNyUr0FG7XxIw5CMn4p0jFjVsGIZznDEgFaw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC6-ynq_9dP2MjqLs1vRSdZg",
+      "name": "人生攻略屋【学校では教えてくれない賢い生き方】",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nneptHaj0-J6LEqMOiHve7Pjuo1SIq_CGoB5ixJULURA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCRnUrgyRF1da64qoZoxkOGg",
+      "name": "今井バフェット【投資とお金の話】",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kuHwCzgrxMW9S6yk4jm0_nxNRXb2auB-8aNs1LCQ6tEw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCdRQ7OwziiFwe7Zg3n6qrgw",
+      "name": "住みかえノウハウ短大",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kQHMHF5zEwhY2e1DQMuV2B4fvh8vOssEiRgTpuaUBv7A=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCaPJaMy0_OZlNjq7BVyTnkA",
+      "name": "NOBROCKTV by Nobuyuki Sakuma",
+      "thumbnail": "https://yt3.ggpht.com/AZKFJE3zV6lJSlPX8q-b-n13P5178dcGH54WgwGzX8VqZ7VjPoqW6siMT01K8S_0b4FobHQZPQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCJ1xfhiJWSsdZaH9IstBImg",
+      "name": "佐田志歩のバリバリ伝説",
+      "thumbnail": "https://yt3.ggpht.com/wlEzDTmS0aRNq9Uc4gGQoW_KNmHuf3S_3Tz8fGRRwdIxBRgRIiP7dp6H-e6TxCPeF-I6b4uI=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCph76YzMKEXbVem2zqCM3BA",
+      "name": "俺たち天下のゆとりーマン",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nXkD8qxxlXb2kHTmkDpF1Q3xB3GO4K5KL_vGwuVJfS1es=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCAJi0Hv45RROxRoB9IpAdEw",
+      "name": "Tokyo Trading Wisdom",
+      "thumbnail": "https://yt3.ggpht.com/4bDPqoRC_lAvpVEe2C8ZmTxgocW54EFCEKQpPqXgoRYSW_JTRz25_FzuaWXEnJv6_wgsl7L3xA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UChZanKjzzWDxbkxTByFeBqQ",
+      "name": "元証券マン　投資家バティ【日本株】",
+      "thumbnail": "https://yt3.ggpht.com/ptmqZ8quo3bMigGM4GfyeqGTqlKGyZrrzfUzLduJN0A1lpwZmegEkr1IoDB9KLcmLrPHAxQSvg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCuDZVWOLupt13zIF-3EijBA",
+      "name": "元靴の販売員CIMA【シューズの専門家】",
+      "thumbnail": "https://yt3.ggpht.com/H36xDnRduRNWJtubDljjGdNM8uhuxCBbAOfwuvo-Z_iAvATugh9Yp5ymcw6qjZtUnzMuzK-sJg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCQFzzXa_uh9-f-LirdDCEHw",
+      "name": "公認会計士ひねけんの株式投資チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/fSuzkeA66HkVCs1-HcyENWSD-mJNkSWpptDOUPTDwd7RAXVzdGiTlKqM85fucc2zyYTlA20=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCNyyfaueYSnekYswF3d7qnw",
+      "name": "内定チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_ndemr2xqBXl_gePmFS10Nn9fqW4RQBH2w_1jljiJwlqfA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCVidC_EqsNkEnoIFLvIq1zg",
+      "name": "内見ゴリラの珍賃貸",
+      "thumbnail": "https://yt3.ggpht.com/JefdOL2_QrAA9MvT6e06c0Wft0Oh1oJuap58P6ReFPRNE3niXQWRlSkOmWyyCPGN01JCQigw8g=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCD6XjvbYwoPwH-LCveArAQg",
+      "name": "Gourmet Biz Tripper",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_llmRGrD7KTOMhn-vpKu-QM0Z9bBAYKKNDejAlYWiuv0Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCjeZF-Cl42eerVoZ3wpc5vA",
+      "name": "前田のまいにちセルフケア !  by GronG",
+      "thumbnail": "https://yt3.ggpht.com/J5zS82rR1KQnoHFkkbJUznv_OySRtjMawklzLPr-aFjQYdf8w5Vg6x6JFaM5Yw0TQk21TOuP=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCOimooPPyDVIVrSphbnOJlg",
+      "name": "前田翼 | AIで100人力を目指す",
+      "thumbnail": "https://yt3.ggpht.com/72q0P_BiXuQ7AhqSYPRoerqxLKYKuwLQuVEcudrd1shcfQtqv-EyE3C8IkPK5DZJPtxVtabg4Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCdEaqp9owxQ0W0OESpVWxZw",
+      "name": "千葉グルメ【千葉県をご紹介】",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lYCnJrzdPn38doihzTUovNdRXKQa48rwRmSrpncdMQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCzanjpS0bGjd6Ccu2imcKqw",
+      "name": "博士と道化師",
+      "thumbnail": "https://yt3.ggpht.com/tI88QXU8M1GwjjTOHD-68BcfRpWakGzQ4B61GUysJeAPFeLy7kKfpx-_phRGbU7Q3CRGbU99BLM=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC6BeeTvNE8vL5RBHQtax7Ww",
+      "name": "原田拓のマラソン学習チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/DIYoK43u-eVBBZIvpAax0T0Q3helfs48_HrZASwG0T9LBUu41SH52EIHggUd1effbzfLZGk60oc=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCLubQ17jEPLmYmfQ0KW7dGA",
+      "name": "Kanta Hara",
+      "thumbnail": "https://yt3.ggpht.com/iLvQ935xoZ0NI58hZ-b7iOmfF9VYqbEGVd69bjo1SlnYxhWzLHDZdX7o2q5eqKdOy2R_NnhMOg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCmJuf67BYauQMkJL_UH4agw",
+      "name": "向井長田のくるま温泉ちゃんねる",
+      "thumbnail": "https://yt3.ggpht.com/KvUE5ocGi89B1p3NnvPMZmfg8SDvHsKw5st_sY2RHgCbut9DogIaAWY-D-aRpYwoLCaoo8Bf_Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCJ9tRxw6IHib7VlEV-Q7FBQ",
+      "name": "地獄海外難民ch",
+      "thumbnail": "https://yt3.ggpht.com/8U61D5zeCj1_ycXzETZkjaI3M6GYkS2aU2fm3r103RBroZj1YlvtjWDUr9YPHKYHmWRk64yvGw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCNJRaN9NIAbCXpDa_hAKd3g",
+      "name": "大人の学び直しTV",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nf_kbT5xgb94CkTDdX0CPKvJSH7P54c_D9w1tBIFQCjQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCwZ5GUBnp82m6mpUwk-3ZGw",
+      "name": "大人の教養TV",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_n1gmGoAamO85h8TYE9FQ7Yv1BsFRUc3CsUIlseUooGfAM=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCKNluwNSkgZkaz1M8PrF09A",
+      "name": "大人の教養TV 2nd",
+      "thumbnail": "https://yt3.ggpht.com/SL3qf3RMV-a6Iwn4DJGFPh7podfF-6LtZhpVsOE8uVgdkmqDD94weTjfYnweKMKTpKyxOKFHRQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC4arQnli3ffEuCSrSgAD_Ug",
+      "name": "大愚和尚の一問一答/Osho Taigu’s Heart of Buddha",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nhHKGOjCEqKGzZoPMIXuoOIK7TQS41qQ611M30G4oOPQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCC4NkFV-L-vVYD5z_Ei5dUA",
+      "name": "学識サロン",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lL8Y3QOi2IYKIRtmwn6JrqKNXzT_s4pb185Qgbpe0Z5IY=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "ビジネス・仕事"
+    },
+    {
+      "id": "UCiMwbmcCSMORJ-85XWhStBw",
+      "name": "安野貴博の自由研究",
+      "thumbnail": "https://yt3.ggpht.com/RQN-f3POGmqeBZVP9wHqApK__ygpX2JKD3Da3CoTYdcluFpjEBZ-90U6yTOc9OfM98aXXswRdug=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCKa_NCzd8zhw3m3eDJojHAQ",
+      "name": "宋世羅の羅針盤ちゃんねる",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_k1cilZwhR2k9YhHfC2cb4mCdyGwh0JZ9z5RxVGSI4S1A=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC_yZgg8zaqRUMFhqMtGytiw",
+      "name": "A traveling tent. JAPAN",
+      "thumbnail": "https://yt3.ggpht.com/PfGnLdXNIOG_rBmcw7tnk40gnyN8uI0HHCduyzz7XUVP64kr9_4Q6Dm6UY-ocgX_CTcvOwh3lro=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCEa-bH_wn3HZGMNC_2UAL9g",
+      "name": "岩井コスモ証券",
+      "thumbnail": "https://yt3.ggpht.com/WUidpWLFVYFGOk1oJD53PeTXQDkBFUy3VwP9h0f-x1kdgqwy7JNy5OYHEC3MIvdr33cEcymAntM=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC7P3bmkbTdAXaJYzhuF2obA",
+      "name": "平岡 雄太 / Yuta Hiraoka",
+      "thumbnail": "https://yt3.ggpht.com/fsNFQ895QwZlfH9Ilgi_Ewn_BY4qEQpZAXzGL-d5hYYc_Vndm4P3y3gHVaK9DX_NJ-VUSsY_Nw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCahWm4NUU8ccUPdw0VA0DCQ",
+      "name": "年収チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/YT0RFwYUj_ganC63lWcGjx-7kzEtSz3RPn1-FE7KUSt5ePKxY6QNYpOnAbxTeoFGX6JEawdBKQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCeLeyHAaZJb4tm0cAMxc60Q",
+      "name": "後藤達也・経済チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/PK-cO4NA5cq1fbEsVbSJy71_z0hl7jHvQURMP_2PTDjOBo1zehjxMfymvrKly-raGBzJZ48SpxY=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "日本株・相場"
+    },
+    {
+      "id": "UCgbjcHvWSPQ7en0LI5bMqJw",
+      "name": "心理カウンセラー・ ラッキー",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mtSDuQ8uRBmurflMjboh7ky5Os_dVI4i7_cjc-zLFS0g=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCeP_X6M7BRINY2Je2acwHrQ",
+      "name": "志村美希 MIKI",
+      "thumbnail": "https://yt3.ggpht.com/5zzZr_cs-hm-c0qq4Bv1H4_LV5xTIvqd1DRIJpONRIzwHPpjgEGdTw36nIcsORbbkE3zvMFEXps=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC8SSzJA7Y-rkOzyG1SX87lQ",
+      "name": "AO【Video game commentary】",
+      "thumbnail": "https://yt3.ggpht.com/k6GicgQq8Odtv21bXmBpFhIzbZ3tDQGli6-PdMc8xI8sA3PWdTxY2lUjVHX_4dW-IsfcKKudAFs=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC0j5Sk9XqwibZIh_Dxml8jw",
+      "name": "SENGOKU BANASHI【Mr.BUSHIDOU】",
+      "thumbnail": "https://yt3.ggpht.com/m5oexVT8ZGSficCH41DAwdOb7K74ucLksQtdtqD7aw5PFepLb9Q-MQqFHu3CMzdAgzua7NEB9w=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCOfzLmXpI3qmZfV7_Cs1sYA",
+      "name": "投資の寺子屋、暁投資顧問の相場状況！",
+      "thumbnail": "https://yt3.ggpht.com/_jrIqhVhd8eN4Nevh9703mqBL4OVjleRiKLE9K1s4hPjVi8gloo5mTxnBCFpdbMI9xJDUFWD1g=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "日本株・相場"
+    },
+    {
+      "id": "UCiBUHuT9QjnnA7WMn8NND8g",
+      "name": "投資の王国",
+      "thumbnail": "https://yt3.ggpht.com/zaM0P4JmV6MtWCI38mIYCNYG5qDt_UNXv4UPO34aP1wx4CSY_y0c499q31UoixzAoazMKyyMZQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCIcby6nAlBSbCJvjaSrZDlw",
+      "name": "投資家養成チャンネル - Joe Takayama",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mwYpPIhNcvoF_mT2FfnO9wJxUT6BZ8kTNJPwo28CXEuC4=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCZhR76YhW9JimYODMgm_duw",
+      "name": "投資銀行で15年働いたボクからの裏話 By YT",
+      "thumbnail": "https://yt3.ggpht.com/VXqHnH2_qT03wqq4NOv2MC5ZABcwFJy29nBSDxMZQraGsuxXvwpHNmN9sWQ8OWE6zK1VY1OH5Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UClDM5GP-nYn5gBvDryZDW9w",
+      "name": "探究!エミンチャンネル",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_myLpkhxUsitZF6XBLx1aMzjC9U0pV0c7kgjgdRqtQbpg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "日本株・相場"
+    },
+    {
+      "id": "UCHRc1xPnsQ2dJbzBKU1uUJg",
+      "name": "損切り抜刀斎【株式投資】",
+      "thumbnail": "https://yt3.ggpht.com/JVzO8uHA9k-1eRye0-vD2fsyxgGXr-lCMaRVQzeeR5WD0bYPb0uzdXvzUTb65Cnt8Iq9TE4D=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCCPzlGr00YZf-PnCUFW69Yw",
+      "name": "文章・言語化の専門家・山口拓朗の公式チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/uwmgIiGGkdy3ZcH3U9AZPaDLZ3ZDZ30LptdV5tPA_4mIAc8l5WAwtK4eh2JR4SHp66v06eAReQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC3GRnxc31eWpb38M8txASow",
+      "name": "斎藤佑樹  野球場プロジェクト",
+      "thumbnail": "https://yt3.ggpht.com/QQbCGn9_CR9rYL7ga2jggfq4QRw6sHZ9xeyxubRACv5ZVeceUvRRqJzPmGg--Q0yflK38PyIUQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCYtv1My064sodwuWBDhbQfQ",
+      "name": "新R25チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/POm0GtI8VKSZAyeXrPfCWmcRgCiuk8g9jabnBcm-y7S_8dCZaweD31NHvpMt2T9exUQPM5Hhpw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCY6UMp-CCaztcG-Ui5OVXXA",
+      "name": "日曜日の初耳学【公式】",
+      "thumbnail": "https://yt3.ggpht.com/564k7YpIVAr7otsWeHo_0c3L82yZRKgDfOB-ActzUxTzj5AHypX4rFdDjHXQBENL-LD7yUB19CM=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCMopcwFe2RiRjqIZzAzbZRA",
+      "name": "日本史サロン",
+      "thumbnail": "https://yt3.ggpht.com/7wOpYfSlDDeRWMTmS4rELvjKk2qkRN_163kq_9QpKBUGxb_Frh8xdagvEzq56UgbNcjQ7hLpSw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCVA3f9QFaZhBX6hyqUAPMIA",
+      "name": "日本株チャンネル【坂本彰】",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_k6iWx_CHcsIJ9e-W1rhIuSD53GFz53GGU6QeexOd7jUBc=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCaCRPxbZ8Wtaak2FdIvSGkA",
+      "name": "日本株攻略チャンネル「ASUNARO CLUB」",
+      "thumbnail": "https://yt3.ggpht.com/z4Ti16cyBJAwbSprq33GhdSoJCto4zpPlbiibPl9bfyRsL255gENCfHocZahUD4hAoJ0hd9z=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UClVsQnfs-jKkjKmUKUHnT2g",
+      "name": "日経CNBC 公式チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/wy8k0pWR4s74W_aOFkHZKl7EgJ8At8GZWqrZB5ODJ2OFvgOnnQvvVckSMJ6_WL5lUEyuXF2fnQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCXPFd4aq7IFtRp5CJz2vpfQ",
+      "name": "日経電子版 朝刊1面を読もう。Morning Briefing",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_ltFaPqtG8yOyeI_6ApwPUMnrxAqbJyOqLgn85X5iHpmg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCJJo1QTg1s502v46SRM_wRg",
+      "name": "旨い飯☆グルメ",
+      "thumbnail": "https://yt3.ggpht.com/3LgPh_ERwdZ6DRBNInnsHxpOnUIFQf456JwY0X9vkemNzzyZkLHsVTPrxPqdNGJSPKu82dyRxQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UChGYJiYxIdrBCtYfrgjlnuw",
+      "name": "明治クッカー | 西原 亮",
+      "thumbnail": "https://yt3.ggpht.com/ydXXg9sGo8Ywt_XvnXzoyZnEtxcmVGUhQgPUJBHTV5yNmsin6qaGjISOMQ8DGOHWeUj77KhNrw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCvkyjgcOm4n5pj0ahT8JxpA",
+      "name": "Cozy Japan Journey",
+      "thumbnail": "https://yt3.ggpht.com/PSDYymExZ-nhKQxXztdUM3gLQo1k7_QMyNGiSp8w_ofE_E97h1iJJG7Fqzt7yAu2QDdLqAeN=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCax09PmcRoY1R8mfJFBfv0g",
+      "name": "朝倉慶のASK1",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kMEAC3C_goHEdQZYqbDevR7XJ7jiTmSVEkXDYJ1Y_bPAg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCFy2R0BE58JGfJuM5jUd4Yg",
+      "name": "本気AI(MAJI AI)",
+      "thumbnail": "https://yt3.ggpht.com/QMYI0Xb5KqYi9go5brwdrWdQIlcW65TS1Svzs-CxzDpRqjE73vEcY4gQfMZpP58uZbvL__-YJA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "AI・IT"
+    },
+    {
+      "id": "UCp2xtXwztK9RvgmW8adtOZg",
+      "name": "本要約・書評の10分解説チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nKPVLbR7xcwyyOb4Q-0ltTtDR-QTeHJ3Djdsi71Bp0Bg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCGysHjjz6jx8BH0vxkdsV1Q",
+      "name": "村上チハヤのイケボチャンネル",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_l-qKci9rqo-zKfpmJDvI7UjyskzvnDuAUkp1utuxBkZg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCHTAtqhbj8kqAHvE2gJmFIg",
+      "name": "来島美幸の婚活チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/U07CR1W-IwQNg9Otkt-AF1kH2wyRw5W9BRq-PeOYDC28gogppb09GUUHLKCsVA0K9R5g2PEtZg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCDg9hquIYYZqR3xStoubFmA",
+      "name": "東京すむすむ",
+      "thumbnail": "https://yt3.ggpht.com/S7CJFtZ3hzaIlyqjP7-qNxYGES_TDYWPYCh0Ey52tmJNJC7gtwiIt9eeRox8H7Nit-3x4a-9Sa8=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC0_J_HiKEc4SG8E8_feekLA",
+      "name": "東京グルメ",
+      "thumbnail": "https://yt3.ggpht.com/3wQG5LAzbTznseIjmTUUlOLHNoDy1eQ1yCUApk4Iy-jkN0AnMF_e1iTZIH7NGLdFoxgg0qKX7A=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCxvDCtgrqL2r-GrhYj-mQfQ",
+      "name": "東京限定雑学 / Tokyo Trivia",
+      "thumbnail": "https://yt3.ggpht.com/RcBxpjrKr6D6L2OqATBKL4O44F5stlv7Q7I9KahBiODmfva9QVAi81sjLp65CsLwg6-4d-qc=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCLbl0bqu7YTc4txrdcttpjw",
+      "name": "東海テレビ陸上部",
+      "thumbnail": "https://yt3.ggpht.com/w2-gQtN-WXm_OUhzXxo1d-GsYVdz3PV37yhlDXFnE47MESR12HH2hTKMyUoeIMo7IBrMqMoZaQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCgY8pmJItX4O-ZkkOy9xoFA",
+      "name": "松井証券マーケットナビ",
+      "thumbnail": "https://yt3.ggpht.com/kkrN_2tLCMRgHdBU_NzBkMgUMLEeWEjvaDlhI5NtcZKlT8aQky6WuhUMv2vYzJuyPW-Lj9EL=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCBzrikg97j37On6P2KKZvzw",
+      "name": "松永こうた by digitive",
+      "thumbnail": "https://yt3.ggpht.com/3MPjytxsKROst88p5bXIY_8MpotjkfKnugbIRzEW4x3cPHXJJLkCXbDtiPdOYyXqNFWuVvx84g=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC_xpte_TL_k2jnD2FpjW8Aw",
+      "name": "松田純平 / Running Coach",
+      "thumbnail": "https://yt3.ggpht.com/bQfv4UiVSew0ArxUhp0d34wOmyyLL_yaujohNIKimq6w71qE3uGhgSrQyDcD2jNwwv9p2CtpBw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCuoVBOHtWqutG-fbL-M-diA",
+      "name": "株のとびら チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/o_HAiNEkNdh7eEo5-Lev8NKhlbv04wNbzZv_GmwyOhEz2Ilokj-V8m02b7dbhaufHdnx2B4_7RY=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCoADGOCHt0bH5K-S8eL_kwg",
+      "name": "株の買い時を考えるチャンネル",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lz1voPmoqpg-rQ-Vh3PEJg5SiDwPGgnHL5qKAKlvdqAJU=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "日本株・相場"
+    },
+    {
+      "id": "UC0yOM-GVMLQTy6gDS0UZ1Pg",
+      "name": "株屋の立ち話",
+      "thumbnail": "https://yt3.ggpht.com/1R79AyLBmfNPJMrhMRYMmuOaPLjiJi6eFU18p9Mdbe9n-0NwLiv-5gALC5T1Bc0cg4C-aF8APLw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC0x1CAsn1IXZWPnSX-mrjTg",
+      "name": "株式会社pedantic",
+      "thumbnail": "https://yt3.ggpht.com/8AlLLH-J-_srkDtDUhKWxA6Shy7dqiDGORGb9Jyv9UhPxR0P6YNoZPiy-3d6VdLLJAUfaRrx=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC-7K1NoFs9Faqy0tc0DLxNQ",
+      "name": "株式会社ガリクソン",
+      "thumbnail": "https://yt3.ggpht.com/wtP46LhiV1i-3MD48xmOb0klPAtfvaYLNULYNrdbUy-HsHa4LTvypJMihFXz5h30AYNhr3zNDw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC9XSjSY8OW_CwOpccuyZ7qw",
+      "name": "株式会社日本M&Aセンター",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lQp0t8WzsLu0pVk_UziDtts2guUtckdYvW2zGZX6ACx6A=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCa4xkIOOjEJxrm73Q5BdIjQ",
+      "name": "ウエルスアドバイザー 株式・IR情報",
+      "thumbnail": "https://yt3.ggpht.com/FyQNIV79RSJoZN-PfrDeX5iKIzkKhTEXjG4asrALv6Ni5OZckFME8VuZwP_Rc9RnlQslXDYRVc4=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCdGeS9OYAkVbdLdXtQ1Hr-g",
+      "name": "根岸のわくわく社会科見学",
+      "thumbnail": "https://yt3.ggpht.com/A8HDe40dgoMtWQp14_zpN8wVoT5WgBBZVU4osPwiVHaxre3pM2xQpWf_cE21AeLxVF-lIIkMgw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC_rLZEpUkK8jg364E48eZRg",
+      "name": "桃太郎オフィス 不動産事業部",
+      "thumbnail": "https://yt3.ggpht.com/d7g9fhV0d4j3q8HDPsAJZtKN26XMzj9lDjZZH4UHCCuZUsl_BOFFUIPBS11LKlcyFCIHjy6c=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCPMJKbrxtpARoTd1b49iUvA",
+      "name": "楽待 RAKUMACHI",
+      "thumbnail": "https://yt3.ggpht.com/YF_j9vtAW30N0SN045NjCUFPKBdJ2fQQit--V558dok2LYnM-ctgu6CyCIIRLLuFfT6tdjWz=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCjKCqMq8GZHJN47Xx3pUYyQ",
+      "name": "History Animation Channel",
+      "thumbnail": "https://yt3.ggpht.com/HgAzCoiv2lXA1iSlN6rPvveCKCJ3QrPMUZ53JuVuNeV2vOzQKsmUaLcKLUg5P0_WiRTA8p0YNyM=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC6iLWL7DEISR2tuvM3yEaWQ",
+      "name": "歴史サロン【毎週土曜19時】",
+      "thumbnail": "https://yt3.ggpht.com/KL8kytwFEdoSoa7I0UFhU1x85TpJedNrdEhdLb9V3Xp2Lwfka4q5gqboJEsyR7ej_kfd7xz3Mw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCFLWxgG-qC9d36T7SWDcMUQ",
+      "name": "江口亮介 / TERASS 住まいアカデミー",
+      "thumbnail": "https://yt3.ggpht.com/DjLEaEMw4KMOYG3EY3bPNv-e1ss9HPnqNZw40_rdB6nXjCOCrryLW9yUBvbIfzY06Lqhb66C=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCo7xoQuwqf0zd0pG0ZruQAA",
+      "name": "海辺暮らし / よもぎ",
+      "thumbnail": "https://yt3.ggpht.com/7YZZX-BwYuTwEcpCZCW4pO67Qd4xjIRPR6U3ZUSMERtOt3JDaSRv6H-KH2jEgzbbYEdEEncFNQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC5Gln-uR3dCnYakOMV2yBOg",
+      "name": "無敵のレオ【世界1人旅】",
+      "thumbnail": "https://yt3.ggpht.com/RS9NUiqJLjf3GbhsUDYgk9Zo5qwwnG82R5KTzP-F7yYv5wWhh99S7Ys7BxNoo-QxLZoxw64fxg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCWSvVBmhwR5RAbz28t5XRWQ",
+      "name": "焼肉総合チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_n-Ga64iFzTGRQYj5N6ubHdcVj_OovquKitzTzap6zi=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCsRRbic6X85-f5ZBUJKgeIw",
+      "name": "白黒つけない会議",
+      "thumbnail": "https://yt3.ggpht.com/hUO19upb352jFm5x9i6ELnFNvLcmOnNsBkJBKOlkFWBxYltMzyNim6y2Jp64Q8s2M_7GOi-xpo4=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "教養・学び"
+    },
+    {
+      "id": "UCtEUw03m32O8qZRX7ghxGeA",
+      "name": "真鍋未央 miobi life style",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mm6979VVyCBquvEU4fXd-nqHAJRoWg3Ccrt8dmXU9-XQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCX8xD9LlHOZf0dF7yo9mFkw",
+      "name": "石丸伸二と日本を動かそう",
+      "thumbnail": "https://yt3.ggpht.com/eaEqLpgZvk-AAlbj22teNAk34RkHWagHsv6-85_7KNT-TpE3aPa0UVCNOmmy2VnJEoJnvhV8oQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCgKOKQq3XENgVsy4YcDtDdQ",
+      "name": "社會部部長",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kWJg0RFAicljvQgQ1QoxqHhMnB1Outrt0ycDa8JnvltQs=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCuG0Ay4D67uecldB_G9Ymeg",
+      "name": "積読チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/aTAxmRFDgbny_QoGCgtAZj4fsqC4Esw4GXJkGz2WfgyI3DNK2kq8PWiatf3vl1dUhcfHrskCqw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCWzrd_Lg59D5plQill_pxLw",
+      "name": "笑撃の一秒",
+      "thumbnail": "https://yt3.ggpht.com/RZhug7VZ4IIJ2B4vLtn4oKQvicRBJ0gnsqulyoXrZA2TXbCO9j6VU4BTgzhUtbgs_qvAQBSCXis=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCQSShlZBTpZX6e3r2Kep7Zw",
+      "name": "節約マスクのお金の話",
+      "thumbnail": "https://yt3.ggpht.com/d5jMHpZk0YeNRhXTw-h_Ol2LxDVEdJ8_4ZlsZYRkwfG5---y48XjwtreBm7c6IB6oUvA6pPa=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCRHjDQVGL-ZVud5TBxJF84Q",
+      "name": "経営学と投資チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nFLQAgY00e4qZz8phbtHaUfURy83niNBJ0bTI1G9mVXQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCPFBm_DrKHW9Rw98FYpxgxw",
+      "name": "絶望ライン工 TOKYO Factory Worker",
+      "thumbnail": "https://yt3.ggpht.com/3rfMIGfHfOYIRcAKZnMhGNaLelTcoEKH-Wk_xXJxybYp48aLOUhrw23IRzowxKwwWC1c4v0o=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCYjJ5PJag8qo1sBA-tHhfIg",
+      "name": "綿貫渉/交通系YouTuber",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lCE0k5neMilrzp4HaaGcSXISTOVCXY5XuyGc3DtRI3MA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCKKoJLTi590BWxwDMlU0cMQ",
+      "name": "耳で聞く-ハシルコト-",
+      "thumbnail": "https://yt3.ggpht.com/BPt2Jm5RRD_MOyCCEEqY3hGOyqf97QirHzyUB4mJwaS_crQ3ZritBtK9DUZnCd84wdER2Jk9MA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCfSJLM0qrPbzXnuAATuELhA",
+      "name": "聞いてわかる投資本チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/RHjnwmWNQE6CMPu9AiMEU1vPRevUlXiSvS2HJJONFb8g6b0kZP0s1ZEC1HpR_noLJ0yzyd03W3Y=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCkQYlpn0tWcqHgLJGtUWaOg",
+      "name": "Sakura English School",
+      "thumbnail": "https://yt3.ggpht.com/rQkUvq2GHv0c7vojl13e5Buy1CH2KibihVOnHKV7DGmKaagwpNaqOrFtUQpW-JShCRtw-bBdsyE=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCkv7LqIoyi0UjZFTRshCxRw",
+      "name": "草食系投資家LoK",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_l2uaMShSEML2riwOWxmF2Ch4x6_urQLFnUPqO8YyiTDuA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "日本株・相場"
+    },
+    {
+      "id": "UCxW8eO79brdkeqwTvO09sBg",
+      "name": "草食系投資家LoK Re:",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mYwIqjUean58ncadHQ4MecZJsde5Tn774clzyeWGF2og=s88-c-k-c0x00ffffff-no-rj",
+      "watch": true,
+      "category": "日本株・相場"
+    },
+    {
+      "id": "UCgg1UAcjYOzucdY9VRHxTiQ",
+      "name": "観光誘致チャンネル",
+      "thumbnail": "https://yt3.ggpht.com/uuWmVIz4q8wVNwvdkPhMlTPyncqrJgtQT8rheQIf4_2-uWDIktcaMlTGYyaidIRXj4fwjD4chg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCK5klwBTFqpgLhpvHR-22RA",
+      "name": "読走者",
+      "thumbnail": "https://yt3.ggpht.com/hiiQUQbiYQ7O4TdCVsONTixz0MoTbdYqDslfy40DWDGKjVrL1Hkya_R9z80LP900YbZ2Kre7aw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC6I4vtYv0c4KkGbzZHZxBsg",
+      "name": "謎解き統計学 | サトマイ",
+      "thumbnail": "https://yt3.ggpht.com/RyFHGWLM_PwUZuqYrCAdxmH-B1RBJoiiHGhZOxECRCvfIf7p3lkprUbZTtt_xQA7ndy4XdovAw=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCsmY-oZcLnp8DcIeyQA9_aQ",
+      "name": "超サイヤランナーTV",
+      "thumbnail": "https://yt3.ggpht.com/gQo0oMiQB1K2u1vP1MPOcoY7NkudNSeMfS1zsGE42qFt_-Xk9ASum2et5phjnjPcezCksCvA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCOJVK2AcLBCttUlZSrCelOg",
+      "name": "超集中投資家JTくんch",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nIov1gYJzTq2kfSFWq6OgRJZdklF7waoxDGPgEJytrDA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCk9iZSuDVAlOvAc6VX-p26g",
+      "name": "車とバイク",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kCyUznMScgmXfijeSFreeaK68M7iHeebdOEqDHnHpJbIA=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCMoeuJf01HOMKSIup4NFLaw",
+      "name": "転生のぶりん",
+      "thumbnail": "https://yt3.ggpht.com/-52i5ZVEiEOB-StXy-xUsl3335hU9AUAvb_-_WlzWGGRFF8qWvhdlliQN351SlzBIPLGdw15ziY=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCsh4xVs--whHYrRyK33U6JA",
+      "name": "連載終了漫画家・徳永サトシ",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nvGDIGpDVQB_YAOI3ID_T_uLCeWTdAzMXS2KN6wlM5SBg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UC7RxNp3kWcMZXu-PRSn6XRQ",
+      "name": "酷道ランナー",
+      "thumbnail": "https://yt3.ggpht.com/6pjfLt-GgGH6nhPcyKj_NJFcJCz8XHWGpe4c9BdpylljQOy8NYGp-ad1EWZBLciEYFIOfd_6qQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCaxV7Sf7pdNjlahl6BtJBBw",
+      "name": "金子晃之",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lk_BwWMxcAV_mzpoglmyMZx9S2LqlzgGDMEAKyJSm-tyc=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCWq7rGG67a1FigUacBfyzeQ",
+      "name": "限界突破ライフハック",
+      "thumbnail": "https://yt3.ggpht.com/2n8THHyy7D1BtdyYO4smUEFRq3UwVFB9u-J857KUYdGvTSZxYkWzpb3ZNHIGNF96Vg0Ooysj0Q=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCqltwdVS2hLvSjC9eFmfrWg",
+      "name": "電撃ランキング",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lfK_t66Myy7YDRbnwsQJDXrzYodQvZOcAiNpjliemMAQ=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCYfFTvl6lCKVIySO3ZXFWYg",
+      "name": "順張り投資家とうま",
+      "thumbnail": "https://yt3.ggpht.com/OhOf6Hu0oT3zoQ3cTgTr5hQkSzQJ6vhpvEgNBRqaPYJG6ojuxb67hzT5-W9wO4IXSPIwavOi=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCsJQ5wDKHiyqSFPU9a4ca0g",
+      "name": "高岡尚司のゼロベースランニングチャンネル",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kEdp6gdK6F4BrZdn77xwV6gCWXgqPIQqj_d58nsT1ALg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCwywumWHI4_hQtZpJwsC8cw",
+      "name": "高須幹弥（高須クリニック）",
+      "thumbnail": "https://yt3.ggpht.com/GDEdVcEfmYDMSdlGz-PbbG9FNw8hSGRGvIOyBeBMlCX8ocShu3lXCjubdlINW-Qka9DjmPTHRg=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    },
+    {
+      "id": "UCq3Ct-r3-XbGxDiG7BGu2dQ",
+      "name": "YouTube Speaker Yoshihito Kamogashira",
+      "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_njsvW2ImRYCOURV1ymJsX1FwTecuDc-vCWGZJvnKjTJRE=s88-c-k-c0x00ffffff-no-rj",
+      "watch": false,
+      "category": "未分類"
+    }
+  ]
 }
