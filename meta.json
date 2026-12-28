@@ -1,12 +1,17 @@
 {
-  "lastRun": "2026-12-28T10:48:47+09:00",
-  "lastRunUnix": 1798422527,
-  "lastRunId": "20261228-1048",
-  "hours": 24.0,
+  "lastRun": "2026-12-29T08:03:19+09:00",
+  "lastRunUnix": 1798498999,
+  "lastRunId": "20261229-0803",
+  "hours": 48.0,
+  "keepDays": 30,
   "watchingCount": 29,
-  "lastFound": 5,
-  "lastAdded": 4,
-  "lastErrors": 1,
-  "lastElapsedSec": 91.6,
-  "totalVideos": 40
+  "lastFound": 19,
+  "lastAdded": 17,
+  "lastArchived": 0,
+  "lastErrors": 2,
+  "lastElapsedSec": 1055.7,
+  "recentVideos": 57,
+  "archivedVideos": 0,
+  "archiveMonths": 0,
+  "totalVideos": 57
 }
