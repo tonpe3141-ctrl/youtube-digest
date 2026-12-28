@@ -299,6 +299,8 @@ def main() -> int:
                     {
                         "id": vid,
                         "channel": ch_name or entry["channel"] or ch_id,
+                        "channelId": ch_id,
+                        "category": (ch.get("category") or "未分類").strip() or "未分類",
                         "title": entry["title"],
                         "published_dt": entry["published_dt"],
                     }
@@ -337,6 +339,8 @@ def main() -> int:
                 {
                     "id": vid,
                     "channel": c["channel"],
+                    "channelId": c["channelId"],
+                    "category": c["category"],
                     "title": c["title"],
                     "published": pub_jst,
                     "run": run_id,
