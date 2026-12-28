@@ -90,8 +90,24 @@
   /* 要約フィード */
   .filters { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:6px 0 8px; }
   .filters select { max-width:240px; min-width:0; }
+  #fArchive { max-width:210px; }
   #fDate { max-width:190px; }
   .filters input[type=search] { flex:1 1 170px; min-width:140px; }
+  .archive-banner {
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    padding:9px 14px; margin:8px 0 4px; font-size:13.5px; border-left:4px solid var(--on);
+  }
+  .archive-banner button { font-size:13px; padding:4px 10px; }
+  .archive-foot { padding:14px 16px; margin:20px 0 0; }
+  .archive-foot-title { font-size:13px; font-weight:600; color:var(--sub); margin:0 0 10px; }
+  .archive-chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .archive-chip {
+    border-radius:999px; padding:6px 12px; font-size:13px; line-height:1.2;
+    background:var(--chip); border:1px solid var(--line); color:var(--ink);
+    font-variant-numeric:tabular-nums;
+    transition:background .15s, border-color .15s, color .15s;
+  }
+  .archive-chip:hover { border-color:var(--on); color:var(--on); filter:none; }
   .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--card); flex:none; }
   .seg button {
     border:0; border-radius:0; padding:5px 11px; font-size:13px; background:transparent; color:var(--sub);
@@ -230,6 +246,7 @@
     .cat-tabs { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding-bottom:2px; }
     .cat-tabs::-webkit-scrollbar { display:none; }
     .filters select { max-width:none; flex:1 1 calc(50% - 4px); }
+    #fArchive { max-width:none; flex:1 1 100%; }
     #fDate { max-width:none; }
     .filters input[type=search] { flex:1 1 100%; }
     .yt-ext { display:none; }
@@ -277,6 +294,7 @@
     </div>
 
     <div class="filters">
+      <select id="fArchive" aria-label="表示期間・アーカイブ" hidden></select>
       <select id="fChannel" aria-label="チャンネルで絞り込む"><option value="">すべてのチャンネル</option></select>
       <select id="fDate" aria-label="日付で絞り込む"><option value="">すべての日</option></select>
       <input type="search" id="fQuery" placeholder="タイトル・要約を検索" aria-label="タイトル・要約を検索">
@@ -286,6 +304,10 @@
       </div>
       <span class="muted feed-count" id="feedCount"></span>
       <button type="button" class="link" id="filterReset" hidden>絞り込みを解除</button>
+    </div>
+    <div class="card archive-banner" id="archiveBanner" hidden>
+      <span id="archiveBannerText"></span>
+      <button type="button" id="archiveBackBtn">直近に戻る</button>
     </div>
     <div id="feed"><p class="empty">読み込み中…</p></div>
   </div>
@@ -626,6 +648,12 @@ function startPollingWorkflow() {
 
 // ---------------- 要約フィード ----------------
 let videos = [];
+let recentVideos = [];
+let archiveMeta = { updatedAt: null, keepDays: 30, months: [] };
+const archiveCache = new Map();
+let activeArchive = '';
+let archiveLoadSeq = 0;
+
 const SEEN_KEY = 'digest.seenRuns';
 const storedSeenRaw = localStorage.getItem(SEEN_KEY);
 const firstVisit = !storedSeenRaw;
@@ -682,7 +710,82 @@ function getVideoAvatar(v) {
 }
 
 function isVideoNew(v) {
+  if (activeArchive) return false;
   return !!(v.summary && v.run && !initialSeenRuns.has(v.run));
+}
+
+function monthLabel(ym) {
+  const m = String(ym || '').match(/^(\d{4})-(\d{2})$/);
+  return m ? `${m[1]}年${Number(m[2])}月` : String(ym || '');
+}
+
+function mergeMonthVideos(month, archivedList) {
+  const byId = new Map();
+  const noId = [];
+  const push = v => {
+    if (!v) return;
+    if (v.id) {
+      if (!byId.has(v.id)) byId.set(v.id, v);
+    } else {
+      noId.push(v);
+    }
+  };
+  for (const v of recentVideos) {
+    if ((v.published || '').slice(0, 7) === month) push(v);
+  }
+  for (const v of archivedList || []) push(v);
+  return [...byId.values(), ...noId].sort((a, b) => (b.published || '').localeCompare(a.published || ''));
+}
+
+function combinedMonthCount(m) {
+  if (archiveCache.has(m.month)) {
+    return mergeMonthVideos(m.month, archiveCache.get(m.month)).length;
+  }
+  const recentSameMonth = recentVideos.filter(v => (v.published || '').slice(0, 7) === m.month).length;
+  return (m.count || 0) + recentSameMonth;
+}
+
+function renderArchiveSelector() {
+  const sel = $('fArchive');
+  if (!archiveMeta.months.length) {
+    sel.hidden = true;
+    sel.replaceChildren();
+    return;
+  }
+  const keepDays = archiveMeta.keepDays || 30;
+  const group = h('optgroup', { label: '月別アーカイブ' },
+    ...archiveMeta.months.map(m => h('option', {
+      value: m.month,
+      text: `${monthLabel(m.month)}（${combinedMonthCount(m)}本）`,
+    })));
+  sel.replaceChildren(
+    h('option', { value: '', text: `直近${keepDays}日（${recentVideos.length}本）` }),
+    group);
+  sel.value = activeArchive;
+  sel.hidden = false;
+}
+
+function updateArchiveBanner() {
+  const box = $('archiveBanner');
+  if (!activeArchive) {
+    box.hidden = true;
+    return;
+  }
+  const keepDays = archiveMeta.keepDays || 30;
+  $('archiveBannerText').textContent = `アーカイブ表示中：${monthLabel(activeArchive)}（${videos.length}本）`;
+  $('archiveBackBtn').textContent = `直近${keepDays}日に戻る`;
+  box.hidden = false;
+}
+
+function scrollToTabsAnchorIfPast() {
+  const anchor = $('catTabsAnchor');
+  if (!anchor) return;
+  const hdr = document.querySelector('header.top');
+  const hdrH = hdr ? hdr.offsetHeight : 47;
+  const anchorTop = anchor.getBoundingClientRect().top + window.scrollY;
+  if (window.scrollY > anchorTop - hdrH + 4) {
+    window.scrollTo({ top: Math.max(0, anchorTop - hdrH), behavior: 'smooth' });
+  }
 }
 
 function orderedCategories(catSet) {
@@ -747,27 +850,96 @@ document.querySelectorAll('#viewModeToggle button').forEach(btn => {
   btn.addEventListener('click', () => setViewMode(btn.dataset.mode));
 });
 
+async function selectArchive(month, opts = { scroll: true }) {
+  const seq = ++archiveLoadSeq;
+  if (!month) {
+    activeArchive = '';
+    videos = recentVideos;
+    shownDays = 30;
+    $('fArchive').value = '';
+    $('fDate').value = '';
+    renderArchiveSelector();
+    updateArchiveBanner();
+    renderFeed();
+    if (opts && opts.scroll) scrollToTabsAnchorIfPast();
+    return;
+  }
+
+  activeArchive = month;
+  $('fArchive').value = month;
+  $('fDate').value = '';
+
+  if (!archiveCache.has(month)) {
+    videos = [];
+    $('feedCount').textContent = '';
+    $('archiveBanner').hidden = true;
+    $('feed').replaceChildren(h('p', { class: 'empty', text: `${monthLabel(month)} のアーカイブを読み込み中…` }));
+    const entry = archiveMeta.months.find(m => m.month === month);
+    const file = (entry && entry.file) || `archive/${month}.json`;
+    const ver = encodeURIComponent(archiveMeta.updatedAt || Date.now());
+    try {
+      const res = await fetch(`${file}?v=${ver}`);
+      if (seq !== archiveLoadSeq) return;
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (seq !== archiveLoadSeq) return;
+      archiveCache.set(month, Array.isArray(data.videos) ? data.videos : []);
+    } catch (e) {
+      if (seq !== archiveLoadSeq) return;
+      const keepDays = archiveMeta.keepDays || 30;
+      videos = [];
+      $('feedCount').textContent = '';
+      $('archiveBanner').hidden = true;
+      $('feed').replaceChildren(h('div', { class: 'empty' },
+        h('div', { text: `${monthLabel(month)} のアーカイブを読み込めませんでした: ${e.message}` }),
+        h('div', { class: 'empty-act' },
+          h('button', { type: 'button', text: `直近${keepDays}日に戻る`, onclick: () => selectArchive('') }))));
+      return;
+    }
+  }
+
+  if (seq !== archiveLoadSeq) return;
+  videos = mergeMonthVideos(month, archiveCache.get(month) || []);
+  shownDays = 31;
+  renderArchiveSelector();
+  updateArchiveBanner();
+  renderFeed();
+  if (opts && opts.scroll) scrollToTabsAnchorIfPast();
+}
+
 async function loadFeed() {
+  archiveCache.clear();
   try {
-    const [feedRes] = await Promise.all([
+    const [feedRes, archRes] = await Promise.all([
       fetch('feed.json?t=' + Date.now()),
+      fetch('archive/index.json?t=' + Date.now()).catch(() => null),
       ensureChannelsLoaded(false),
     ]);
     if (!feedRes.ok) throw new Error(`HTTP ${feedRes.status}`);
     const d = await feedRes.json();
-    videos = d.videos || [];
+    recentVideos = d.videos || [];
+
+    if (archRes && archRes.ok) {
+      try {
+        const am = await archRes.json();
+        archiveMeta = {
+          updatedAt: am.updatedAt || null,
+          keepDays: Number(am.keepDays) || 30,
+          months: Array.isArray(am.months) ? am.months : [],
+        };
+      } catch {
+        archiveMeta = { updatedAt: null, keepDays: 30, months: [] };
+      }
+    } else {
+      archiveMeta = { updatedAt: null, keepDays: 30, months: [] };
+    }
   } catch (e) {
     $('catTabsWrap').hidden = true;
     $('feed').replaceChildren(h('p', { class: 'empty', text: '読み込めませんでした: ' + e.message }));
     return;
   }
-  buildChannelIndex();
-  if (activeCat && !videos.some(v => getVideoCategory(v) === activeCat)) {
-    activeCat = '';
-  }
-  renderFeed();
 
-  const runs = videos.filter(v => v.summary && v.run).map(v => v.run);
+  const runs = recentVideos.filter(v => v.summary && v.run).map(v => v.run);
   if (firstVisit) runs.forEach(r => initialSeenRuns.add(r));
   runs.forEach(r => nextSeenRuns.add(r));
   if (!seenSaveScheduled) {
@@ -778,8 +950,25 @@ async function loadFeed() {
       } catch {}
     }, 3000);
   }
+
+  buildChannelIndex();
+  renderArchiveSelector();
+
+  if (activeArchive && archiveMeta.months.some(m => m.month === activeArchive)) {
+    await selectArchive(activeArchive, { scroll: false });
+  } else {
+    activeArchive = '';
+    videos = recentVideos;
+    if (activeCat && !videos.some(v => getVideoCategory(v) === activeCat)) {
+      activeCat = '';
+    }
+    updateArchiveBanner();
+    renderFeed();
+  }
 }
 
+$('fArchive').addEventListener('change', e => selectArchive(e.target.value));
+$('archiveBackBtn').addEventListener('click', () => selectArchive(''));
 $('fChannel').addEventListener('change', () => { shownDays = 30; renderFeed(); });
 $('fDate').addEventListener('change', () => { shownDays = 30; renderFeed(); });
 $('fQuery').addEventListener('input', () => { shownDays = 30; renderFeed(); });
@@ -915,6 +1104,7 @@ function renderFeed() {
     activeCat = '';
   }
   syncFilterOptions();
+  updateArchiveBanner();
 
   const ch = $('fChannel').value;
   const dt = $('fDate').value;
@@ -985,6 +1175,17 @@ function renderFeed() {
   }
   if (rest > 0) {
     out.push(h('button', { class: 'more', text: `さらに前を読む（あと ${rest} 本）`, onclick: () => { shownDays += 30; renderFeed(); } }));
+  }
+  if (!activeArchive && rest === 0 && archiveMeta.months.length > 0) {
+    out.push(h('div', { class: 'card archive-foot' },
+      h('div', { class: 'archive-foot-title', text: '過去の月別アーカイブ' }),
+      h('div', { class: 'archive-chips' },
+        ...archiveMeta.months.map(m => h('button', {
+          type: 'button',
+          class: 'archive-chip',
+          text: `${monthLabel(m.month)}（${combinedMonthCount(m)}本）`,
+          onclick: () => selectArchive(m.month),
+        })))));
   }
   $('feed').replaceChildren(...out);
   updateToTopBtn();
@@ -1395,9 +1596,22 @@ async function renderSettings() {
   $('cfgGhToken').value = cfg.ghToken;
   $('cfgRepo').value = cfg.repo;
 
+  const keepDays = archiveMeta.keepDays || (meta && meta.keepDays) || 30;
+  const recentCount = recentVideos.length || (meta && typeof meta.recentVideos === 'number' ? meta.recentVideos : (meta && meta.totalVideos) || 0);
+  const archiveMonthsCount = archiveMeta.months.length || (meta && meta.archiveMonths) || 0;
+  const archivedSum = archiveMeta.months.length
+    ? archiveMeta.months.reduce((s, m) => s + (m.count || 0), 0)
+    : ((meta && meta.archivedVideos) || 0);
+  const totalCount = recentCount + archivedSum;
+  const dataSummary = archiveMonthsCount > 0
+    ? `直近 ${recentCount} 本 ＋ アーカイブ ${archiveMonthsCount} ヶ月（計 ${totalCount} 本）`
+    : `${totalCount} 本（アーカイブはまだありません）`;
+
   $('stateList').replaceChildren(
     h('dt', { text: 'スケジュール' }), h('dd', { text: '毎日 07:00（日本時間）' }),
     h('dt', { text: '対象動画' }), h('dd', { text: '要約対象チャンネルの直近24時間以内の新着動画' }),
+    h('dt', { text: '保存ルール' }), h('dd', { text: `直近 ${keepDays} 日を feed.json に保持（それ以前は月別アーカイブへ自動移動）` }),
+    h('dt', { text: '要約データ' }), h('dd', { text: dataSummary }),
     h('dt', { text: '要約エンジン' }), h('dd', { text: 'Gemini API（gemini-helium）' }),
     h('dt', { text: 'リポジトリ' }), h('dd', {}, h('a', { href: `https://github.com/${cfg.repo}`, target: '_blank', rel: 'noopener', text: cfg.repo })),
     h('dt', { text: 'Google 連携' }), h('dd', { class: cfg.googleClientId ? 'ok' : 'ng', text: cfg.googleClientId ? '✓ クライアント ID 設定済み' : '未設定' }),

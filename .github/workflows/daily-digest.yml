@@ -50,12 +50,20 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add feed.json meta.json
+          if [ -d archive ]; then
+            git add archive
+          fi
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
           ADDED=$(python3 -c 'import json; print(json.load(open("meta.json")).get("lastAdded", 0))')
+          ARCHIVED=$(python3 -c 'import json; print(json.load(open("meta.json")).get("lastArchived", 0))')
           TOTAL=$(python3 -c 'import json; print(json.load(open("meta.json")).get("totalVideos", 0))')
-          git commit -m "要約更新 (+${ADDED}本 / 計${TOTAL}本)"
+          if [ "${ARCHIVED}" -gt 0 ]; then
+            git commit -m "要約更新 (+${ADDED}本 / アーカイブ移動 ${ARCHIVED}本 / 計${TOTAL}本)"
+          else
+            git commit -m "要約更新 (+${ADDED}本 / 計${TOTAL}本)"
+          fi
           git pull --rebase origin main
           git push origin main

@@ -16,6 +16,7 @@ import concurrent.futures
 import datetime as dt
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -28,6 +29,10 @@ ROOT = Path(__file__).resolve().parent.parent
 CHANNELS_PATH = ROOT / "channels.json"
 FEED_PATH = ROOT / "feed.json"
 META_PATH = ROOT / "meta.json"
+ARCHIVE_DIR = ROOT / "archive"
+ARCHIVE_INDEX_PATH = ARCHIVE_DIR / "index.json"
+DEFAULT_KEEP_DAYS = 30
+MONTH_FILE_RE = re.compile(r"^\d{4}-\d{2}$")
 
 JST = dt.timezone(dt.timedelta(hours=9))
 UTC = dt.timezone.utc
@@ -75,6 +80,146 @@ def save_json(path: Path, data: dict) -> None:
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
     tmp.replace(path)
+
+
+def extract_pub_date(video: dict) -> str:
+    raw = (video.get("published") or "")[:10]
+    if len(raw) != 10:
+        return ""
+    try:
+        dt.date.fromisoformat(raw)
+    except ValueError:
+        return ""
+    return raw
+
+
+def collect_archive_ids(min_month: str) -> set[str]:
+    ids: set[str] = set()
+    if not ARCHIVE_DIR.exists():
+        return ids
+    for path in ARCHIVE_DIR.glob("*.json"):
+        if not MONTH_FILE_RE.match(path.stem):
+            continue
+        if min_month and path.stem < min_month:
+            continue
+        try:
+            data = load_json(path, {"videos": []})
+        except Exception as e:
+            log(f"[WARN] Failed reading archive {path.name}: {e}")
+            continue
+        for v in data.get("videos", []):
+            vid = v.get("id")
+            if vid:
+                ids.add(vid)
+    return ids
+
+
+def rebuild_archive_index(now_iso: str, keep_days: int) -> dict:
+    ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
+    months: list[dict] = []
+    for path in sorted(ARCHIVE_DIR.glob("*.json"), reverse=True):
+        if not MONTH_FILE_RE.match(path.stem):
+            continue
+        data = load_json(path, {"videos": []})
+        vids = data.get("videos", [])
+        dates = [d for d in (extract_pub_date(v) for v in vids) if d]
+        months.append(
+            {
+                "month": path.stem,
+                "count": len(vids),
+                "file": f"archive/{path.stem}.json",
+                "from": min(dates) if dates else "",
+                "to": max(dates) if dates else "",
+            }
+        )
+    months.sort(key=lambda m: m["month"], reverse=True)
+    index_data = {
+        "updatedAt": now_iso,
+        "keepDays": keep_days,
+        "months": months,
+    }
+    save_json(ARCHIVE_INDEX_PATH, index_data)
+    return index_data
+
+
+def _enrich_video_meta(video: dict, ch_by_name: dict[str, dict]) -> dict:
+    item = dict(video)
+    if item.get("channelId") and item.get("category"):
+        return item
+    ch_name = (item.get("channel") or "").strip()
+    ch = ch_by_name.get(ch_name)
+    if ch:
+        if not item.get("channelId") and ch.get("id"):
+            item["channelId"] = ch["id"].strip()
+        if not item.get("category"):
+            item["category"] = (ch.get("category") or "未分類").strip() or "未分類"
+    return item
+
+
+def archive_old_videos(
+    videos: list[dict],
+    keep_days: int,
+    now_jst: dt.datetime,
+    ch_by_name: dict[str, dict],
+    dry_run: bool = False,
+) -> tuple[list[dict], int, dict]:
+    now_iso = now_jst.isoformat(timespec="seconds")
+    default_index = {"updatedAt": None, "keepDays": keep_days, "months": []}
+
+    if keep_days <= 0:
+        if not dry_run and not ARCHIVE_INDEX_PATH.exists():
+            return videos, 0, rebuild_archive_index(now_iso, keep_days)
+        existing_idx = load_json(ARCHIVE_INDEX_PATH, default_index) if ARCHIVE_INDEX_PATH.exists() else default_index
+        return videos, 0, existing_idx
+
+    cutoff_date = (now_jst.date() - dt.timedelta(days=keep_days)).strftime("%Y-%m-%d")
+    recent: list[dict] = []
+    by_month: dict[str, list[dict]] = {}
+    for v in videos:
+        pub_date = extract_pub_date(v)
+        if not pub_date or pub_date >= cutoff_date:
+            recent.append(v)
+        else:
+            month = pub_date[:7]
+            by_month.setdefault(month, []).append(_enrich_video_meta(v, ch_by_name))
+
+    moved_count = sum(len(items) for items in by_month.values())
+    if dry_run:
+        existing_idx = load_json(ARCHIVE_INDEX_PATH, default_index) if ARCHIVE_INDEX_PATH.exists() else default_index
+        return recent, moved_count, existing_idx
+
+    if by_month:
+        ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
+        for month, items in sorted(by_month.items()):
+            month_path = ARCHIVE_DIR / f"{month}.json"
+            existing_month = load_json(month_path, {"month": month, "videos": []})
+            merged_by_id: dict[str, dict] = {}
+            no_id: list[dict] = []
+            for v in items + existing_month.get("videos", []):
+                vid = v.get("id")
+                if vid:
+                    if vid not in merged_by_id:
+                        merged_by_id[vid] = v
+                else:
+                    no_id.append(v)
+            merged_vids = list(merged_by_id.values()) + no_id
+            merged_vids.sort(key=lambda v: v.get("published", ""), reverse=True)
+            save_json(
+                month_path,
+                {
+                    "month": month,
+                    "updatedAt": now_iso,
+                    "videos": merged_vids,
+                },
+            )
+            log(f"[archive] Moved {len(items)} video(s) into archive/{month}.json (total {len(merged_vids)})")
+        index_data = rebuild_archive_index(now_iso, keep_days)
+    elif not ARCHIVE_INDEX_PATH.exists():
+        index_data = rebuild_archive_index(now_iso, keep_days)
+    else:
+        index_data = load_json(ARCHIVE_INDEX_PATH, default_index)
+
+    return recent, moved_count, index_data
 
 
 def fetch_channel_rss(channel_id: str, timeout: int = 15) -> list[dict]:
@@ -237,6 +382,17 @@ def main() -> int:
         help="Include YouTube Shorts (/shorts/)",
     )
     parser.add_argument(
+        "--keep-days",
+        type=int,
+        default=int(os.environ.get("DIGEST_KEEP_DAYS", str(DEFAULT_KEEP_DAYS))),
+        help="Days to keep in feed.json before moving to archive/YYYY-MM.json (default: 30; 0 disables archiving)",
+    )
+    parser.add_argument(
+        "--archive-only",
+        action="store_true",
+        help="Only archive videos older than --keep-days without fetching RSS or calling Gemini",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="List candidate videos without calling Gemini API or writing files",
@@ -244,7 +400,7 @@ def main() -> int:
     args = parser.parse_args()
 
     api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_GEMINI_API_KEY") or ""
-    if not args.dry_run and not api_key:
+    if not args.dry_run and not args.archive_only and not api_key:
         print("ERROR: GEMINI_API_KEY environment variable is not set.", file=sys.stderr)
         return 1
 
@@ -257,14 +413,39 @@ def main() -> int:
     run_id = now_jst.strftime("%Y%m%d-%H%M")
 
     ch_data = load_json(CHANNELS_PATH, {"channels": []})
-    watched = [c for c in ch_data.get("channels", []) if c.get("watch") and c.get("id")]
+    all_channels = ch_data.get("channels", [])
+    ch_by_name = {
+        c.get("name", "").strip(): c
+        for c in all_channels
+        if (c.get("name") or "").strip()
+    }
+    watched = [c for c in all_channels if c.get("watch") and c.get("id")]
 
     feed_data = load_json(FEED_PATH, {"videos": []})
     existing_videos: list[dict] = feed_data.get("videos", [])
+
+    if args.archive_only:
+        recent_videos, archived_moved, archive_index = archive_old_videos(
+            existing_videos, args.keep_days, now_jst, ch_by_name, dry_run=args.dry_run
+        )
+        if not args.dry_run and archived_moved > 0:
+            feed_data["videos"] = recent_videos
+            save_json(FEED_PATH, feed_data)
+        prefix = "[DRY-RUN] " if args.dry_run else ""
+        archived_total = sum(m.get("count", 0) for m in archive_index.get("months", []))
+        log(
+            f"{prefix}Archive-only complete: keep_days={args.keep_days}, "
+            f"moved={archived_moved}, recent={len(recent_videos)}, archived_total={archived_total}"
+        )
+        return 0
+
     existing_ids = {v.get("id") for v in existing_videos if v.get("id")}
+    min_month = cutoff.astimezone(JST).strftime("%Y-%m")
+    existing_ids |= collect_archive_ids(min_month)
 
     log(
-        f"=== YouTube Digest run={run_id} hours={args.hours:g} watched={len(watched)} workers={args.workers} ==="
+        f"=== YouTube Digest run={run_id} hours={args.hours:g} keep_days={args.keep_days} "
+        f"watched={len(watched)} workers={args.workers} ==="
     )
 
     # Fetch all channel RSS feeds in parallel for speed
@@ -316,6 +497,13 @@ def main() -> int:
         for c in candidates:
             pub_str = c["published_dt"].astimezone(JST).strftime("%Y-%m-%d %H:%M")
             log(f"  [DRY-RUN] {pub_str} | {c['channel']} | {c['title']} ({c['id']})")
+        recent_preview, moved_preview, _ = archive_old_videos(
+            existing_videos, args.keep_days, now_jst, ch_by_name, dry_run=True
+        )
+        log(
+            f"  [DRY-RUN] Archive preview (keep_days={args.keep_days}): "
+            f"would_move={moved_preview}, keep_recent={len(recent_preview)}"
+        )
         return 0
 
     added: list[dict] = []
@@ -363,11 +551,17 @@ def main() -> int:
             elif err_item:
                 errors.append(err_item)
 
-    if added:
-        merged = added + existing_videos
-        merged.sort(key=lambda v: v.get("published", ""), reverse=True)
-        feed_data["videos"] = merged
+    merged = added + existing_videos
+    merged.sort(key=lambda v: v.get("published", ""), reverse=True)
+    recent_videos, archived_moved, archive_index = archive_old_videos(
+        merged, args.keep_days, now_jst, ch_by_name, dry_run=False
+    )
+    if added or archived_moved > 0:
+        feed_data["videos"] = recent_videos
         save_json(FEED_PATH, feed_data)
+
+    archived_total = sum(m.get("count", 0) for m in archive_index.get("months", []))
+    archive_months = len(archive_index.get("months", []))
 
     total_elapsed = time.monotonic() - start_mono
     meta = {
@@ -375,17 +569,23 @@ def main() -> int:
         "lastRunUnix": int(now_utc.timestamp()),
         "lastRunId": run_id,
         "hours": args.hours,
+        "keepDays": args.keep_days,
         "watchingCount": len(watched),
         "lastFound": total,
         "lastAdded": len(added),
+        "lastArchived": archived_moved,
         "lastErrors": len(errors),
         "lastElapsedSec": round(total_elapsed, 1),
-        "totalVideos": len(feed_data.get("videos", [])),
+        "recentVideos": len(recent_videos),
+        "archivedVideos": archived_total,
+        "archiveMonths": archive_months,
+        "totalVideos": len(recent_videos) + archived_total,
     }
     save_json(META_PATH, meta)
     log(
         f"=== Finished in {total_elapsed:.1f}s: added={len(added)}, "
-        f"skipped_errors={len(errors)}, total={meta['totalVideos']} ==="
+        f"archived={archived_moved}, skipped_errors={len(errors)}, "
+        f"recent={meta['recentVideos']}, total={meta['totalVideos']} ==="
     )
     return 0
 
