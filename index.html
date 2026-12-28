@@ -573,8 +573,11 @@ async function loadMeta() {
 function renderRunBar() {
   const info = [];
   info.push(h('span', {}, '前回の巡回 ', h('b', { text: meta && meta.lastRun ? formatIsoJst(meta.lastRun) : '—' })));
+  if (meta && meta.lastErrors > 0) {
+    info.push(' ', h('a', { href: '#/settings', class: 'ng', text: `（スキップ ${meta.lastErrors} 件）` }));
+  }
   info.push('　');
-  info.push(h('span', {}, '自動実行 ', h('b', { text: '毎日 07:00（直近24時間）' })));
+  info.push(h('span', {}, '自動実行 ', h('b', { text: '毎日 07:00（直近30時間）' })));
   if (meta && typeof meta.watchingCount === 'number') {
     info.push('　', h('a', { href: '#/channels', text: `対象 ${meta.watchingCount} チャンネル` }));
   }
@@ -598,6 +601,13 @@ $('runBtn').addEventListener('click', async () => {
   const hours = $('runHours').value || '24';
   $('runBtn').disabled = true;
   showDigestNotice('');
+  let prevRunId = null;
+  try {
+    const latest = await ghApi(`/repos/${cfg.repo}/actions/workflows/daily-digest.yml/runs?per_page=1`);
+    const prev = (latest.workflow_runs || [])[0];
+    if (prev && prev.id) prevRunId = prev.id;
+  } catch {}
+  const dispatchedAt = Date.now() - 10000;
   try {
     await ghApi(`/repos/${cfg.repo}/actions/workflows/daily-digest.yml/dispatches`, {
       method: 'POST',
@@ -606,14 +616,14 @@ $('runBtn').addEventListener('click', async () => {
     });
     $('runProgress').hidden = false;
     $('runProgressText').textContent = `GitHub Actions を起動しました（直近${hours}時間）。完了までそのままお待ちください…`;
-    startPollingWorkflow();
+    startPollingWorkflow(prevRunId, dispatchedAt);
   } catch (e) {
     $('runBtn').disabled = false;
     showDigestNotice('巡回を開始できませんでした: ' + e.message);
   }
 });
 
-function startPollingWorkflow() {
+function startPollingWorkflow(prevRunId = null, dispatchedAt = 0) {
   if (pollTimer) clearInterval(pollTimer);
   let ticks = 0;
   pollTimer = setInterval(async () => {
@@ -622,7 +632,10 @@ function startPollingWorkflow() {
       const cfg = loadConfig();
       const data = await ghApi(`/repos/${cfg.repo}/actions/workflows/daily-digest.yml/runs?per_page=1`);
       const run = (data.workflow_runs || [])[0];
-      if (!run) return;
+      if (!run || (prevRunId && run.id === prevRunId) || (run.created_at && Date.parse(run.created_at) < dispatchedAt)) {
+        $('runProgressText').textContent = 'GitHub Actions の起動を待機中…';
+        return;
+      }
       if (run.status === 'completed') {
         clearInterval(pollTimer);
         pollTimer = null;
@@ -630,7 +643,8 @@ function startPollingWorkflow() {
         $('runProgress').hidden = true;
         if (run.conclusion === 'success') {
           showDigestNotice('✓ 巡回が完了しました！GitHub Pages の反映に数十秒かかる場合があります。', true);
-          setTimeout(() => { loadMeta(); loadFeed(); }, 4000);
+          setTimeout(() => { loadMeta(); loadFeed(); }, 5000);
+          setTimeout(() => { loadMeta(); loadFeed(); }, 30000);
         } else {
           showDigestNotice(`巡回が終了しました（結果: ${run.conclusion}）。設定タブからログを確認できます。`);
         }
@@ -1375,7 +1389,7 @@ function renderChannels() {
   const onlyOn = $('onlyOn').checked;
   const picked = chans.filter(c => c.watch);
   $('chCount').textContent = chans.length
-    ? `全 ${chans.length} チャンネルのうち ${picked.length} 件を要約対象に選択中（毎日朝7時に直近24時間以内の新着動画を要約）`
+    ? `全 ${chans.length} チャンネルのうち ${picked.length} 件を要約対象に選択中（毎日朝7時に直近30時間以内の新着動画を要約・重複は自動除外）`
     : 'まだチャンネルが登録されていません。上の「YouTube 登録チャンネルを自動同期」ボタンを押して取り込んでください。';
 
   if (!chans.length) {
@@ -1608,11 +1622,18 @@ async function renderSettings() {
     : `${totalCount} 本（アーカイブはまだありません）`;
 
   $('stateList').replaceChildren(
-    h('dt', { text: 'スケジュール' }), h('dd', { text: '毎日 07:00（日本時間）' }),
-    h('dt', { text: '対象動画' }), h('dd', { text: '要約対象チャンネルの直近24時間以内の新着動画' }),
+    h('dt', { text: 'スケジュール' }), h('dd', { text: '毎日 07:00 JST（Antigravity 定時起動 ＋ GitHub Actions バックアップ）' }),
+    h('dt', { text: '対象動画' }), h('dd', { text: '要約対象チャンネルの直近30時間以内の新着動画（既読・重複は自動除外）' }),
+    ...(meta && meta.lastRun ? [
+      h('dt', { text: '前回の巡回' }),
+      h('dd', {
+        class: meta.lastErrors > 0 ? 'ng' : '',
+        text: `${formatIsoJst(meta.lastRun)}（検出 ${meta.lastFound ?? 0} / 追加 ${meta.lastAdded ?? 0} / エラー ${meta.lastErrors ?? 0}${meta.lastElapsedSec != null ? ` / ${meta.lastElapsedSec}秒` : ''}）`,
+      }),
+    ] : []),
     h('dt', { text: '保存ルール' }), h('dd', { text: `直近 ${keepDays} 日を feed.json に保持（それ以前は月別アーカイブへ自動移動）` }),
     h('dt', { text: '要約データ' }), h('dd', { text: dataSummary }),
-    h('dt', { text: '要約エンジン' }), h('dd', { text: 'Gemini API（gemini-helium）' }),
+    h('dt', { text: '要約エンジン' }), h('dd', { text: 'Gemini API（gemini-helium → 3.5 / 3.1 Flash-Lite 自動フォールバック）' }),
     h('dt', { text: 'リポジトリ' }), h('dd', {}, h('a', { href: `https://github.com/${cfg.repo}`, target: '_blank', rel: 'noopener', text: cfg.repo })),
     h('dt', { text: 'Google 連携' }), h('dd', { class: cfg.googleClientId ? 'ok' : 'ng', text: cfg.googleClientId ? '✓ クライアント ID 設定済み' : '未設定' }),
     h('dt', { text: 'GitHub 連携' }), h('dd', { class: cfg.ghToken ? 'ok' : 'ng', text: cfg.ghToken ? '✓ トークン設定済み' : '未設定' }),

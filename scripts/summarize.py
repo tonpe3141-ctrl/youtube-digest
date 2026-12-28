@@ -4,7 +4,7 @@ and summarize them in parallel via Gemini Interactions API.
 
 Features:
 - Zero third-party dependencies (Python 3.10+ standard library only)
-- Parallel summarization (default: 4 workers) for 4-5x faster runs
+- Parallel summarization (default: 2 workers) with low-res / long-video fallback
 - Automatically skips YouTube Shorts (/shorts/)
 - Soft time budget (default: 25 minutes) so completed summaries are always saved
 """
@@ -265,41 +265,138 @@ def fetch_channel_rss(channel_id: str, timeout: int = 15) -> list[dict]:
     return entries
 
 
+def _short_err(err_body: str, limit: int = 180) -> str:
+    msg = err_body
+    try:
+        parsed = json.loads(err_body)
+        if isinstance(parsed, dict) and isinstance(parsed.get("error"), dict):
+            msg = str(parsed["error"].get("message") or err_body)
+    except Exception:
+        pass
+    msg = re.sub(r"\s+", " ", msg).strip()
+    return msg[:limit]
+
+
+def _is_daily_quota_error(err_body: str) -> bool:
+    low = err_body.lower()
+    if any(k in low for k in ("per minute", "tokens per minute", "requests per minute", "tpm", "rpm")):
+        return False
+    return any(
+        k in low
+        for k in ("per day", "requests per day", "rpd", "daily", "limit: 0", "not available on free tier")
+    )
+
+
+def _extract_retry_delay(err: urllib.error.HTTPError, err_body: str) -> float | None:
+    hdr = err.headers.get("Retry-After") if err.headers else None
+    if hdr:
+        try:
+            return float(hdr.strip())
+        except ValueError:
+            pass
+    m = re.search(r"retry in\s+(\d+(?:\.\d+)?)\s*s", err_body, re.IGNORECASE)
+    if m:
+        try:
+            return float(m.group(1))
+        except ValueError:
+            pass
+    return None
+
+
+def _is_token_limit_error(err_body: str) -> bool:
+    low = err_body.lower()
+    return "exceeds the maximum number of tokens" in low or ("token" in low and "maximum" in low)
+
+
+def should_skip_already_done(meta: dict, now_jst: dt.datetime, after_hour: int = 6) -> tuple[bool, str]:
+    last_raw = meta.get("lastRun")
+    if not last_raw or not isinstance(last_raw, str):
+        return False, ""
+    try:
+        last_dt = dt.datetime.fromisoformat(last_raw.replace("Z", "+00:00"))
+    except ValueError:
+        return False, ""
+    if last_dt.tzinfo is None:
+        last_dt = last_dt.replace(tzinfo=JST)
+    last_jst = last_dt.astimezone(JST)
+    if last_jst.date() != now_jst.date() or last_jst.hour < after_hour:
+        return False, ""
+    found = int(meta.get("lastFound") or 0)
+    added = int(meta.get("lastAdded") or 0)
+    errs = int(meta.get("lastErrors") or 0)
+    if found > 0 and added == 0 and errs > 0:
+        return False, ""
+    return True, f"already completed at {last_raw} (added={added}, errors={errs})"
+
+
 def summarize_video_with_gemini(
     video_id: str,
     api_key: str,
     model: str = DEFAULT_MODEL,
-    max_retries: int = 2,
-    timeout_sec: int = 150,
+    max_retries: int = 3,
+    timeout_sec: int = 180,
+    deadline_mono: float | None = None,
 ) -> str:
     """Call Gemini Interactions API directly with a public YouTube URL.
-    Automatically falls back to secondary models when a model hits daily 429 quota.
+    Uses low resolution by default to reduce TPM usage, falls back to transcript/audio
+    layers on token-limit errors, retries per-minute 429s, and falls back across models
+    on daily quotas, 5xx errors, or timeouts.
     """
     model_chain = [model] + [m for m in FALLBACK_MODELS if m != model]
+    yt_url = f"https://www.youtube.com/watch?v={video_id}"
+    video_modes = [
+        ("low", {"type": "video", "uri": yt_url, "resolution": "low"}, timeout_sec),
+        (
+            "transcript",
+            {
+                "type": "video",
+                "uri": yt_url,
+                "processing": {"type": "static", "content_layers": ["transcript"]},
+            },
+            max(timeout_sec, 210),
+        ),
+        (
+            "audio",
+            {
+                "type": "video",
+                "uri": yt_url,
+                "processing": {"type": "static", "content_layers": ["audio"]},
+            },
+            max(timeout_sec, 210),
+        ),
+    ]
+    mode_idx = 0
+    stripped_res = False
     last_err: Exception | None = None
 
     for current_model in model_chain:
         with exhausted_lock:
             if current_model in exhausted_models:
                 continue
+        if deadline_mono is not None and time.monotonic() >= deadline_mono:
+            break
 
-        payload = {
-            "model": current_model,
-            "input": [
-                {
-                    "type": "video",
-                    "uri": f"https://www.youtube.com/watch?v={video_id}",
-                },
-                {
-                    "type": "text",
-                    "text": SUMMARY_PROMPT,
-                },
-            ],
-        }
-        data = json.dumps(payload).encode("utf-8")
+        backoff = 5.0
+        attempt = 0
+        guard = 0
+        max_guard = max_retries + 6
 
-        backoff = 5
-        for attempt in range(1, max_retries + 1):
+        while attempt < max_retries and guard < max_guard:
+            guard += 1
+            mode_name, base_part, mode_timeout = video_modes[mode_idx]
+            video_part = {"type": "video", "uri": yt_url} if (mode_idx == 0 and stripped_res) else base_part
+            payload = {
+                "model": current_model,
+                "input": [
+                    video_part,
+                    {
+                        "type": "text",
+                        "text": SUMMARY_PROMPT,
+                    },
+                ],
+            }
+            data = json.dumps(payload).encode("utf-8")
+
             req = urllib.request.Request(
                 GEMINI_ENDPOINT,
                 data=data,
@@ -310,7 +407,7 @@ def summarize_video_with_gemini(
                 method="POST",
             )
             try:
-                with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                with urllib.request.urlopen(req, timeout=mode_timeout) as resp:
                     body = json.loads(resp.read().decode("utf-8"))
                 parts: list[str] = []
                 for step in body.get("steps", []):
@@ -324,29 +421,76 @@ def summarize_video_with_gemini(
                 return text
             except urllib.error.HTTPError as e:
                 err_body = e.read().decode("utf-8", errors="replace")
-                last_err = RuntimeError(f"HTTP {e.code} ({current_model}): {err_body[:300]}")
-                # If daily quota exceeded, mark this model exhausted and try next fallback model immediately
-                if e.code == 429 and ("per day" in err_body.lower() or "free tier" in err_body.lower()):
-                    with exhausted_lock:
-                        exhausted_models.add(current_model)
-                    log(f"  [fallback] {current_model} hit daily limit -> switching model...")
-                    break
-                if e.code in (429, 500, 502, 503, 504) and attempt < max_retries:
-                    log(f"  [retry {attempt}/{max_retries}] {video_id} ({current_model}) HTTP {e.code}, waiting {backoff}s...")
-                    time.sleep(backoff)
-                    backoff *= 3
-                    continue
+                short = _short_err(err_body)
+                last_err = RuntimeError(f"HTTP {e.code} ({current_model}/{mode_name}): {short}")
+                if e.code == 400:
+                    if _is_token_limit_error(err_body) and mode_idx + 1 < len(video_modes):
+                        mode_idx += 1
+                        log(
+                            f"  [compact] {video_id} exceeded token limit -> "
+                            f"retrying with mode={video_modes[mode_idx][0]}..."
+                        )
+                        continue
+                    if mode_idx == 1 and mode_idx + 1 < len(video_modes):
+                        mode_idx = 2
+                        log(
+                            f"  [compact] {video_id} transcript layer unavailable -> "
+                            f"retrying with mode=audio..."
+                        )
+                        continue
+                    if mode_idx == 0 and not stripped_res and "resolution" in err_body.lower():
+                        stripped_res = True
+                        log(f"  [compact] {video_id} resolution rejected -> retrying without resolution...")
+                        continue
+                    raise last_err
                 if e.code == 429:
+                    if _is_daily_quota_error(err_body):
+                        with exhausted_lock:
+                            exhausted_models.add(current_model)
+                        log(
+                            f"  [fallback] {current_model} hit daily/zero quota ({short}) -> "
+                            f"switching model..."
+                        )
+                        break
+                    attempt += 1
+                    retry_after = _extract_retry_delay(e, err_body)
+                    wait = min(max((retry_after + 1.5) if retry_after is not None else backoff, 5.0), 65.0)
+                    if attempt < max_retries and (deadline_mono is None or time.monotonic() + wait < deadline_mono):
+                        log(
+                            f"  [retry {attempt}/{max_retries}] {video_id} ({current_model}) "
+                            f"HTTP 429 rate-limit, waiting {wait:.1f}s..."
+                        )
+                        time.sleep(wait)
+                        backoff = min(backoff * 2.0, 45.0)
+                        continue
+                    log(f"  [fallback] {current_model} rate-limited after retries -> trying next model...")
+                    break
+                if e.code in (500, 502, 503, 504):
+                    attempt += 1
+                    if attempt < max_retries and (deadline_mono is None or time.monotonic() + backoff < deadline_mono):
+                        log(
+                            f"  [retry {attempt}/{max_retries}] {video_id} ({current_model}) "
+                            f"HTTP {e.code}, waiting {backoff:.1f}s..."
+                        )
+                        time.sleep(backoff)
+                        backoff = min(backoff * 2.0, 45.0)
+                        continue
+                    log(f"  [fallback] {current_model} HTTP {e.code} after retries -> trying next model...")
                     break
                 raise last_err
             except Exception as e:
                 last_err = e
-                if attempt < max_retries:
-                    log(f"  [retry {attempt}/{max_retries}] {video_id} ({current_model}) {e}, waiting {backoff}s...")
+                attempt += 1
+                if attempt < max_retries and (deadline_mono is None or time.monotonic() + backoff < deadline_mono):
+                    log(
+                        f"  [retry {attempt}/{max_retries}] {video_id} ({current_model}) "
+                        f"{e}, waiting {backoff:.1f}s..."
+                    )
                     time.sleep(backoff)
-                    backoff *= 3
+                    backoff = min(backoff * 2.0, 45.0)
                     continue
-                raise
+                log(f"  [fallback] {current_model} error ({e}) after retries -> trying next model...")
+                break
 
     raise last_err or RuntimeError("All Gemini models failed or exhausted daily quota")
 
@@ -367,8 +511,8 @@ def main() -> int:
     parser.add_argument(
         "--workers",
         type=int,
-        default=int(os.environ.get("DIGEST_WORKERS", "4")),
-        help="Parallel worker count (default: 4)",
+        default=int(os.environ.get("DIGEST_WORKERS", "2")),
+        help="Parallel worker count (default: 2)",
     )
     parser.add_argument(
         "--max-minutes",
@@ -386,6 +530,18 @@ def main() -> int:
         type=int,
         default=int(os.environ.get("DIGEST_KEEP_DAYS", str(DEFAULT_KEEP_DAYS))),
         help="Days to keep in feed.json before moving to archive/YYYY-MM.json (default: 30; 0 disables archiving)",
+    )
+    parser.add_argument(
+        "--skip-if-done",
+        action="store_true",
+        default=os.environ.get("DIGEST_SKIP_IF_DONE", "").strip().lower() in ("1", "true", "yes"),
+        help="Skip run if meta.json shows a successful run today after --skip-after-hour (JST)",
+    )
+    parser.add_argument(
+        "--skip-after-hour",
+        type=int,
+        default=int(os.environ.get("DIGEST_SKIP_AFTER_HOUR", "6")),
+        help="Earliest JST hour to consider today's run complete for --skip-if-done (default: 6)",
     )
     parser.add_argument(
         "--archive-only",
@@ -411,6 +567,15 @@ def main() -> int:
     now_jst = now_utc.astimezone(JST)
     cutoff = now_utc - dt.timedelta(hours=args.hours)
     run_id = now_jst.strftime("%Y%m%d-%H%M")
+
+    if args.skip_if_done and not args.dry_run and not args.archive_only:
+        existing_meta = load_json(META_PATH, {})
+        should_skip, reason = should_skip_already_done(
+            existing_meta, now_jst, after_hour=args.skip_after_hour
+        )
+        if should_skip:
+            log(f"[SKIP] Today's digest {reason}.")
+            return 0
 
     ch_data = load_json(CHANNELS_PATH, {"channels": []})
     all_channels = ch_data.get("channels", [])
@@ -520,7 +685,9 @@ def main() -> int:
         log(f"[{idx}/{total}] Start: {c['channel']} - {c['title']} ({vid})")
         t0 = time.monotonic()
         try:
-            summary = summarize_video_with_gemini(vid, api_key=api_key, model=args.model)
+            summary = summarize_video_with_gemini(
+                vid, api_key=api_key, model=args.model, deadline_mono=deadline_mono
+            )
             elapsed = time.monotonic() - t0
             log(f"[{idx}/{total}] Done in {elapsed:.1f}s ({len(summary)} chars): {vid}")
             return (

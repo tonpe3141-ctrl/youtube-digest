@@ -2,8 +2,8 @@ name: Daily YouTube Digest
 
 on:
   schedule:
-    # 毎日 07:00 JST (22:00 UTC)
-    - cron: '0 22 * * *'
+    # バックアップ自動実行: 毎日 07:37 JST (22:37 UTC、主系は Antigravity 定時起動 07:00 JST)
+    - cron: '37 22 * * *'
   workflow_dispatch:
     inputs:
       hours:
@@ -13,9 +13,15 @@ on:
         type: choice
         options:
           - '24'
+          - '30'
           - '48'
           - '72'
           - '168'
+      skip_if_done:
+        description: '本日06:00 JST以降に実行済みならスキップ'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -30,19 +36,20 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
       - name: Run YouTube summarizer
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DIGEST_HOURS: ${{ inputs.hours || '24' }}
+          DIGEST_HOURS: ${{ inputs.hours || (github.event_name == 'schedule' && '30' || '24') }}
+          DIGEST_SKIP_IF_DONE: ${{ (github.event_name == 'schedule' || inputs.skip_if_done == true || inputs.skip_if_done == 'true') && '1' || '0' }}
         run: python3 scripts/summarize.py
 
       - name: Commit and push updated feed
