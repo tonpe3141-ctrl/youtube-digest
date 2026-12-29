@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T22:12:55.065Z",
+  "updatedAt": "2026-12-29T22:34:58.003Z",
   "channels": [
     {
       "id": "UCy_ybB4lQ3HwwYfTkvRNJLg",
@@ -187,8 +187,8 @@
       "id": "UCcKhxPncuXRB8w6l0Ccv7Lg",
       "name": "Kamitake Channel",
       "thumbnail": "https://yt3.ggpht.com/g0LQ2bXoNmmPX2qXvuGO5oO-0WQRcAaGPZ7V-n2Uh6q0-BLb-WXLGYcU0Tg87ZIvQkUr1KdEww=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "車・乗り物"
     },
     {
       "id": "UCfapRkagDtoQEkGeyD3uERQ",
@@ -215,8 +215,8 @@
       "id": "UCQU_9WCmWtH9mAI4HcyOeXw",
       "name": "Leo Tohyama",
       "thumbnail": "https://yt3.ggpht.com/LSt-AImG9Xa5Pl7RK8lzLIPDyTfO61b0IWD1xgIrf852Y8o523RPLhBER5T4qGSlwN0YE8Z-yw=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "AI・IT"
     },
     {
       "id": "UCtLo4nwb3ObCDZ4m8b8u7fA",
@@ -271,8 +271,8 @@
       "id": "UCkH3CcMfqww9RsZvPRPkAJA",
       "name": "Nintendo 公式チャンネル",
       "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kWAjWA0CQHgV5tRo-8aZ-Uk8OI22tGLRFaFvulL5QiPik=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "エンタメ・その他"
     },
     {
       "id": "UCoshEroE4CjwqZh-e686DBQ",
@@ -397,15 +397,15 @@
       "id": "UCOMXa6Up-Xyc4L9dd-sUElQ",
       "name": "SPIRITS RUN",
       "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nC9C2lACP3vSkdZ-YT0M42t-sT9NLUaQY1_A969rqxmQ=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "ランニング・運動"
     },
     {
       "id": "UCi-RCwp9qxeB7NBggALVAyw",
       "name": "SteP Tube",
       "thumbnail": "https://yt3.ggpht.com/4ZOhZah4LRRh2SbeC_Rgzjgjx8wIr3eTpF_CScH7JaAtJ3R5tza6qFEdNZYzlYW_aO7SDua0=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "ランニング・運動"
     },
     {
       "id": "UCeCmAYh1ylwIsgGrmqaklzg",
@@ -481,8 +481,8 @@
       "id": "UCDMKk3oodt-LBkO-xcdsT3g",
       "name": "YKKゆかこ(クルーズみっけ)",
       "thumbnail": "https://yt3.ggpht.com/LQ0PnCzyZe-G2EwyQbBDLRiAoeYGeaoExQOjkleNLXMjR0e5MWE4omTrbeSajVt6VfxGbWlz=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "旅・グルメ"
     },
     {
       "id": "UCO3gOWCjoz9aeXdSUt6Fhmw",
@@ -502,15 +502,15 @@
       "id": "UCgwbUfRPiOIif9Rj1wKIN-g",
       "name": "『新時代の経営者』 山下誠司",
       "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_k8WGB6z9f0wI4ikCE7V0GO2HD3PbC43t4uMJQMMhQ7Vg=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "ビジネス・仕事"
     },
     {
       "id": "UCCIPlDofGZVef3HArQBRrEw",
       "name": "【さき】のAIでええやん。",
       "thumbnail": "https://yt3.ggpht.com/iEEWtaKYF_YU0b76nm7wgNfzvaMQW8kSPT3QvcKfpp9WKC4WFC_r8vZPK-CMo_q2ilK6kUDq=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "AI・IT"
     },
     {
       "id": "UCssJwngfgk2WiOmFBIq1DDg",
@@ -607,8 +607,8 @@
       "id": "UCs4JETeUDLunGHzGU0mB1Vg",
       "name": "あなたのAI顧問【黒山結音のAI駆動経営チャンネル】",
       "thumbnail": "https://yt3.ggpht.com/HiPnTws76VQn1W8m7_tWw9EUkTE1h3BZxSWh0jDzY8Eg4g3o9XunyClIS2HhxmB-FdzN05OCDA=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "AI・IT"
     },
     {
       "id": "UCwTk9STAIznJprH-jrzcqgw",
@@ -656,8 +656,8 @@
       "id": "UCgv5lYDF4HSmegY09vyCSCA",
       "name": "UtaRun SUI",
       "thumbnail": "https://yt3.ggpht.com/lrFfUGR-R8Gw6SVjDTPei-IBngbwW2dwM4rqVw1JZFJxJVSRto6Z6UrxhgvXKTCO_gydDpEKdQ=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "ランニング・運動"
     },
     {
       "id": "UCy2N-3fqs6lnwlwc2kR0iEg",
@@ -726,8 +726,8 @@
       "id": "UCEAWJVIGNqYlMgGOd0Tb73w",
       "name": "かっつべ【KatTube】",
       "thumbnail": "https://yt3.ggpht.com/R_PNmvca6nzL_dpOMG0OYx_UVTPFUParpC6VPADthoHpEgpcxV5kA6-lZDmhj1MT2oqoj4WZNg=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "ランニング・運動"
     },
     {
       "id": "UCJg80GhmXKOkJdkoX6R2P-w",
@@ -747,8 +747,8 @@
       "id": "UCkMe2cb8H0telQGmksiJ3fg",
       "name": "げんたろうの投資ch【元機関投資家】",
       "thumbnail": "https://yt3.ggpht.com/DJ-7Q4o9hgn5vV29x_ZyhHHmneCAFqVGlEqgkMl2P4qzLut8gm6xImtdz4OipRt62ii4THvBqA=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "日本株・相場"
     },
     {
       "id": "UCppjHa3U0tTB_0nRME0qHnA",
@@ -838,8 +838,8 @@
       "id": "UCnDImEyaEDnANjlW-f-8HIQ",
       "name": "すんでチャンネル",
       "thumbnail": "https://yt3.ggpht.com/0WMNZT4hmQUEUkoCiiF6DsPTalMnhP0wF4xjrg4k0hnidCox4X8uc2GAyfgcwLRZ35Dr1l8RIA=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "住まい・不動産"
     },
     {
       "id": "UCe6tWL2GoemBsKFLyn5ZpgA",
@@ -992,8 +992,8 @@
       "id": "UCaY2APM_iqQ9_kjaCRE7CiA",
       "name": "ひろき / 世界旅行",
       "thumbnail": "https://yt3.ggpht.com/lkdSqRnQYnkBVYsUi43MQH1ZPb7wCaA2uz6dtlr4xTm0WEY0touQYhUQ4ipFO9t81zIncU1v8w=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "旅・グルメ"
     },
     {
       "id": "UC0yQ2h4gQXmVUFWZSqlMVOA",
@@ -1034,8 +1034,8 @@
       "id": "UCuBIk33nFbY-0xeUvqSAWUA",
       "name": "ほんね銀行  地下第一支店",
       "thumbnail": "https://yt3.ggpht.com/Nt_VEs1dvfkVDlWk-RDMtJw-VcuiQ9OQpkZMmg2_RAlqhw4kE58EtWOuCk2Hh3EK2Ezg7KbC5A=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "日本株・相場"
     },
     {
       "id": "UC_aBYQ3phPsrkSXkpnZeDZw",
@@ -1104,8 +1104,8 @@
       "id": "UCrjLP0IHD136hUECbP91RlA",
       "name": "ゆっくり土建図鑑",
       "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lPC72kli922X6X8g2hFGxsSnqYMQGjR07lTVov53oM_pk=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "教養・学び"
     },
     {
       "id": "UCpLu0KjNy616-E95gPx7LZg",
@@ -1482,8 +1482,8 @@
       "id": "UCU0JjQr0I0DIRwV8joRIIBA",
       "name": "ハック大学",
       "thumbnail": "https://yt3.ggpht.com/YGkbNocRYR_dgzqQ_qghqrblSRa3IvFoMvU34c0AuwdnA0CMkkmnGdR-5Gln-SPMcNVzwZlgtxA=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "教養・学び"
     },
     {
       "id": "UChcn5tnl9nop-uM_B40_pqQ",
@@ -1524,15 +1524,15 @@
       "id": "UC9V4eJBNx_hOieGG51NZ6nA",
       "name": "フェルミ漫画大学",
       "thumbnail": "https://yt3.ggpht.com/lxvn7LxrX_hTcU6gxHuE4kMSzTDUt8TbCNDWwYtzX7WuN4N_XXWuFySaHvhRKMudpH37d9wUZw=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "教養・学び"
     },
     {
       "id": "UC3-1iYGHfR43q_b974vUNYg",
       "name": "フェルミ研究所",
       "thumbnail": "https://yt3.ggpht.com/aDMvrXuFxk5rcP8RZttDFnPSnUVoCeRNj52vhiJZZHKhmVJKn_DIhaI9f-fakQ6Y1SxlLemAOg=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "教養・学び"
     },
     {
       "id": "UCvF8OEpJPsM-JWhTWzvX3fw",
@@ -1566,8 +1566,8 @@
       "id": "UCtB_xW8UP4aODaBevMn5r6A",
       "name": "ポップラインのランニング魂!!.",
       "thumbnail": "https://yt3.ggpht.com/yR8fe7l9HpGU7iMISquByK66osUpN6DzcjhcC34ui4iowXLkYx4aagqKLpldxPd_8JPbrdvj=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "ランニング・運動"
     },
     {
       "id": "UC7I3QTra4_kC4TSu8f7rHkA",
@@ -1587,22 +1587,22 @@
       "id": "UCzjUChutc4Q1zXtcx2KSwnA",
       "name": "マラソン大学/ケンケンちゃんねる",
       "thumbnail": "https://yt3.ggpht.com/3lb89ji_QaxlBgSdlns3NCoWHDjL_-c4430uoIEmPpHzKqmlprbwubvqdSEnNLJNf1XqoQnMXQ=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "ランニング・運動"
     },
     {
       "id": "UC3xN4SRIYBdqJ2VVLEQk9TA",
       "name": "マラソン理学療法士のギア戦略〜解剖学と運動学で導くサブ3への最適解〜",
       "thumbnail": "https://yt3.ggpht.com/Sx98qF2mRoc3eKKzjF9BWsGJYWqM53b2zkJpJEYc-GB1pyi2m-ZkPZrzzCHJOLVJVX2a1a5wcQ=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "ランニング・運動"
     },
     {
       "id": "UCdUdtHlqi01V44AEKwXzT_g",
       "name": "マンションマニアの住まいカウンター",
       "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lyZi5BTKU0M18IXkq08_nO7MdW3LKcYH9TRUs9tiOJmQ=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "住まい・不動産"
     },
     {
       "id": "UCJ1DVBLVpe4FvBZZ94kreaQ",
@@ -1629,8 +1629,8 @@
       "id": "UCvieQMTp_X_owhBRItONIDg",
       "name": "メガスポーツ",
       "thumbnail": "https://yt3.ggpht.com/tTf88bVSCuWy4w2is0umCPCpv-PsFw9XOIiApvsoVNTjFZrwAtDf5g54RnhgItVvBb1odlDDrA=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "ランニング・運動"
     },
     {
       "id": "UCnpOia0ncYCeuGysRnu6BJA",
@@ -1692,8 +1692,8 @@
       "id": "UC8UXXTaoP6Xf-zGRLf0R46w",
       "name": "ワタナベカズマサ",
       "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_llGLxNSlvvRiY377xJL3l74KSYKztqhQsNL0yM9vDzMdsH=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "AI・IT"
     },
     {
       "id": "UCCVtmC1XwIOREVGQMLG8PfQ",
@@ -1755,8 +1755,8 @@
       "id": "UCFo4kqllbcQ4nV83WCyraiw",
       "name": "NAKATA UNIVERSITY",
       "thumbnail": "https://yt3.ggpht.com/1o4KhOJ94ei8FiuPS-DHE9qqgRyx1pnydnG46vI4W8IOwQP7EV5aVWiSQfDlKrKKdNFUWAIJHuM=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "教養・学び"
     },
     {
       "id": "UCzXvkcnU4Pho3k65564Py2Q",
@@ -1769,8 +1769,8 @@
       "id": "UC5p5JMWxGx96lJFBMpPWN9w",
       "name": "五味やすたか with E-CarLife 2nd",
       "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nYvxx8HXYgNyUr0FG7XxIw5CMn4p0jFjVsGIZznDEgFaw=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "車・乗り物"
     },
     {
       "id": "UC6-ynq_9dP2MjqLs1vRSdZg",
@@ -1895,8 +1895,8 @@
       "id": "UC6BeeTvNE8vL5RBHQtax7Ww",
       "name": "原田拓のマラソン学習チャンネル",
       "thumbnail": "https://yt3.ggpht.com/DIYoK43u-eVBBZIvpAax0T0Q3helfs48_HrZASwG0T9LBUu41SH52EIHggUd1effbzfLZGk60oc=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "ランニング・運動"
     },
     {
       "id": "UCLubQ17jEPLmYmfQ0KW7dGA",
@@ -1965,8 +1965,8 @@
       "id": "UCKa_NCzd8zhw3m3eDJojHAQ",
       "name": "宋世羅の羅針盤ちゃんねる",
       "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_k1cilZwhR2k9YhHfC2cb4mCdyGwh0JZ9z5RxVGSI4S1A=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "ビジネス・仕事"
     },
     {
       "id": "UC_yZgg8zaqRUMFhqMtGytiw",
@@ -1979,8 +1979,8 @@
       "id": "UCEa-bH_wn3HZGMNC_2UAL9g",
       "name": "岩井コスモ証券",
       "thumbnail": "https://yt3.ggpht.com/WUidpWLFVYFGOk1oJD53PeTXQDkBFUy3VwP9h0f-x1kdgqwy7JNy5OYHEC3MIvdr33cEcymAntM=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "日本株・相場"
     },
     {
       "id": "UC7P3bmkbTdAXaJYzhuF2obA",
@@ -1993,8 +1993,8 @@
       "id": "UCahWm4NUU8ccUPdw0VA0DCQ",
       "name": "年収チャンネル",
       "thumbnail": "https://yt3.ggpht.com/YT0RFwYUj_ganC63lWcGjx-7kzEtSz3RPn1-FE7KUSt5ePKxY6QNYpOnAbxTeoFGX6JEawdBKQ=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "ビジネス・仕事"
     },
     {
       "id": "UCeLeyHAaZJb4tm0cAMxc60Q",
@@ -2161,8 +2161,8 @@
       "id": "UCax09PmcRoY1R8mfJFBfv0g",
       "name": "朝倉慶のASK1",
       "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kMEAC3C_goHEdQZYqbDevR7XJ7jiTmSVEkXDYJ1Y_bPAg=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "日本株・相場"
     },
     {
       "id": "UCFy2R0BE58JGfJuM5jUd4Yg",
@@ -2385,8 +2385,8 @@
       "id": "UCuG0Ay4D67uecldB_G9Ymeg",
       "name": "積読チャンネル",
       "thumbnail": "https://yt3.ggpht.com/aTAxmRFDgbny_QoGCgtAZj4fsqC4Esw4GXJkGz2WfgyI3DNK2kq8PWiatf3vl1dUhcfHrskCqw=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "教養・学び"
     },
     {
       "id": "UCWzrd_Lg59D5plQill_pxLw",
@@ -2462,8 +2462,8 @@
       "id": "UCgg1UAcjYOzucdY9VRHxTiQ",
       "name": "観光誘致チャンネル",
       "thumbnail": "https://yt3.ggpht.com/uuWmVIz4q8wVNwvdkPhMlTPyncqrJgtQT8rheQIf4_2-uWDIktcaMlTGYyaidIRXj4fwjD4chg=s88-c-k-c0x00ffffff-no-rj",
-      "watch": false,
-      "category": "未分類"
+      "watch": true,
+      "category": "旅・グルメ"
     },
     {
       "id": "UCK5klwBTFqpgLhpvHR-22RA",
