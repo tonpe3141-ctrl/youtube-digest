@@ -4,9 +4,11 @@ and summarize them in parallel via Gemini Interactions API.
 
 Features:
 - Zero third-party dependencies (Python 3.10+ standard library only)
-- Parallel summarization (default: 2 workers) with low-res / long-video fallback
+- Transcript-first summarization with fast fallback to audio (and low-res video)
+- Multi-tier model fallback on daily quotas, 5xx errors, or timeouts
+- Token usage tracking per video and per run (logged and saved in meta.json)
 - Automatically skips YouTube Shorts (/shorts/)
-- Soft time budget (default: 25 minutes) so completed summaries are always saved
+- Soft time budget (default: 35 minutes) so completed summaries are always saved
 """
 
 from __future__ import annotations
@@ -42,7 +44,17 @@ YT_NS = "{http://www.youtube.com/xml/schemas/2015}"
 
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1/interactions"
 DEFAULT_MODEL = "gemini-helium"
-FALLBACK_MODELS = ["gemini-helium", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
+FALLBACK_MODELS = [
+    "gemini-helium",
+    "gemini-4-hydrogen",
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+]
+DEFAULT_THINKING_LEVEL = "medium"
+DEFAULT_TRANSCRIPT_TIMEOUT = 70
+DEFAULT_AUDIO_TIMEOUT = 180
 
 SUMMARY_PROMPT = """\
 このYouTube動画の内容を日本語でわかりやすく要約してください。
@@ -51,11 +63,28 @@ SUMMARY_PROMPT = """\
 **要は**: 動画全体の結論・主張を2〜3文でまとめる。
 
 **主なポイント**
-- [MM:SS] トピックや具体的な数字・主張を箇条書きでまとめる（重要な場面はタイムスタンプを [MM:SS] 形式で付ける）
+- [MM:SS] トピックや具体的な数字・固有名詞・主張を箇条書きでまとめる（すべての箇条書きの先頭に必ず [MM:SS] 形式のタイムスタンプを付ける）
 
 **実践・メモ**
 - 視聴者が活かせるポイントや注意点を1〜3点にまとめる
 """
+
+
+def build_summary_prompt(title: str = "", channel: str = "") -> str:
+    meta_lines: list[str] = []
+    if channel.strip():
+        meta_lines.append(f"- チャンネル: {channel.strip()}")
+    if title.strip():
+        meta_lines.append(f"- タイトル: {title.strip()}")
+    if not meta_lines:
+        return SUMMARY_PROMPT
+    return (
+        "動画情報:\n"
+        + "\n".join(meta_lines)
+        + "\n※音声や字幕の認識に固有名詞・人名・銘柄名などの誤りがある場合は、"
+        "動画タイトルや文脈から自然な表記に補正して要約してください。\n\n"
+        + SUMMARY_PROMPT
+    )
 
 print_lock = threading.Lock()
 exhausted_models: set[str] = set()
@@ -329,23 +358,65 @@ def should_skip_already_done(meta: dict, now_jst: dt.datetime, after_hour: int =
     return True, f"already completed at {last_raw} (added={added}, errors={errs})"
 
 
+def _is_timeout_error(exc: Exception) -> bool:
+    if isinstance(exc, TimeoutError):
+        return True
+    if isinstance(exc, urllib.error.URLError) and isinstance(exc.reason, TimeoutError):
+        return True
+    return "timed out" in str(exc).lower()
+
+
+def aggregate_run_usage(records: list[dict]) -> dict:
+    total_in = 0
+    total_thought = 0
+    total_out = 0
+    total_all = 0
+    by_model: dict[str, int] = {}
+    by_mode: dict[str, int] = {}
+    for rec in records:
+        u = rec.get("usage") or {}
+        total_in += int(u.get("input") or 0)
+        total_thought += int(u.get("thought") or 0)
+        total_out += int(u.get("output") or 0)
+        total_all += int(u.get("total") or 0)
+        m = str(rec.get("model") or "")
+        if m:
+            by_model[m] = by_model.get(m, 0) + 1
+        mode = str(rec.get("mode") or "")
+        if mode:
+            by_mode[mode] = by_mode.get(mode, 0) + 1
+    return {
+        "inputTokens": total_in,
+        "thoughtTokens": total_thought,
+        "outputTokens": total_out,
+        "totalTokens": total_all,
+        "byModel": by_model,
+        "byMode": by_mode,
+    }
+
+
 def summarize_video_with_gemini(
     video_id: str,
     api_key: str,
     model: str = DEFAULT_MODEL,
-    max_retries: int = 3,
-    timeout_sec: int = 180,
+    title: str = "",
+    channel: str = "",
+    thinking_level: str = DEFAULT_THINKING_LEVEL,
+    max_rate_retries: int = 3,
+    max_transient_retries: int = 1,
+    transcript_timeout_sec: int = DEFAULT_TRANSCRIPT_TIMEOUT,
+    audio_timeout_sec: int = DEFAULT_AUDIO_TIMEOUT,
     deadline_mono: float | None = None,
-) -> str:
+) -> dict:
     """Call Gemini Interactions API directly with a public YouTube URL.
-    Uses low resolution by default to reduce TPM usage, falls back to transcript/audio
-    layers on token-limit errors, retries per-minute 429s, and falls back across models
-    on daily quotas, 5xx errors, or timeouts.
+    Uses transcript-first mode with fast timeout/400 fallback to audio (and low-res
+    video as a last resort), sets thinking_level, retries per-minute 429s, bounds
+    5xx/timeout retries, falls back across models on daily quotas, and returns usage.
     """
     model_chain = [model] + [m for m in FALLBACK_MODELS if m != model]
     yt_url = f"https://www.youtube.com/watch?v={video_id}"
+    prompt_text = build_summary_prompt(title=title, channel=channel)
     video_modes = [
-        ("low", {"type": "video", "uri": yt_url, "resolution": "low"}, timeout_sec),
         (
             "transcript",
             {
@@ -353,7 +424,7 @@ def summarize_video_with_gemini(
                 "uri": yt_url,
                 "processing": {"type": "static", "content_layers": ["transcript"]},
             },
-            max(timeout_sec, 210),
+            transcript_timeout_sec,
         ),
         (
             "audio",
@@ -362,7 +433,12 @@ def summarize_video_with_gemini(
                 "uri": yt_url,
                 "processing": {"type": "static", "content_layers": ["audio"]},
             },
-            max(timeout_sec, 210),
+            audio_timeout_sec,
+        ),
+        (
+            "low",
+            {"type": "video", "uri": yt_url, "resolution": "low"},
+            audio_timeout_sec,
         ),
     ]
     mode_idx = 0
@@ -376,25 +452,30 @@ def summarize_video_with_gemini(
         if deadline_mono is not None and time.monotonic() >= deadline_mono:
             break
 
+        stripped_thinking = False
+        rate_attempts = 0
+        transient_attempts = 0
         backoff = 5.0
-        attempt = 0
         guard = 0
-        max_guard = max_retries + 6
+        max_guard = max_rate_retries + max_transient_retries + 6
 
-        while attempt < max_retries and guard < max_guard:
+        while guard < max_guard and (deadline_mono is None or time.monotonic() < deadline_mono):
             guard += 1
             mode_name, base_part, mode_timeout = video_modes[mode_idx]
-            video_part = {"type": "video", "uri": yt_url} if (mode_idx == 0 and stripped_res) else base_part
-            payload = {
+            video_part = {"type": "video", "uri": yt_url} if (mode_idx == 2 and stripped_res) else base_part
+            payload: dict = {
                 "model": current_model,
                 "input": [
                     video_part,
                     {
                         "type": "text",
-                        "text": SUMMARY_PROMPT,
+                        "text": prompt_text,
                     },
                 ],
+                "store": False,
             }
+            if thinking_level and not stripped_thinking:
+                payload["generation_config"] = {"thinking_level": thinking_level}
             data = json.dumps(payload).encode("utf-8")
 
             req = urllib.request.Request(
@@ -418,27 +499,48 @@ def summarize_video_with_gemini(
                 text = "\n".join(parts).strip()
                 if not text:
                     raise RuntimeError(f"Empty summary returned (status={body.get('status')})")
-                return text
+                usage_raw = body.get("usage") or {}
+                return {
+                    "summary": text,
+                    "model": current_model,
+                    "mode": mode_name,
+                    "usage": {
+                        "input": int(usage_raw.get("total_input_tokens") or 0),
+                        "thought": int(usage_raw.get("total_thought_tokens") or 0),
+                        "output": int(usage_raw.get("total_output_tokens") or 0),
+                        "tool_use": int(usage_raw.get("total_tool_use_tokens") or 0),
+                        "total": int(usage_raw.get("total_tokens") or 0),
+                    },
+                }
             except urllib.error.HTTPError as e:
                 err_body = e.read().decode("utf-8", errors="replace")
                 short = _short_err(err_body)
                 last_err = RuntimeError(f"HTTP {e.code} ({current_model}/{mode_name}): {short}")
                 if e.code == 400:
-                    if _is_token_limit_error(err_body) and mode_idx + 1 < len(video_modes):
-                        mode_idx += 1
+                    if thinking_level and not stripped_thinking and "thinking" in err_body.lower():
+                        stripped_thinking = True
                         log(
-                            f"  [compact] {video_id} exceeded token limit -> "
-                            f"retrying with mode={video_modes[mode_idx][0]}..."
+                            f"  [compact] {video_id} thinking_level rejected on {current_model} -> "
+                            f"retrying without thinking_level..."
                         )
                         continue
-                    if mode_idx == 1 and mode_idx + 1 < len(video_modes):
+                    if mode_idx == 0:
+                        mode_idx = 1
+                        log(
+                            f"  [fallback-mode] {video_id} transcript unavailable/rejected -> "
+                            f"switching to audio..."
+                        )
+                        continue
+                    if mode_idx == 1:
+                        if _is_token_limit_error(err_body):
+                            raise last_err
                         mode_idx = 2
                         log(
-                            f"  [compact] {video_id} transcript layer unavailable -> "
-                            f"retrying with mode=audio..."
+                            f"  [fallback-mode] {video_id} audio unavailable/rejected -> "
+                            f"switching to low..."
                         )
                         continue
-                    if mode_idx == 0 and not stripped_res and "resolution" in err_body.lower():
+                    if mode_idx == 2 and not stripped_res and "resolution" in err_body.lower():
                         stripped_res = True
                         log(f"  [compact] {video_id} resolution rejected -> retrying without resolution...")
                         continue
@@ -452,12 +554,14 @@ def summarize_video_with_gemini(
                             f"switching model..."
                         )
                         break
-                    attempt += 1
+                    rate_attempts += 1
                     retry_after = _extract_retry_delay(e, err_body)
                     wait = min(max((retry_after + 1.5) if retry_after is not None else backoff, 5.0), 65.0)
-                    if attempt < max_retries and (deadline_mono is None or time.monotonic() + wait < deadline_mono):
+                    if rate_attempts <= max_rate_retries and (
+                        deadline_mono is None or time.monotonic() + wait < deadline_mono
+                    ):
                         log(
-                            f"  [retry {attempt}/{max_retries}] {video_id} ({current_model}) "
+                            f"  [retry {rate_attempts}/{max_rate_retries}] {video_id} ({current_model}) "
                             f"HTTP 429 rate-limit, waiting {wait:.1f}s..."
                         )
                         time.sleep(wait)
@@ -466,10 +570,12 @@ def summarize_video_with_gemini(
                     log(f"  [fallback] {current_model} rate-limited after retries -> trying next model...")
                     break
                 if e.code in (500, 502, 503, 504):
-                    attempt += 1
-                    if attempt < max_retries and (deadline_mono is None or time.monotonic() + backoff < deadline_mono):
+                    transient_attempts += 1
+                    if transient_attempts <= max_transient_retries and (
+                        deadline_mono is None or time.monotonic() + backoff < deadline_mono
+                    ):
                         log(
-                            f"  [retry {attempt}/{max_retries}] {video_id} ({current_model}) "
+                            f"  [retry {transient_attempts}/{max_transient_retries}] {video_id} ({current_model}) "
                             f"HTTP {e.code}, waiting {backoff:.1f}s..."
                         )
                         time.sleep(backoff)
@@ -480,10 +586,19 @@ def summarize_video_with_gemini(
                 raise last_err
             except Exception as e:
                 last_err = e
-                attempt += 1
-                if attempt < max_retries and (deadline_mono is None or time.monotonic() + backoff < deadline_mono):
+                if mode_idx == 0 and _is_timeout_error(e):
+                    mode_idx = 1
                     log(
-                        f"  [retry {attempt}/{max_retries}] {video_id} ({current_model}) "
+                        f"  [fallback-mode] {video_id} transcript timed out ({mode_timeout}s) -> "
+                        f"switching to audio..."
+                    )
+                    continue
+                transient_attempts += 1
+                if transient_attempts <= max_transient_retries and (
+                    deadline_mono is None or time.monotonic() + backoff < deadline_mono
+                ):
+                    log(
+                        f"  [retry {transient_attempts}/{max_transient_retries}] {video_id} ({current_model}) "
                         f"{e}, waiting {backoff:.1f}s..."
                     )
                     time.sleep(backoff)
@@ -509,6 +624,23 @@ def main() -> int:
         help=f"Gemini model ID (default: {DEFAULT_MODEL})",
     )
     parser.add_argument(
+        "--thinking-level",
+        default=os.environ.get("GEMINI_THINKING_LEVEL", DEFAULT_THINKING_LEVEL),
+        help=f"Gemini thinking_level (default: {DEFAULT_THINKING_LEVEL}; 'none' to omit)",
+    )
+    parser.add_argument(
+        "--transcript-timeout",
+        type=int,
+        default=int(os.environ.get("DIGEST_TRANSCRIPT_TIMEOUT", str(DEFAULT_TRANSCRIPT_TIMEOUT))),
+        help=f"Timeout in seconds for transcript mode before switching to audio (default: {DEFAULT_TRANSCRIPT_TIMEOUT})",
+    )
+    parser.add_argument(
+        "--audio-timeout",
+        type=int,
+        default=int(os.environ.get("DIGEST_AUDIO_TIMEOUT", str(DEFAULT_AUDIO_TIMEOUT))),
+        help=f"Timeout in seconds for audio/low modes (default: {DEFAULT_AUDIO_TIMEOUT})",
+    )
+    parser.add_argument(
         "--workers",
         type=int,
         default=int(os.environ.get("DIGEST_WORKERS", "2")),
@@ -517,8 +649,8 @@ def main() -> int:
     parser.add_argument(
         "--max-minutes",
         type=float,
-        default=float(os.environ.get("DIGEST_MAX_MINUTES", "25")),
-        help="Soft time budget in minutes before saving partial results (default: 25)",
+        default=float(os.environ.get("DIGEST_MAX_MINUTES", "35")),
+        help="Soft time budget in minutes before saving partial results (default: 35)",
     )
     parser.add_argument(
         "--include-shorts",
@@ -555,7 +687,11 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_GEMINI_API_KEY") or ""
+    thinking_level = args.thinking_level.strip()
+    if thinking_level.lower() in ("", "none"):
+        thinking_level = ""
+
+    api_key = os.environ.get("GOOGLE_GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY") or ""
     if not args.dry_run and not args.archive_only and not api_key:
         print("ERROR: GEMINI_API_KEY environment variable is not set.", file=sys.stderr)
         return 1
@@ -610,7 +746,9 @@ def main() -> int:
 
     log(
         f"=== YouTube Digest run={run_id} hours={args.hours:g} keep_days={args.keep_days} "
-        f"watched={len(watched)} workers={args.workers} ==="
+        f"watched={len(watched)} workers={args.workers} model={args.model} "
+        f"thinking={thinking_level or 'default'} "
+        f"transcript_timeout={args.transcript_timeout}s audio_timeout={args.audio_timeout}s ==="
     )
 
     # Fetch all channel RSS feeds in parallel for speed
@@ -673,23 +811,38 @@ def main() -> int:
 
     added: list[dict] = []
     errors: list[dict] = []
+    usage_records: list[dict] = []
     total = len(candidates)
 
-    def _process_video(idx_and_cand: tuple[int, dict]) -> tuple[dict | None, dict | None]:
+    def _process_video(idx_and_cand: tuple[int, dict]) -> tuple[dict | None, dict | None, dict | None]:
         idx, c = idx_and_cand
         if time.monotonic() >= deadline_mono:
             log(f"[{idx}/{total}] [BUDGET] Time budget reached, deferring: {c['title']}")
-            return None, None
+            return None, None, None
         vid = c["id"]
         pub_jst = c["published_dt"].astimezone(JST).strftime("%Y-%m-%d %H:%M")
         log(f"[{idx}/{total}] Start: {c['channel']} - {c['title']} ({vid})")
         t0 = time.monotonic()
         try:
-            summary = summarize_video_with_gemini(
-                vid, api_key=api_key, model=args.model, deadline_mono=deadline_mono
+            res = summarize_video_with_gemini(
+                vid,
+                api_key=api_key,
+                model=args.model,
+                title=c["title"],
+                channel=c["channel"],
+                thinking_level=thinking_level,
+                transcript_timeout_sec=args.transcript_timeout,
+                audio_timeout_sec=args.audio_timeout,
+                deadline_mono=deadline_mono,
             )
+            summary = res["summary"]
+            u = res["usage"]
             elapsed = time.monotonic() - t0
-            log(f"[{idx}/{total}] Done in {elapsed:.1f}s ({len(summary)} chars): {vid}")
+            log(
+                f"[{idx}/{total}] Done in {elapsed:.1f}s ({len(summary)} chars, "
+                f"model={res['model']}, mode={res['mode']}, "
+                f"tokens=in:{u['input']}/thought:{u['thought']}/out:{u['output']}/total:{u['total']}): {vid}"
+            )
             return (
                 {
                     "id": vid,
@@ -699,22 +852,33 @@ def main() -> int:
                     "title": c["title"],
                     "published": pub_jst,
                     "run": run_id,
+                    "model": res["model"],
+                    "mode": res["mode"],
+                    "inputTokens": u["input"],
+                    "totalTokens": u["total"],
                     "summary": summary,
                 },
                 None,
+                {
+                    "model": res["model"],
+                    "mode": res["mode"],
+                    "usage": u,
+                },
             )
         except Exception as e:
             elapsed = time.monotonic() - t0
             log(f"[{idx}/{total}] [SKIP] Failed after {elapsed:.1f}s ({vid}): {e}")
-            return None, {"id": vid, "title": c["title"], "error": str(e)[:200]}
+            return None, {"id": vid, "title": c["title"], "error": str(e)[:200]}, None
 
     workers = max(1, min(args.workers, total or 1))
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         futures = [pool.submit(_process_video, (i, c)) for i, c in enumerate(candidates, 1)]
         for fut in concurrent.futures.as_completed(futures):
-            ok_item, err_item = fut.result()
+            ok_item, err_item, usage_item = fut.result()
             if ok_item:
                 added.append(ok_item)
+                if usage_item:
+                    usage_records.append(usage_item)
             elif err_item:
                 errors.append(err_item)
 
@@ -729,6 +893,7 @@ def main() -> int:
 
     archived_total = sum(m.get("count", 0) for m in archive_index.get("months", []))
     archive_months = len(archive_index.get("months", []))
+    last_usage = aggregate_run_usage(usage_records)
 
     total_elapsed = time.monotonic() - start_mono
     meta = {
@@ -743,12 +908,20 @@ def main() -> int:
         "lastArchived": archived_moved,
         "lastErrors": len(errors),
         "lastElapsedSec": round(total_elapsed, 1),
+        "lastUsage": last_usage,
         "recentVideos": len(recent_videos),
         "archivedVideos": archived_total,
         "archiveMonths": archive_months,
         "totalVideos": len(recent_videos) + archived_total,
     }
     save_json(META_PATH, meta)
+    models_str = ", ".join(f"{k}:{v}" for k, v in last_usage["byModel"].items()) or "-"
+    modes_str = ", ".join(f"{k}:{v}" for k, v in last_usage["byMode"].items()) or "-"
+    log(
+        f"Usage: in={last_usage['inputTokens']}, thought={last_usage['thoughtTokens']}, "
+        f"out={last_usage['outputTokens']}, total={last_usage['totalTokens']} | "
+        f"models=[{models_str}] | modes=[{modes_str}]"
+    )
     log(
         f"=== Finished in {total_elapsed:.1f}s: added={len(added)}, "
         f"archived={archived_moved}, skipped_errors={len(errors)}, "
