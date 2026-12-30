@@ -1,17 +1,32 @@
 {
-  "lastRun": "2026-12-30T07:00:51+09:00",
-  "lastRunUnix": 1798581651,
-  "lastRunId": "20261230-0700",
+  "lastRun": "2026-12-31T07:00:50+09:00",
+  "lastRunUnix": 1798668050,
+  "lastRunId": "20261231-0700",
   "hours": 30.0,
   "keepDays": 30,
-  "watchingCount": 29,
-  "lastFound": 17,
-  "lastAdded": 17,
+  "watchingCount": 63,
+  "lastFound": 51,
+  "lastAdded": 23,
   "lastArchived": 0,
-  "lastErrors": 0,
-  "lastElapsedSec": 836.0,
-  "recentVideos": 74,
+  "lastErrors": 7,
+  "lastElapsedSec": 2137.9,
+  "lastUsage": {
+    "inputTokens": 1156288,
+    "thoughtTokens": 103795,
+    "outputTokens": 16271,
+    "totalTokens": 1276354,
+    "byModel": {
+      "gemini-4-hydrogen": 7,
+      "gemini-helium": 3,
+      "gemini-3.6-flash": 13
+    },
+    "byMode": {
+      "transcript": 9,
+      "audio": 14
+    }
+  },
+  "recentVideos": 97,
   "archivedVideos": 0,
   "archiveMonths": 0,
-  "totalVideos": 74
+  "totalVideos": 97
 }
