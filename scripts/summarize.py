@@ -47,14 +47,16 @@ DEFAULT_MODEL = "gemini-helium"
 FALLBACK_MODELS = [
     "gemini-helium",
     "gemini-4-hydrogen",
-    "gemini-3.8-flash",
     "gemini-3.6-flash",
+    "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
 ]
-DEFAULT_THINKING_LEVEL = "medium"
-DEFAULT_TRANSCRIPT_TIMEOUT = 70
-DEFAULT_AUDIO_TIMEOUT = 180
+DEFAULT_THINKING_LEVEL = "low"
+DEFAULT_TRANSCRIPT_TIMEOUT = 40
+DEFAULT_AUDIO_TIMEOUT = 120
+MODEL_FAIL_THRESHOLD = 3
+MODEL_COOLDOWN_SEC = 600.0
 
 SUMMARY_PROMPT = """\
 このYouTube動画の内容を日本語でわかりやすく要約してください。
@@ -63,7 +65,7 @@ SUMMARY_PROMPT = """\
 **要は**: 動画全体の結論・主張を2〜3文でまとめる。
 
 **主なポイント**
-- [MM:SS] トピックや具体的な数字・固有名詞・主張を箇条書きでまとめる（すべての箇条書きの先頭に必ず [MM:SS] 形式のタイムスタンプを付ける）
+- [MM:SS] トピックや具体的な数字・固有名詞・主張を箇条書きでまとめる（タイムスタンプが分かる場合は各箇条書きの先頭に [MM:SS] 形式で付ける。音声や字幕にタイムスタンプ情報が無い場合は無理に [00:00] を付けず省略してよい）
 
 **実践・メモ**
 - 視聴者が活かせるポイントや注意点を1〜3点にまとめる
@@ -86,9 +88,79 @@ def build_summary_prompt(title: str = "", channel: str = "") -> str:
         + SUMMARY_PROMPT
     )
 
+class TimeBudgetExceeded(Exception):
+    """Raised when the soft time budget deadline is reached during summarization."""
+
+
 print_lock = threading.Lock()
 exhausted_models: set[str] = set()
 exhausted_lock = threading.Lock()
+model_consec_failures: dict[str, int] = {}
+model_cooldown_until: dict[str, float] = {}
+model_request_counts: dict[str, int] = {}
+model_failure_counts: dict[str, int] = {}
+
+
+def reset_model_runtime_state() -> None:
+    with exhausted_lock:
+        exhausted_models.clear()
+        model_consec_failures.clear()
+        model_cooldown_until.clear()
+        model_request_counts.clear()
+        model_failure_counts.clear()
+
+
+def _is_model_unavailable(model_name: str, now_mono: float | None = None) -> tuple[bool, str]:
+    now = time.monotonic() if now_mono is None else now_mono
+    with exhausted_lock:
+        if model_name in exhausted_models:
+            return True, "daily_quota"
+        until = model_cooldown_until.get(model_name)
+        if until is not None:
+            if now < until:
+                return True, "cooldown"
+            model_cooldown_until.pop(model_name, None)
+            model_consec_failures[model_name] = 0
+        return False, ""
+
+
+def _record_model_request(model_name: str) -> None:
+    with exhausted_lock:
+        model_request_counts[model_name] = model_request_counts.get(model_name, 0) + 1
+
+
+def _record_model_success(model_name: str) -> None:
+    with exhausted_lock:
+        model_consec_failures[model_name] = 0
+        model_cooldown_until.pop(model_name, None)
+
+
+def _record_model_failure(model_name: str, count_for_circuit: bool = False) -> tuple[bool, int]:
+    with exhausted_lock:
+        model_failure_counts[model_name] = model_failure_counts.get(model_name, 0) + 1
+        if count_for_circuit:
+            cnt = model_consec_failures.get(model_name, 0) + 1
+            if cnt >= MODEL_FAIL_THRESHOLD:
+                model_cooldown_until[model_name] = time.monotonic() + MODEL_COOLDOWN_SEC
+                model_consec_failures[model_name] = 0
+                return True, MODEL_FAIL_THRESHOLD
+            model_consec_failures[model_name] = cnt
+            return False, cnt
+        return False, model_consec_failures.get(model_name, 0)
+
+
+def _snapshot_model_counters() -> tuple[dict[str, int], dict[str, int]]:
+    with exhausted_lock:
+        return dict(model_request_counts), dict(model_failure_counts)
+
+
+def _has_other_available_model(remaining_models: list[str], now_mono: float | None = None) -> bool:
+    now = time.monotonic() if now_mono is None else now_mono
+    for m in remaining_models:
+        unavail, _ = _is_model_unavailable(m, now_mono=now)
+        if not unavail:
+            return True
+    return False
 
 
 def log(msg: str) -> None:
@@ -353,9 +425,16 @@ def should_skip_already_done(meta: dict, now_jst: dt.datetime, after_hour: int =
     found = int(meta.get("lastFound") or 0)
     added = int(meta.get("lastAdded") or 0)
     errs = int(meta.get("lastErrors") or 0)
+    raw_deferred = meta.get("lastDeferred")
+    if raw_deferred is not None:
+        deferred = int(raw_deferred)
+    else:
+        deferred = max(0, found - added - errs)
+    if deferred > 0:
+        return False, ""
     if found > 0 and added == 0 and errs > 0:
         return False, ""
-    return True, f"already completed at {last_raw} (added={added}, errors={errs})"
+    return True, f"already completed at {last_raw} (added={added}, deferred={deferred}, errors={errs})"
 
 
 def _is_timeout_error(exc: Exception) -> bool:
@@ -366,10 +445,15 @@ def _is_timeout_error(exc: Exception) -> bool:
     return "timed out" in str(exc).lower()
 
 
-def aggregate_run_usage(records: list[dict]) -> dict:
+def aggregate_run_usage(
+    records: list[dict],
+    requests_by_model: dict[str, int] | None = None,
+    failures_by_model: dict[str, int] | None = None,
+) -> dict:
     total_in = 0
     total_thought = 0
     total_out = 0
+    total_tool_use = 0
     total_all = 0
     by_model: dict[str, int] = {}
     by_mode: dict[str, int] = {}
@@ -378,6 +462,7 @@ def aggregate_run_usage(records: list[dict]) -> dict:
         total_in += int(u.get("input") or 0)
         total_thought += int(u.get("thought") or 0)
         total_out += int(u.get("output") or 0)
+        total_tool_use += int(u.get("tool_use") or 0)
         total_all += int(u.get("total") or 0)
         m = str(rec.get("model") or "")
         if m:
@@ -385,14 +470,20 @@ def aggregate_run_usage(records: list[dict]) -> dict:
         mode = str(rec.get("mode") or "")
         if mode:
             by_mode[mode] = by_mode.get(mode, 0) + 1
-    return {
+    result: dict = {
         "inputTokens": total_in,
         "thoughtTokens": total_thought,
         "outputTokens": total_out,
+        "toolUseTokens": total_tool_use,
         "totalTokens": total_all,
         "byModel": by_model,
         "byMode": by_mode,
     }
+    if requests_by_model:
+        result["requestsByModel"] = dict(requests_by_model)
+    if failures_by_model:
+        result["failuresByModel"] = dict(failures_by_model)
+    return result
 
 
 def summarize_video_with_gemini(
@@ -410,8 +501,9 @@ def summarize_video_with_gemini(
 ) -> dict:
     """Call Gemini Interactions API directly with a public YouTube URL.
     Uses transcript-first mode with fast timeout/400 fallback to audio (and low-res
-    video as a last resort), sets thinking_level, retries per-minute 429s, bounds
-    5xx/timeout retries, falls back across models on daily quotas, and returns usage.
+    video as a last resort), sets thinking_level, retries per-minute 429s, trips a
+    cooldown circuit breaker on consecutive transient failures, falls back
+    immediately on 5xx/timeouts when another model is healthy, and returns usage.
     """
     model_chain = [model] + [m for m in FALLBACK_MODELS if m != model]
     yt_url = f"https://www.youtube.com/watch?v={video_id}"
@@ -445,12 +537,10 @@ def summarize_video_with_gemini(
     stripped_res = False
     last_err: Exception | None = None
 
-    for current_model in model_chain:
-        with exhausted_lock:
-            if current_model in exhausted_models:
-                continue
+    def _try_model(current_model: str, remaining_models: list[str]) -> dict | None:
+        nonlocal mode_idx, stripped_res, last_err
         if deadline_mono is not None and time.monotonic() >= deadline_mono:
-            break
+            raise TimeBudgetExceeded("Time budget reached")
 
         stripped_thinking = False
         rate_attempts = 0
@@ -459,7 +549,9 @@ def summarize_video_with_gemini(
         guard = 0
         max_guard = max_rate_retries + max_transient_retries + 6
 
-        while guard < max_guard and (deadline_mono is None or time.monotonic() < deadline_mono):
+        while guard < max_guard:
+            if deadline_mono is not None and time.monotonic() >= deadline_mono:
+                raise TimeBudgetExceeded("Time budget reached")
             guard += 1
             mode_name, base_part, mode_timeout = video_modes[mode_idx]
             video_part = {"type": "video", "uri": yt_url} if (mode_idx == 2 and stripped_res) else base_part
@@ -487,6 +579,7 @@ def summarize_video_with_gemini(
                 },
                 method="POST",
             )
+            _record_model_request(current_model)
             try:
                 with urllib.request.urlopen(req, timeout=mode_timeout) as resp:
                     body = json.loads(resp.read().decode("utf-8"))
@@ -499,6 +592,7 @@ def summarize_video_with_gemini(
                 text = "\n".join(parts).strip()
                 if not text:
                     raise RuntimeError(f"Empty summary returned (status={body.get('status')})")
+                _record_model_success(current_model)
                 usage_raw = body.get("usage") or {}
                 return {
                     "summary": text,
@@ -517,6 +611,7 @@ def summarize_video_with_gemini(
                 short = _short_err(err_body)
                 last_err = RuntimeError(f"HTTP {e.code} ({current_model}/{mode_name}): {short}")
                 if e.code == 400:
+                    _record_model_failure(current_model, count_for_circuit=False)
                     if thinking_level and not stripped_thinking and "thinking" in err_body.lower():
                         stripped_thinking = True
                         log(
@@ -546,14 +641,15 @@ def summarize_video_with_gemini(
                         continue
                     raise last_err
                 if e.code == 429:
+                    _record_model_failure(current_model, count_for_circuit=False)
                     if _is_daily_quota_error(err_body):
                         with exhausted_lock:
                             exhausted_models.add(current_model)
                         log(
-                            f"  [fallback] {current_model} hit daily/zero quota ({short}) -> "
+                            f"  [fallback] {video_id} ({current_model}) hit daily/zero quota ({short}) -> "
                             f"switching model..."
                         )
-                        break
+                        return None
                     rate_attempts += 1
                     retry_after = _extract_retry_delay(e, err_body)
                     wait = min(max((retry_after + 1.5) if retry_after is not None else backoff, 5.0), 65.0)
@@ -567,9 +663,22 @@ def summarize_video_with_gemini(
                         time.sleep(wait)
                         backoff = min(backoff * 2.0, 45.0)
                         continue
-                    log(f"  [fallback] {current_model} rate-limited after retries -> trying next model...")
-                    break
+                    log(f"  [fallback] {video_id} ({current_model}) rate-limited after retries -> trying next model...")
+                    return None
                 if e.code in (500, 502, 503, 504):
+                    opened, _ = _record_model_failure(current_model, count_for_circuit=True)
+                    if opened:
+                        log(
+                            f"  [circuit-open] {video_id} ({current_model}) hit {MODEL_FAIL_THRESHOLD} "
+                            f"consecutive failures (HTTP {e.code}) -> cooling down {int(MODEL_COOLDOWN_SEC)}s"
+                        )
+                        return None
+                    if _has_other_available_model(remaining_models):
+                        log(
+                            f"  [fallback] {video_id} ({current_model}) HTTP {e.code} -> "
+                            f"switching to next model..."
+                        )
+                        return None
                     transient_attempts += 1
                     if transient_attempts <= max_transient_retries and (
                         deadline_mono is None or time.monotonic() + backoff < deadline_mono
@@ -581,18 +690,39 @@ def summarize_video_with_gemini(
                         time.sleep(backoff)
                         backoff = min(backoff * 2.0, 45.0)
                         continue
-                    log(f"  [fallback] {current_model} HTTP {e.code} after retries -> trying next model...")
-                    break
+                    log(f"  [fallback] {video_id} ({current_model}) HTTP {e.code} after retries -> trying next model...")
+                    return None
+                _record_model_failure(current_model, count_for_circuit=False)
                 raise last_err
             except Exception as e:
                 last_err = e
                 if mode_idx == 0 and _is_timeout_error(e):
+                    _record_model_failure(current_model, count_for_circuit=False)
                     mode_idx = 1
                     log(
                         f"  [fallback-mode] {video_id} transcript timed out ({mode_timeout}s) -> "
                         f"switching to audio..."
                     )
                     continue
+                opened, _ = _record_model_failure(current_model, count_for_circuit=True)
+                if opened:
+                    log(
+                        f"  [circuit-open] {video_id} ({current_model}) hit {MODEL_FAIL_THRESHOLD} "
+                        f"consecutive failures ({e}) -> cooling down {int(MODEL_COOLDOWN_SEC)}s"
+                    )
+                    return None
+                if _has_other_available_model(remaining_models):
+                    if _is_timeout_error(e):
+                        log(
+                            f"  [fallback] {video_id} ({current_model}) timed out ({mode_timeout}s) -> "
+                            f"switching to next model..."
+                        )
+                    else:
+                        log(
+                            f"  [fallback] {video_id} ({current_model}) error ({e}) -> "
+                            f"switching to next model..."
+                        )
+                    return None
                 transient_attempts += 1
                 if transient_attempts <= max_transient_retries and (
                     deadline_mono is None or time.monotonic() + backoff < deadline_mono
@@ -604,9 +734,44 @@ def summarize_video_with_gemini(
                     time.sleep(backoff)
                     backoff = min(backoff * 2.0, 45.0)
                     continue
-                log(f"  [fallback] {current_model} error ({e}) after retries -> trying next model...")
-                break
+                log(f"  [fallback] {video_id} ({current_model}) error ({e}) after retries -> trying next model...")
+                return None
 
+        return None
+
+    attempted_any = False
+    cooldown_skipped: list[str] = []
+    for idx_m, current_model in enumerate(model_chain):
+        unavail, reason = _is_model_unavailable(current_model)
+        if unavail:
+            if reason == "cooldown":
+                cooldown_skipped.append(current_model)
+            continue
+        if deadline_mono is not None and time.monotonic() >= deadline_mono:
+            raise TimeBudgetExceeded("Time budget reached")
+        attempted_any = True
+        res = _try_model(current_model, model_chain[idx_m + 1 :])
+        if res is not None:
+            return res
+
+    if not attempted_any and cooldown_skipped:
+        if deadline_mono is not None and time.monotonic() >= deadline_mono:
+            raise TimeBudgetExceeded("Time budget reached")
+        with exhausted_lock:
+            probe_model = min(
+                cooldown_skipped,
+                key=lambda m: model_cooldown_until.get(m, float("inf")),
+            )
+        log(
+            f"  [circuit-probe] {video_id} ({probe_model}) all non-exhausted models in cooldown -> "
+            f"probing earliest expiring..."
+        )
+        res = _try_model(probe_model, [])
+        if res is not None:
+            return res
+
+    if deadline_mono is not None and time.monotonic() >= deadline_mono:
+        raise TimeBudgetExceeded("Time budget reached")
     raise last_err or RuntimeError("All Gemini models failed or exhausted daily quota")
 
 
@@ -696,6 +861,7 @@ def main() -> int:
         print("ERROR: GEMINI_API_KEY environment variable is not set.", file=sys.stderr)
         return 1
 
+    reset_model_runtime_state()
     start_mono = time.monotonic()
     deadline_mono = start_mono + args.max_minutes * 60.0
 
@@ -790,7 +956,9 @@ def main() -> int:
                     }
                 )
 
-    candidates.sort(key=lambda x: x["published_dt"], reverse=True)
+    # Process oldest videos first so any budget-deferred items are the newest
+    # and remain inside the next run's lookback window (feed.json stays newest-first).
+    candidates.sort(key=lambda x: x["published_dt"])
     log(
         f"Found {len(candidates)} new video(s) within last {args.hours:g}h "
         f"(skipped {skipped_shorts} Shorts)."
@@ -812,13 +980,14 @@ def main() -> int:
     added: list[dict] = []
     errors: list[dict] = []
     usage_records: list[dict] = []
+    deferred_count = 0
     total = len(candidates)
 
-    def _process_video(idx_and_cand: tuple[int, dict]) -> tuple[dict | None, dict | None, dict | None]:
+    def _process_video(idx_and_cand: tuple[int, dict]) -> tuple[dict | None, dict | None, dict | None, bool]:
         idx, c = idx_and_cand
         if time.monotonic() >= deadline_mono:
             log(f"[{idx}/{total}] [BUDGET] Time budget reached, deferring: {c['title']}")
-            return None, None, None
+            return None, None, None, True
         vid = c["id"]
         pub_jst = c["published_dt"].astimezone(JST).strftime("%Y-%m-%d %H:%M")
         log(f"[{idx}/{total}] Start: {c['channel']} - {c['title']} ({vid})")
@@ -838,10 +1007,11 @@ def main() -> int:
             summary = res["summary"]
             u = res["usage"]
             elapsed = time.monotonic() - t0
+            tool_part = f"/tool:{u['tool_use']}" if u["tool_use"] > 0 else ""
             log(
                 f"[{idx}/{total}] Done in {elapsed:.1f}s ({len(summary)} chars, "
                 f"model={res['model']}, mode={res['mode']}, "
-                f"tokens=in:{u['input']}/thought:{u['thought']}/out:{u['output']}/total:{u['total']}): {vid}"
+                f"tokens=in:{u['input']}/thought:{u['thought']}/out:{u['output']}{tool_part}/total:{u['total']}): {vid}"
             )
             return (
                 {
@@ -864,21 +1034,28 @@ def main() -> int:
                     "mode": res["mode"],
                     "usage": u,
                 },
+                False,
             )
+        except TimeBudgetExceeded:
+            elapsed = time.monotonic() - t0
+            log(f"[{idx}/{total}] [BUDGET] Time budget reached after {elapsed:.1f}s, deferring ({vid}): {c['title']}")
+            return None, None, None, True
         except Exception as e:
             elapsed = time.monotonic() - t0
             log(f"[{idx}/{total}] [SKIP] Failed after {elapsed:.1f}s ({vid}): {e}")
-            return None, {"id": vid, "title": c["title"], "error": str(e)[:200]}, None
+            return None, {"id": vid, "title": c["title"], "error": str(e)[:200]}, None, False
 
     workers = max(1, min(args.workers, total or 1))
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         futures = [pool.submit(_process_video, (i, c)) for i, c in enumerate(candidates, 1)]
         for fut in concurrent.futures.as_completed(futures):
-            ok_item, err_item, usage_item = fut.result()
+            ok_item, err_item, usage_item, is_deferred = fut.result()
             if ok_item:
                 added.append(ok_item)
                 if usage_item:
                     usage_records.append(usage_item)
+            elif is_deferred:
+                deferred_count += 1
             elif err_item:
                 errors.append(err_item)
 
@@ -893,7 +1070,12 @@ def main() -> int:
 
     archived_total = sum(m.get("count", 0) for m in archive_index.get("months", []))
     archive_months = len(archive_index.get("months", []))
-    last_usage = aggregate_run_usage(usage_records)
+    reqs_by_model, fails_by_model = _snapshot_model_counters()
+    last_usage = aggregate_run_usage(
+        usage_records,
+        requests_by_model=reqs_by_model,
+        failures_by_model=fails_by_model,
+    )
 
     total_elapsed = time.monotonic() - start_mono
     meta = {
@@ -907,6 +1089,7 @@ def main() -> int:
         "lastAdded": len(added),
         "lastArchived": archived_moved,
         "lastErrors": len(errors),
+        "lastDeferred": deferred_count,
         "lastElapsedSec": round(total_elapsed, 1),
         "lastUsage": last_usage,
         "recentVideos": len(recent_videos),
@@ -917,15 +1100,24 @@ def main() -> int:
     save_json(META_PATH, meta)
     models_str = ", ".join(f"{k}:{v}" for k, v in last_usage["byModel"].items()) or "-"
     modes_str = ", ".join(f"{k}:{v}" for k, v in last_usage["byMode"].items()) or "-"
+    tool_str = f", tool={last_usage['toolUseTokens']}" if last_usage["toolUseTokens"] > 0 else ""
+    extra_parts: list[str] = []
+    if last_usage.get("requestsByModel"):
+        reqs_str = ", ".join(f"{k}:{v}" for k, v in last_usage["requestsByModel"].items())
+        extra_parts.append(f"reqs=[{reqs_str}]")
+    if last_usage.get("failuresByModel"):
+        fails_str = ", ".join(f"{k}:{v}" for k, v in last_usage["failuresByModel"].items())
+        extra_parts.append(f"fails=[{fails_str}]")
+    extra_str = (" | " + " | ".join(extra_parts)) if extra_parts else ""
     log(
         f"Usage: in={last_usage['inputTokens']}, thought={last_usage['thoughtTokens']}, "
-        f"out={last_usage['outputTokens']}, total={last_usage['totalTokens']} | "
-        f"models=[{models_str}] | modes=[{modes_str}]"
+        f"out={last_usage['outputTokens']}{tool_str}, total={last_usage['totalTokens']} | "
+        f"models=[{models_str}] | modes=[{modes_str}]{extra_str}"
     )
     log(
         f"=== Finished in {total_elapsed:.1f}s: added={len(added)}, "
         f"archived={archived_moved}, skipped_errors={len(errors)}, "
-        f"recent={meta['recentVideos']}, total={meta['totalVideos']} ==="
+        f"deferred={deferred_count}, recent={meta['recentVideos']}, total={meta['totalVideos']} ==="
     )
     return 0
 
