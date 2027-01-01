@@ -1637,11 +1637,13 @@ async function renderSettings() {
     ...(meta && meta.lastRun ? (() => {
       const deferred = getDeferredCount(meta);
       const deferredPart = deferred > 0 ? ` / 繰り越し ${deferred}` : '';
+      const preSkipped = Number(meta.lastPreSkipped || 0);
+      const preSkipPart = preSkipped > 0 ? ` / 公開前除外 ${preSkipped}` : '';
       return [
         h('dt', { text: '前回の巡回' }),
         h('dd', {
           class: (meta.lastErrors > 0 || deferred > 0) ? 'ng' : '',
-          text: `${formatIsoJst(meta.lastRun)}（検出 ${meta.lastFound ?? 0} / 追加 ${meta.lastAdded ?? 0}${deferredPart} / エラー ${meta.lastErrors ?? 0}${meta.lastElapsedSec != null ? ` / ${meta.lastElapsedSec}秒` : ''}）`,
+          text: `${formatIsoJst(meta.lastRun)}（検出 ${meta.lastFound ?? 0} / 追加 ${meta.lastAdded ?? 0}${deferredPart}${preSkipPart} / エラー ${meta.lastErrors ?? 0}${meta.lastElapsedSec != null ? ` / ${meta.lastElapsedSec}秒` : ''}）`,
         }),
       ];
     })() : []),
@@ -1651,14 +1653,31 @@ async function renderSettings() {
       const models = Object.entries(u.byModel || {}).map(([k, v]) => `${k}: ${v}`).join(', ');
       const modes = Object.entries(u.byMode || {}).map(([k, v]) => `${k}: ${v}`).join(', ');
       const toolPart = (u.toolUseTokens > 0) ? ` / ツール ${fmt(u.toolUseTokens)}` : '';
+      const clippedPart = (u.audioClipped > 0) ? `｜長尺クリップ ${u.audioClipped} 本` : '';
       const text = (u.totalTokens === 0 && (meta.lastAdded ?? 0) === 0)
         ? '0 tokens（新規なし）'
-        : `入力 ${fmt(u.inputTokens)} / 思考 ${fmt(u.thoughtTokens)} / 出力 ${fmt(u.outputTokens)}${toolPart}（計 ${fmt(u.totalTokens)} tokens${models ? `｜${models}` : ''}${modes ? `｜${modes}` : ''}）`;
-      return [h('dt', { text: '前回トークン' }), h('dd', { text })];
+        : `入力 ${fmt(u.inputTokens)} / 思考 ${fmt(u.thoughtTokens)} / 出力 ${fmt(u.outputTokens)}${toolPart}（計 ${fmt(u.totalTokens)} tokens${models ? `｜${models}` : ''}${modes ? `｜${modes}` : ''}${clippedPart}）`;
+      const rows = [h('dt', { text: '前回トークン' }), h('dd', { text })];
+      const reqEntries = (u.requestsByModel && typeof u.requestsByModel === 'object')
+        ? Object.entries(u.requestsByModel)
+        : [];
+      if (reqEntries.length > 0) {
+        const totalReqs = reqEntries.reduce((s, [, v]) => s + Number(v || 0), 0);
+        const totalFails = Object.values(u.failuresByModel || {}).reduce((s, v) => s + Number(v || 0), 0);
+        const totalOk = Math.max(0, totalReqs - totalFails);
+        const perModel = reqEntries
+          .map(([m, reqs]) => `${m}: ${(u.byModel && u.byModel[m]) || 0}/${reqs}`)
+          .join(', ');
+        rows.push(
+          h('dt', { text: '前回API呼出' }),
+          h('dd', { text: `計 ${fmt(totalReqs)} 回（成功 ${fmt(totalOk)} / 失敗 ${fmt(totalFails)}）｜${perModel}` }),
+        );
+      }
+      return rows;
     })() : []),
     h('dt', { text: '保存ルール' }), h('dd', { text: `直近 ${keepDays} 日を feed.json に保持（それ以前は月別アーカイブへ自動移動）` }),
     h('dt', { text: '要約データ' }), h('dd', { text: dataSummary }),
-    h('dt', { text: '要約エンジン' }), h('dd', { text: 'Gemini API（transcript 優先 → audio 自動切替｜thinking=low・不調モデル自動回避｜gemini-helium → 4-hydrogen → 3.6 / 3.8 Flash → Flash-Lite）' }),
+    h('dt', { text: '要約エンジン' }), h('dd', { text: 'Gemini API（公開状態事前確認・transcript 優先 → audio 最大90分クリップ｜モデル別 thinking 最適化・不調モデル自動回避｜gemini-helium → 4-hydrogen → 3.6 / 3.8 Flash → Flash-Lite）' }),
     h('dt', { text: 'リポジトリ' }), h('dd', {}, h('a', { href: `https://github.com/${cfg.repo}`, target: '_blank', rel: 'noopener', text: cfg.repo })),
     h('dt', { text: 'Google 連携' }), h('dd', { class: cfg.googleClientId ? 'ok' : 'ng', text: cfg.googleClientId ? '✓ クライアント ID 設定済み' : '未設定' }),
     h('dt', { text: 'GitHub 連携' }), h('dd', { class: cfg.ghToken ? 'ok' : 'ng', text: cfg.ghToken ? '✓ トークン設定済み' : '未設定' }),

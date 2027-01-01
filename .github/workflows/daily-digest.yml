@@ -48,6 +48,7 @@ jobs:
       - name: Run YouTube summarizer
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           DIGEST_HOURS: ${{ inputs.hours || (github.event_name == 'schedule' && '30' || '24') }}
           DIGEST_SKIP_IF_DONE: ${{ (github.event_name == 'schedule' || inputs.skip_if_done == true || inputs.skip_if_done == 'true') && '1' || '0' }}
         run: python3 scripts/summarize.py
