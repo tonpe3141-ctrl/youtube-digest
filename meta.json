@@ -1,47 +1,47 @@
 {
-  "lastRun": "2027-01-01T07:00:29+09:00",
-  "lastRunUnix": 1798754429,
-  "lastRunId": "20270101-0700",
+  "lastRun": "2027-01-02T07:00:28+09:00",
+  "lastRunUnix": 1798840828,
+  "lastRunId": "20270102-0700",
   "hours": 30.0,
   "keepDays": 30,
   "watchingCount": 63,
-  "lastFound": 26,
-  "lastAdded": 26,
+  "lastFound": 28,
+  "lastAdded": 28,
   "lastArchived": 0,
   "lastErrors": 0,
   "lastDeferred": 0,
-  "lastElapsedSec": 855.7,
+  "lastPreSkipped": 0,
+  "lastElapsedSec": 672.1,
   "lastUsage": {
-    "inputTokens": 1452195,
-    "thoughtTokens": 103991,
-    "outputTokens": 17455,
+    "inputTokens": 598599,
+    "thoughtTokens": 115178,
+    "outputTokens": 16121,
     "toolUseTokens": 0,
-    "totalTokens": 1573641,
+    "totalTokens": 729898,
     "byModel": {
-      "gemini-helium": 13,
-      "gemini-3.5-flash-lite": 4,
-      "gemini-3.6-flash": 9
+      "gemini-4-hydrogen": 3,
+      "gemini-3.5-flash-lite": 25
     },
     "byMode": {
-      "transcript": 16,
-      "audio": 10
+      "audio": 10,
+      "transcript": 18
     },
     "requestsByModel": {
-      "gemini-helium": 20,
-      "gemini-4-hydrogen": 3,
-      "gemini-3.6-flash": 20,
-      "gemini-3.8-flash": 4,
-      "gemini-3.5-flash-lite": 4
+      "gemini-helium": 3,
+      "gemini-4-hydrogen": 18,
+      "gemini-3.6-flash": 3,
+      "gemini-3.8-flash": 3,
+      "gemini-3.5-flash-lite": 25
     },
     "failuresByModel": {
-      "gemini-helium": 7,
-      "gemini-4-hydrogen": 3,
-      "gemini-3.6-flash": 11,
-      "gemini-3.8-flash": 4
+      "gemini-helium": 3,
+      "gemini-4-hydrogen": 15,
+      "gemini-3.6-flash": 3,
+      "gemini-3.8-flash": 3
     }
   },
-  "recentVideos": 146,
+  "recentVideos": 174,
   "archivedVideos": 0,
   "archiveMonths": 0,
-  "totalVideos": 146
+  "totalVideos": 174
 }
