@@ -48,8 +48,8 @@ GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1/interactions"
 DEFAULT_MODEL = "gemini-helium"
 FALLBACK_MODELS = [
     "gemini-helium",
-    "gemini-4-hydrogen",
     "gemini-3.6-flash",
+    "gemini-4-hydrogen",
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
@@ -78,7 +78,23 @@ SUMMARY_HEAD_RE = re.compile(r"(?:^|\n)(\*\*要は\*\*[:：]?)", re.MULTILINE)
 DEFAULT_TRANSCRIPT_TIMEOUT = 40
 DEFAULT_AUDIO_TIMEOUT = 120
 MODEL_FAIL_THRESHOLD = 3
+MODEL_FAIL_WINDOW_SIZE = 6
+MODEL_FAIL_WINDOW_THRESHOLD = 4
 MODEL_COOLDOWN_SEC = 600.0
+TRANSCRIPT_TIMEOUT_THRESHOLD = 3
+AUDIO_TOKENS_PER_SEC_BY_PREFIX: tuple[tuple[str, int], ...] = (
+    ("gemini-3.", 25),
+)
+DEFAULT_AUDIO_TOKENS_PER_SEC = 32
+AUDIO_CLIP_DETECT_RATIO = 0.98
+
+
+def _audio_tokens_per_sec(model_name: str) -> int:
+    name = (model_name or "").strip().lower()
+    for prefix, rate in AUDIO_TOKENS_PER_SEC_BY_PREFIX:
+        if name.startswith(prefix):
+            return rate
+    return DEFAULT_AUDIO_TOKENS_PER_SEC
 
 SUMMARY_PROMPT = """\
 このYouTube動画の内容を日本語でわかりやすく要約してください。
@@ -143,7 +159,10 @@ print_lock = threading.Lock()
 exhausted_models: set[str] = set()
 exhausted_lock = threading.Lock()
 model_consec_failures: dict[str, int] = {}
+model_recent_outcomes: dict[str, list[bool]] = {}
 model_cooldown_until: dict[str, float] = {}
+model_transcript_consec_timeouts: dict[str, int] = {}
+model_transcript_cooldown_until: dict[str, float] = {}
 model_request_counts: dict[str, int] = {}
 model_failure_counts: dict[str, int] = {}
 
@@ -152,7 +171,10 @@ def reset_model_runtime_state() -> None:
     with exhausted_lock:
         exhausted_models.clear()
         model_consec_failures.clear()
+        model_recent_outcomes.clear()
         model_cooldown_until.clear()
+        model_transcript_consec_timeouts.clear()
+        model_transcript_cooldown_until.clear()
         model_request_counts.clear()
         model_failure_counts.clear()
 
@@ -168,7 +190,20 @@ def _is_model_unavailable(model_name: str, now_mono: float | None = None) -> tup
                 return True, "cooldown"
             model_cooldown_until.pop(model_name, None)
             model_consec_failures[model_name] = 0
+            model_recent_outcomes.pop(model_name, None)
         return False, ""
+
+
+def _is_model_transcript_unavailable(model_name: str, now_mono: float | None = None) -> bool:
+    now = time.monotonic() if now_mono is None else now_mono
+    with exhausted_lock:
+        until = model_transcript_cooldown_until.get(model_name)
+        if until is not None:
+            if now < until:
+                return True
+            model_transcript_cooldown_until.pop(model_name, None)
+            model_transcript_consec_timeouts[model_name] = 0
+        return False
 
 
 def _record_model_request(model_name: str) -> None:
@@ -176,24 +211,59 @@ def _record_model_request(model_name: str) -> None:
         model_request_counts[model_name] = model_request_counts.get(model_name, 0) + 1
 
 
-def _record_model_success(model_name: str) -> None:
+def _record_model_success(model_name: str, mode_name: str = "") -> None:
     with exhausted_lock:
         model_consec_failures[model_name] = 0
         model_cooldown_until.pop(model_name, None)
+        outcomes = model_recent_outcomes.setdefault(model_name, [])
+        outcomes.append(True)
+        if len(outcomes) > MODEL_FAIL_WINDOW_SIZE:
+            del outcomes[: len(outcomes) - MODEL_FAIL_WINDOW_SIZE]
+        if mode_name == "transcript":
+            model_transcript_consec_timeouts[model_name] = 0
+            model_transcript_cooldown_until.pop(model_name, None)
 
 
-def _record_model_failure(model_name: str, count_for_circuit: bool = False) -> tuple[bool, int]:
+def _record_model_failure(model_name: str, count_for_circuit: bool = False) -> tuple[bool, str]:
+    now = time.monotonic()
     with exhausted_lock:
         model_failure_counts[model_name] = model_failure_counts.get(model_name, 0) + 1
-        if count_for_circuit:
-            cnt = model_consec_failures.get(model_name, 0) + 1
-            if cnt >= MODEL_FAIL_THRESHOLD:
-                model_cooldown_until[model_name] = time.monotonic() + MODEL_COOLDOWN_SEC
-                model_consec_failures[model_name] = 0
-                return True, MODEL_FAIL_THRESHOLD
-            model_consec_failures[model_name] = cnt
-            return False, cnt
-        return False, model_consec_failures.get(model_name, 0)
+        if not count_for_circuit:
+            return False, ""
+        if now < model_cooldown_until.get(model_name, 0.0):
+            return False, ""
+        cnt = model_consec_failures.get(model_name, 0) + 1
+        outcomes = model_recent_outcomes.setdefault(model_name, [])
+        outcomes.append(False)
+        if len(outcomes) > MODEL_FAIL_WINDOW_SIZE:
+            del outcomes[: len(outcomes) - MODEL_FAIL_WINDOW_SIZE]
+        recent_fails = sum(1 for ok in outcomes if not ok)
+        if cnt >= MODEL_FAIL_THRESHOLD:
+            model_cooldown_until[model_name] = now + MODEL_COOLDOWN_SEC
+            model_consec_failures[model_name] = 0
+            model_recent_outcomes.pop(model_name, None)
+            return True, f"{MODEL_FAIL_THRESHOLD} consecutive failures"
+        if len(outcomes) >= MODEL_FAIL_WINDOW_THRESHOLD and recent_fails >= MODEL_FAIL_WINDOW_THRESHOLD:
+            model_cooldown_until[model_name] = now + MODEL_COOLDOWN_SEC
+            model_consec_failures[model_name] = 0
+            model_recent_outcomes.pop(model_name, None)
+            return True, f"{recent_fails}/{len(outcomes)} recent failures"
+        model_consec_failures[model_name] = cnt
+        return False, ""
+
+
+def _record_transcript_timeout(model_name: str) -> tuple[bool, bool]:
+    now = time.monotonic()
+    with exhausted_lock:
+        if now < model_transcript_cooldown_until.get(model_name, 0.0):
+            return False, True
+        cnt = model_transcript_consec_timeouts.get(model_name, 0) + 1
+        if cnt >= TRANSCRIPT_TIMEOUT_THRESHOLD:
+            model_transcript_cooldown_until[model_name] = now + MODEL_COOLDOWN_SEC
+            model_transcript_consec_timeouts[model_name] = 0
+            return True, True
+        model_transcript_consec_timeouts[model_name] = cnt
+        return False, False
 
 
 def _snapshot_model_counters() -> tuple[dict[str, int], dict[str, int]]:
@@ -201,12 +271,19 @@ def _snapshot_model_counters() -> tuple[dict[str, int], dict[str, int]]:
         return dict(model_request_counts), dict(model_failure_counts)
 
 
-def _has_other_available_model(remaining_models: list[str], now_mono: float | None = None) -> bool:
+def _has_other_available_model(
+    remaining_models: list[str],
+    now_mono: float | None = None,
+    for_transcript: bool = False,
+) -> bool:
     now = time.monotonic() if now_mono is None else now_mono
     for m in remaining_models:
         unavail, _ = _is_model_unavailable(m, now_mono=now)
-        if not unavail:
-            return True
+        if unavail:
+            continue
+        if for_transcript and _is_model_transcript_unavailable(m, now_mono=now):
+            continue
+        return True
     return False
 
 
@@ -818,12 +895,13 @@ def summarize_video_with_gemini(
         ),
     ]
     mode_idx = 1 if start_mode == "audio" else 0
+    transcript_handoffs = 0
     stripped_audio_clip = False
     stripped_res = False
     last_err: Exception | None = None
 
     def _try_model(current_model: str, remaining_models: list[str]) -> dict | None:
-        nonlocal mode_idx, stripped_audio_clip, stripped_res, last_err
+        nonlocal mode_idx, transcript_handoffs, stripped_audio_clip, stripped_res, last_err
         if deadline_mono is not None and time.monotonic() >= deadline_mono:
             raise TimeBudgetExceeded("Time budget reached")
 
@@ -886,12 +964,13 @@ def summarize_video_with_gemini(
                 text = clean_summary_text("\n".join(parts))
                 if not text:
                     raise RuntimeError(f"Empty summary returned (status={body.get('status')})")
-                _record_model_success(current_model)
+                _record_model_success(current_model, mode_name=mode_name)
                 usage_raw = body.get("usage") or {}
                 in_tokens = int(usage_raw.get("total_input_tokens") or 0)
                 audio_clipped = False
                 if mode_name == "audio" and max_audio_minutes > 0 and not stripped_audio_clip:
-                    est_cap_tokens = int(max_audio_minutes * 60 * 32 * 0.93)
+                    audio_tps = _audio_tokens_per_sec(current_model)
+                    est_cap_tokens = int(max_audio_minutes * 60 * audio_tps * AUDIO_CLIP_DETECT_RATIO)
                     if (
                         known_duration_sec is not None
                         and known_duration_sec > max_audio_minutes * 60 + 60
@@ -992,11 +1071,11 @@ def summarize_video_with_gemini(
                     log(f"  [fallback] {video_id} ({current_model}) rate-limited after retries -> trying next model...")
                     return None
                 if e.code in (500, 502, 503, 504):
-                    opened, _ = _record_model_failure(current_model, count_for_circuit=True)
+                    opened, open_reason = _record_model_failure(current_model, count_for_circuit=True)
                     if opened:
                         log(
-                            f"  [circuit-open] {video_id} ({current_model}) hit {MODEL_FAIL_THRESHOLD} "
-                            f"consecutive failures (HTTP {e.code}) -> cooling down {int(MODEL_COOLDOWN_SEC)}s"
+                            f"  [circuit-open] {video_id} ({current_model}) hit {open_reason} "
+                            f"(HTTP {e.code}) -> cooling down {int(MODEL_COOLDOWN_SEC)}s"
                         )
                         return None
                     if _has_other_available_model(remaining_models):
@@ -1024,6 +1103,31 @@ def summarize_video_with_gemini(
                 last_err = e
                 if mode_idx == 0 and _is_timeout_error(e):
                     _record_model_failure(current_model, count_for_circuit=False)
+                    tr_opened_now, tr_in_cooldown = _record_transcript_timeout(current_model)
+                    if (
+                        tr_in_cooldown
+                        and transcript_handoffs == 0
+                        and _has_other_available_model(remaining_models, for_transcript=True)
+                    ):
+                        transcript_handoffs += 1
+                        if tr_opened_now:
+                            log(
+                                f"  [circuit-open-transcript] {video_id} ({current_model}) hit "
+                                f"{TRANSCRIPT_TIMEOUT_THRESHOLD} consecutive transcript timeouts ({mode_timeout}s) -> "
+                                f"cooling down transcript {int(MODEL_COOLDOWN_SEC)}s & retrying transcript on next model..."
+                            )
+                        else:
+                            log(
+                                f"  [fallback-mode] {video_id} ({current_model}) transcript timed out ({mode_timeout}s, "
+                                f"model transcript in cooldown) -> retrying transcript on next model..."
+                            )
+                        return None
+                    if tr_opened_now:
+                        log(
+                            f"  [circuit-open-transcript] {video_id} ({current_model}) hit "
+                            f"{TRANSCRIPT_TIMEOUT_THRESHOLD} consecutive transcript timeouts ({mode_timeout}s) -> "
+                            f"cooling down transcript {int(MODEL_COOLDOWN_SEC)}s"
+                        )
                     mode_idx = 1
                     if (
                         preserve_primary_on_audio_fallback
@@ -1040,11 +1144,11 @@ def summarize_video_with_gemini(
                         f"switching to audio..."
                     )
                     continue
-                opened, _ = _record_model_failure(current_model, count_for_circuit=True)
+                opened, open_reason = _record_model_failure(current_model, count_for_circuit=True)
                 if opened:
                     log(
-                        f"  [circuit-open] {video_id} ({current_model}) hit {MODEL_FAIL_THRESHOLD} "
-                        f"consecutive failures ({e}) -> cooling down {int(MODEL_COOLDOWN_SEC)}s"
+                        f"  [circuit-open] {video_id} ({current_model}) hit {open_reason} "
+                        f"({e}) -> cooling down {int(MODEL_COOLDOWN_SEC)}s"
                     )
                     return None
                 if _has_other_available_model(remaining_models):
@@ -1077,18 +1181,42 @@ def summarize_video_with_gemini(
 
     attempted_any = False
     cooldown_skipped: list[str] = []
+    transcript_skipped: list[str] = []
     for idx_m, current_model in enumerate(model_chain):
         unavail, reason = _is_model_unavailable(current_model)
         if unavail:
             if reason == "cooldown":
                 cooldown_skipped.append(current_model)
             continue
+        remaining_after = model_chain[idx_m + 1 :]
+        if mode_idx == 0 and _is_model_transcript_unavailable(current_model):
+            if _has_other_available_model(remaining_after, for_transcript=True):
+                transcript_skipped.append(current_model)
+                continue
+            log(
+                f"  [fallback-mode] {video_id} ({current_model}) all available models in transcript cooldown -> "
+                f"switching to audio..."
+            )
+            mode_idx = 1
         if deadline_mono is not None and time.monotonic() >= deadline_mono:
             raise TimeBudgetExceeded("Time budget reached")
         attempted_any = True
-        res = _try_model(current_model, model_chain[idx_m + 1 :])
+        res = _try_model(current_model, remaining_after)
         if res is not None:
             return res
+
+    if transcript_skipped:
+        mode_idx = max(mode_idx, 1)
+        for idx_s, current_model in enumerate(transcript_skipped):
+            unavail, _ = _is_model_unavailable(current_model)
+            if unavail:
+                continue
+            if deadline_mono is not None and time.monotonic() >= deadline_mono:
+                raise TimeBudgetExceeded("Time budget reached")
+            attempted_any = True
+            res = _try_model(current_model, transcript_skipped[idx_s + 1 :])
+            if res is not None:
+                return res
 
     if not attempted_any and cooldown_skipped:
         if deadline_mono is not None and time.monotonic() >= deadline_mono:
